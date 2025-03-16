@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/modules/login/widgets/login_appbar.dart';
+import 'package:geo_anemia/app/modules/login/widgets/login_body.dart';
+import 'package:geo_anemia/app/modules/login/widgets/login_bottom.dart';
+
+import 'package:get/get.dart';
+
+import '../../util/exports.dart';
+
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<LoginController>(
+      builder:
+          (_) => GestureDetector(
+            onTap: () {
+              FocusScope.of(context).unfocus();
+            },
+            child: Container(
+              color: MyColors.instance.backgroundColor,
+              child: SafeArea(
+                child: Scaffold(
+                  backgroundColor: MyColors.instance.white,
+                  appBar: const PreferredSize(
+                    preferredSize: Size.fromHeight(65),
+                    child: LoginAppbar(),
+                  ),
+                  body: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    controller: ScrollController(),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    child: const LoginBody(),
+                  ),
+                  bottomNavigationBar: SizedBox(
+                    height: 200,
+                    child: LoginBottom(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+    );
+  }
+}

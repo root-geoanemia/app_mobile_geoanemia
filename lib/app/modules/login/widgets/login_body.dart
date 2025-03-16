@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+
+import 'package:get/get.dart';
+
+import '../../../util/exports.dart';
+
+class LoginBody extends StatelessWidget {
+  const LoginBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<LoginController>(
+      builder:
+          (controller) => Padding(
+            padding: MyMargins.instance.marginHorizontal20Vertical30,
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(
+                  child: Container(
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage(MyImages.instance.profileAnonymous),
+                        fit: BoxFit.cover,
+                      ),
+                      border: Border.all(
+                        width: 3,
+                        color: MyColors.instance.redE11429,
+                      ),
+                      borderRadius: BorderRadius.circular(90),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 50),
+                FormFieldWidget(
+                  text: "Nombre",
+                  onChanged: (value) {
+                    controller.validateName(value);
+                  },
+                  controller: controller.loginConnections.nameController,
+                  focusNode: controller.loginConnections.fieldName,
+                  onSubmitted: (p0) {
+                    FocusScope.of(
+                      context,
+                    ).requestFocus(controller.loginConnections.fieldPassword);
+                  },
+                  isError: !controller.loginConnections.isValidName,
+                  keyboardType: TextInputType.text,
+                ),
+                const SizedBox(height: 20),
+                FormFieldWidget(
+                  text: "Contraseña",
+                  isPassword: true,
+                  isVisiblePass: controller.loginConnections.isVisiblePass,
+                  tapViewPass: () {
+                    controller.tapViewPassw();
+                  },
+                  onChanged: (value) {
+                    controller.validatePassword(value);
+                  },
+                  controller: controller.loginConnections.passwordController,
+                  focusNode: controller.loginConnections.fieldPassword,
+                  onSubmitted: (p0) {
+                    FocusScope.of(context).unfocus();
+                  },
+                  isError: !controller.loginConnections.isValidPassword,
+                  keyboardType: TextInputType.text,
+                ),
+              ],
+            ),
+          ),
+    );
+  }
+}
