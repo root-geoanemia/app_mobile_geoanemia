@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:geo_anemia/app/global_widgets/logo_geo_anemia.dart';
+
 import 'package:get/get.dart';
 
 import '../../util/exports.dart';

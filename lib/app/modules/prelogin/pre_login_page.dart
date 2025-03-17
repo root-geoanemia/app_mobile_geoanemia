@@ -12,22 +12,17 @@ class PreLoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
       builder:
-          (controller) => GestureDetector(
-            onTap: () {
-              FocusScope.of(context).unfocus();
-            },
-            child: Container(
-              color: MyColors.instance.backgroundColor,
-              child: SafeArea(
-                child: Scaffold(
-                  backgroundColor: MyColors.instance.white,
-                  body: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    controller: ScrollController(),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    child: const PreLoginBody(),
-                  ),
+          (controller) => Container(
+            color: MyColors.instance.backgroundColor,
+            child: SafeArea(
+              child: Scaffold(
+                backgroundColor: MyColors.instance.white,
+                body: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  controller: ScrollController(),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: const PreLoginBody(),
                 ),
               ),
             ),

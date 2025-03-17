@@ -16,7 +16,7 @@ class LoginBottom extends StatelessWidget {
               children: [
                 ButtonWidget(
                   onTap: () {
-                    //controller.tapToLoginUser();
+                    controller.tapToWelcome();
                   },
                   text: "INGRESAR",
                   width: 200,
@@ -24,7 +24,7 @@ class LoginBottom extends StatelessWidget {
                 const SizedBox(height: 20),
                 ButtonWidget(
                   onTap: () {
-                    //controller.tapToGuest();
+                    controller.tapToWelcome();
                   },
                   text: "OMITIR",
                   width: 200,

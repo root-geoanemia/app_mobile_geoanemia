@@ -6,4 +6,8 @@ class AppRoutes {
   final splash = '/splash';
   final login = '/login';
   final preLogin = '/prelogin';
+  final welcome = '/welcome';
+  final main = '/main';
+  final profile = '/profile';
+  final infoVideos = '/infovideos';
 }

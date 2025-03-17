@@ -7,7 +7,7 @@ class ButtonWidget extends StatelessWidget {
   final double? width;
   final double? height;
   final String? image;
-
+  final bool? isRed;
   final void Function() onTap;
 
   const ButtonWidget({
@@ -16,6 +16,7 @@ class ButtonWidget extends StatelessWidget {
     this.width,
     this.height = 60,
     this.image,
+    this.isRed,
     required this.onTap,
   });
 
@@ -29,11 +30,20 @@ class ButtonWidget extends StatelessWidget {
         width: width,
         decoration: BoxDecoration(
           border: Border.all(width: 2, color: MyColors.instance.redE11429),
-          color: MyColors.instance.white,
+          color:
+              (isRed ?? false)
+                  ? MyColors.instance.redE11429
+                  : MyColors.instance.white,
           borderRadius: BorderRadius.circular(50),
         ),
         child: Center(
-          child: Text(text ?? '', style: MyStyles.instance.redE11429_20W500),
+          child: Text(
+            text ?? '',
+            style:
+                (isRed ?? false)
+                    ? MyStyles.instance.white_20W500
+                    : MyStyles.instance.redE11429_20W500,
+          ),
         ),
       ),
     );

@@ -25,4 +25,9 @@ class LoginController extends GetxController {
     _loginConnections.validatePassword(value);
     update();
   }
+
+  void tapToWelcome() {
+    _loginConnections.goToWelcome();
+    update();
+  }
 }

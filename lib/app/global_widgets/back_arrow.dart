@@ -11,7 +11,7 @@ class BackArrow extends StatelessWidget {
     return SizedBox(
       child: Align(
         alignment: Alignment.centerLeft,
-        child: GestureDetector(
+        child: InkWell(
           onTap: (onTap != null) ? onTap : Get.back,
           child: Icon(
             Icons.arrow_back_ios,

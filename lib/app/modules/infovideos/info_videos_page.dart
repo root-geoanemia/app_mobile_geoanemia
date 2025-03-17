@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/modules/infovideos/widgets/info_videos_appbar.dart';
+import 'package:geo_anemia/app/modules/infovideos/widgets/info_videos_body.dart';
+import 'package:get/get.dart';
+
+import '../../util/exports.dart';
+
+class InfoVideosPage extends StatelessWidget {
+  const InfoVideosPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<InfoVideosController>(
+      builder:
+          (controller) => Container(
+            color: MyColors.instance.backgroundColor,
+            child: SafeArea(
+              child: Scaffold(
+                backgroundColor: MyColors.instance.white,
+                appBar: const PreferredSize(
+                  preferredSize: Size.fromHeight(80),
+                  child: InfoVideosAppbar(),
+                ),
+                body: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  controller: ScrollController(),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: const InfoVideosBody(),
+                ),
+              ),
+            ),
+          ),
+    );
+  }
+}

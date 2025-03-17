@@ -9,3 +9,19 @@ export 'package:geo_anemia/app/modules/login/login_page.dart';
 export 'package:geo_anemia/app/modules/prelogin/pre_login_binding.dart';
 export 'package:geo_anemia/app/modules/prelogin/pre_login_controller.dart';
 export 'package:geo_anemia/app/modules/prelogin/pre_login_page.dart';
+
+export 'package:geo_anemia/app/modules/welcome/welcome_binding.dart';
+export 'package:geo_anemia/app/modules/welcome/welcome_controller.dart';
+export 'package:geo_anemia/app/modules/welcome/welcome_page.dart';
+
+export 'package:geo_anemia/app/modules/main/main_binding.dart';
+export 'package:geo_anemia/app/modules/main/main_controller.dart';
+export 'package:geo_anemia/app/modules/main/main_page.dart';
+
+export 'package:geo_anemia/app/modules/infovideos/info_videos_binding.dart';
+export 'package:geo_anemia/app/modules/infovideos/info_videos_controller.dart';
+export 'package:geo_anemia/app/modules/infovideos/info_videos_page.dart';
+
+export 'package:geo_anemia/app/modules/profile/profile_binding.dart';
+export 'package:geo_anemia/app/modules/profile/profile_controller.dart';
+export 'package:geo_anemia/app/modules/profile/profile_page.dart';

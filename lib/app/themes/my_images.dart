@@ -9,6 +9,7 @@ class MyImages {
   //General
   final String logoGeoAnemia = '$path/logo-anemia.jpg';
   final String imageAnemia = '$path/anemia-1.jpg';
+  final String imageWelcome = '$path/anemia-welcome.jpg';
   final String profileAnonymous = '$path/perfil-anonymous.png';
 
   // Menu

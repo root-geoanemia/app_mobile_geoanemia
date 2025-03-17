@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/modules/welcome/widgets/welcome_appbar.dart';
+import 'package:geo_anemia/app/modules/welcome/widgets/welcome_body.dart';
+import 'package:geo_anemia/app/modules/welcome/widgets/welcome_bottom.dart';
+import 'package:get/get.dart';
+
+import '../../util/exports.dart';
+
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<WelcomeController>(
+      builder:
+          (controller) => Container(
+            color: MyColors.instance.backgroundColor,
+            child: SafeArea(
+              child: Scaffold(
+                backgroundColor: MyColors.instance.white,
+                appBar: const PreferredSize(
+                  preferredSize: Size.fromHeight(65),
+                  child: WelcomeAppbar(),
+                ),
+                body: WelcomeBody(),
+                bottomNavigationBar: SizedBox(
+                  height: 90,
+                  child: WelcomeBottom(),
+                ),
+              ),
+            ),
+          ),
+    );
+  }
+}

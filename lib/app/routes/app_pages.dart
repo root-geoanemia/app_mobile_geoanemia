@@ -30,5 +30,45 @@ class AppPages {
       },
       binding: PreLoginBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.welcome,
+      page: () {
+        const wp = WelcomePage();
+        Get.put<WelcomePage>(wp);
+        return wp;
+      },
+      binding: WelcomeBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.main,
+      page: () {
+        const mp = MainPage();
+        Get.put<MainPage>(mp);
+        return mp;
+      },
+      binding: MainBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.infoVideos,
+      page: () {
+        const ivp = InfoVideosPage();
+        Get.put<InfoVideosPage>(ivp);
+        return ivp;
+      },
+      binding: InfoVideosBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.profile,
+      page: () {
+        const pp = ProfilePage();
+        Get.put<ProfilePage>(pp);
+        return pp;
+      },
+      binding: ProfileBinding(),
+    ),
   ];
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/routes/app_routes.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
 
@@ -50,5 +51,9 @@ class LoginConnections {
       _isValidPassword = true;
       return null;
     }
+  }
+
+  void goToWelcome() {
+    Get.toNamed(AppRoutes.instance.welcome);
   }
 }
