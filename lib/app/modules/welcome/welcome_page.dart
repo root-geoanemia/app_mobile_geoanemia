@@ -13,19 +13,22 @@ class WelcomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<WelcomeController>(
       builder:
-          (controller) => Container(
-            color: MyColors.instance.backgroundColor,
-            child: SafeArea(
-              child: Scaffold(
-                backgroundColor: MyColors.instance.white,
-                appBar: const PreferredSize(
-                  preferredSize: Size.fromHeight(65),
-                  child: WelcomeAppbar(),
-                ),
-                body: WelcomeBody(),
-                bottomNavigationBar: SizedBox(
-                  height: 90,
-                  child: WelcomeBottom(),
+          (controller) => PopScope(
+            canPop: false,
+            child: Container(
+              color: MyColors.instance.backgroundColor,
+              child: SafeArea(
+                child: Scaffold(
+                  backgroundColor: MyColors.instance.white,
+                  appBar: const PreferredSize(
+                    preferredSize: Size.fromHeight(65),
+                    child: WelcomeAppbar(),
+                  ),
+                  body: WelcomeBody(),
+                  bottomNavigationBar: SizedBox(
+                    height: 90,
+                    child: WelcomeBottom(),
+                  ),
                 ),
               ),
             ),

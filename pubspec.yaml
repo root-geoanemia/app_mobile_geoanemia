@@ -36,8 +36,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   #GetX: https://pub.dev/packages/get
   get: ^4.7.2
-  #https://pub.dev/packages/animate_do
+  #Animate Do https://pub.dev/packages/animate_do
   animate_do: ^4.2.0
+  #Video Player https://pub.dev/packages/video_player
+  video_player: ^2.9.3
 
 dev_dependencies:
   flutter_test:

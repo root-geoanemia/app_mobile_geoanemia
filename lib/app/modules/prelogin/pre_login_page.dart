@@ -12,17 +12,20 @@ class PreLoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
       builder:
-          (controller) => Container(
-            color: MyColors.instance.backgroundColor,
-            child: SafeArea(
-              child: Scaffold(
-                backgroundColor: MyColors.instance.white,
-                body: SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  controller: ScrollController(),
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  child: const PreLoginBody(),
+          (controller) => PopScope(
+            canPop: false,
+            child: Container(
+              color: MyColors.instance.backgroundColor,
+              child: SafeArea(
+                child: Scaffold(
+                  backgroundColor: MyColors.instance.white,
+                  body: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    controller: ScrollController(),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    child: const PreLoginBody(),
+                  ),
                 ),
               ),
             ),

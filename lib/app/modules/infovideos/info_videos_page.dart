@@ -12,21 +12,24 @@ class InfoVideosPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<InfoVideosController>(
       builder:
-          (controller) => Container(
-            color: MyColors.instance.backgroundColor,
-            child: SafeArea(
-              child: Scaffold(
-                backgroundColor: MyColors.instance.white,
-                appBar: const PreferredSize(
-                  preferredSize: Size.fromHeight(80),
-                  child: InfoVideosAppbar(),
-                ),
-                body: SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  controller: ScrollController(),
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  child: const InfoVideosBody(),
+          (controller) => PopScope(
+            canPop: false,
+            child: Container(
+              color: MyColors.instance.backgroundColor,
+              child: SafeArea(
+                child: Scaffold(
+                  backgroundColor: MyColors.instance.white,
+                  appBar: const PreferredSize(
+                    preferredSize: Size.fromHeight(80),
+                    child: InfoVideosAppbar(),
+                  ),
+                  body: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    controller: ScrollController(),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    child: const InfoVideosBody(),
+                  ),
                 ),
               ),
             ),

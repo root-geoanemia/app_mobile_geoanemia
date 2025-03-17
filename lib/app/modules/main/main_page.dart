@@ -11,12 +11,15 @@ class MainPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<MainController>(
       builder:
-          (controller) => Container(
-            color: MyColors.instance.backgroundColor,
-            child: SafeArea(
-              child: Scaffold(
-                backgroundColor: MyColors.instance.white,
-                body: MainBody(),
+          (controller) => PopScope(
+            canPop: false,
+            child: Container(
+              color: MyColors.instance.backgroundColor,
+              child: SafeArea(
+                child: Scaffold(
+                  backgroundColor: MyColors.instance.white,
+                  body: MainBody(),
+                ),
               ),
             ),
           ),

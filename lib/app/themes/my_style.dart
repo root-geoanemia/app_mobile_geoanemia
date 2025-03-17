@@ -8,6 +8,18 @@ class MyStyles {
   static MyStyles get instance => _instance;
 
   //Red
+  final TextStyle redE11429_14W500 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.redE11429,
+    fontWeight: FontWeight.w500,
+  );
+
+  final TextStyle redE11429_16W500 = TextStyle(
+    fontSize: 16.0,
+    color: MyColors.instance.redE11429,
+    fontWeight: FontWeight.w500,
+  );
+
   final TextStyle redE11429_18W500 = TextStyle(
     fontSize: 18.0,
     color: MyColors.instance.redE11429,
