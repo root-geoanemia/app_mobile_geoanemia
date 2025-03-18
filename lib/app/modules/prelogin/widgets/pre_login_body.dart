@@ -39,17 +39,12 @@ class PreLoginBody extends StatelessWidget {
                 const SizedBox(height: 20),
                 ButtonWidget(
                   onTap: () {
-                    controller.tapToGuest();
+                    controller.tapToWelcome();
                   },
                   text: "INVITADO",
                   width: 200,
                 ),
-                const SizedBox(height: 40),
-                Image.asset(
-                  MyImages.instance.imageAnemia,
 
-                  height: MediaQuery.of(context).size.height * 0.4,
-                ),
               ],
             ),
           ),

@@ -9,8 +9,8 @@ class LogoGeoAnemia extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       MyImages.instance.logoGeoAnemia,
-      width: 275.0,
-      height: 80.0,
+      width: 300.0,
+      height: 250.0,
     );
   }
 }

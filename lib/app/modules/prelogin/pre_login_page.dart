@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/modules/prelogin/widgets/pre_login_body.dart';
+import 'package:geo_anemia/app/modules/prelogin/widgets/pre_login_bottom.dart';
 
 import 'package:get/get.dart';
 
@@ -19,17 +20,13 @@ class PreLoginPage extends StatelessWidget {
               child: SafeArea(
                 child: Scaffold(
                   backgroundColor: MyColors.instance.white,
-                  body: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    controller: ScrollController(),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    child: const PreLoginBody(),
+                  body:  const PreLoginBody(),
+                  bottomNavigationBar: PreLoginBottom(),
                   ),
                 ),
               ),
             ),
-          ),
+          
     );
   }
 }

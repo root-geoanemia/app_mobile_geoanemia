@@ -16,8 +16,8 @@ class PreLoginController extends GetxController {
     update();
   }
 
-  void tapToGuest() {
-    _preLoginConnections.goToGuest();
+  void tapToWelcome() {
+    _preLoginConnections.goToWelcome();
     update();
   }
 }

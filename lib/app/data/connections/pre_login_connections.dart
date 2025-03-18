@@ -14,7 +14,7 @@ class PreLoginConnections {
     Get.toNamed(AppRoutes.instance.login);
   }
 
-  void goToGuest() {
-    Get.toNamed(AppRoutes.instance.login);
+  void goToWelcome() {
+    Get.toNamed(AppRoutes.instance.welcome);
   }
 }

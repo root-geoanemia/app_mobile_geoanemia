@@ -12,8 +12,7 @@ class PreLoginBottom extends StatelessWidget {
       builder:
           (_) => Image.asset(
             MyImages.instance.imageAnemia,
-            width: MediaQuery.of(context).size.height * 0.8,
-            height: MediaQuery.of(context).size.height * 0.5,
+            height: MediaQuery.of(context).size.height * 0.3,
           ),
     );
   }
