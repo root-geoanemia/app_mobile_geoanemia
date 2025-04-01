@@ -3,7 +3,7 @@ class AppHelpers {
   static final AppHelpers _instance = AppHelpers._internal();
   static AppHelpers get instance => _instance;
 
-  String envUrlDebug = "https://desarrollo.masuno.pe/boost/api/public/api";
+  String envUrlDebug = "http://localhost:8000";
   String envUrlProd = "https://";
 
   final String regexMail =
