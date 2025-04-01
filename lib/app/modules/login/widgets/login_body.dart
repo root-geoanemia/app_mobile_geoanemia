@@ -28,7 +28,7 @@ class LoginBody extends StatelessWidget {
                       ),
                       border: Border.all(
                         width: 3,
-                        color: MyColors.instance.redE11429,
+                        color: MyColors.instance.redEA132D,
                       ),
                       borderRadius: BorderRadius.circular(90),
                     ),
@@ -68,6 +68,22 @@ class LoginBody extends StatelessWidget {
                   },
                   isError: !controller.loginConnections.isValidPassword,
                   keyboardType: TextInputType.text,
+                ),
+                const SizedBox(height: 60),
+                ButtonWidget(
+                  onTap: () {
+                    controller.tapToWelcome();
+                  },
+                  text: "INGRESAR",
+                  width: 200,
+                ),
+                const SizedBox(height: 20),
+                ButtonWidget(
+                  onTap: () {
+                    controller.tapToWelcome();
+                  },
+                  text: "OMITIR",
+                  width: 200,
                 ),
               ],
             ),

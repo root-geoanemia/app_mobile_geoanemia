@@ -16,7 +16,7 @@ class BackArrow extends StatelessWidget {
           child: Icon(
             Icons.arrow_back_ios,
             size: 30,
-            color: MyColors.instance.redE11429,
+            color: MyColors.instance.redEA132D,
           ),
         ),
       ),

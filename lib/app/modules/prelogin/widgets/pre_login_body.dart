@@ -11,42 +11,57 @@ class PreLoginBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
       builder:
-          (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal20Vertical30,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Luchemos contra la Anemia",
-                  style: MyStyles.instance.redE11429_45W900,
-                  textAlign: TextAlign.center,
+          (controller) => Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  MyImages.instance.backgroundCerroVerde,
+                  fit: BoxFit.cover,
+                  opacity: const AlwaysStoppedAnimation(.2),
                 ),
-                const SizedBox(height: 40),
-                Text(
-                  "Ingrese como",
-                  style: MyStyles.instance.redE11429_20W500,
-                  textAlign: TextAlign.center,
+              ),
+              Padding(
+                padding: MyMargins.instance.marginHorizontal20Vertical30,
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Luchemos contra\nla Anemia",
+                      style: MyStyles.instance.redEA132D_55W500,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      "Ingresar como:",
+                      style: MyStyles.instance.redEA132D_20W500,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    ButtonWidget(
+                      onTap: () {
+                        controller.tapToLoginUser();
+                      },
+                      text: "USUARIO",
+                      width: 200,
+                    ),
+                    const SizedBox(height: 20),
+                    ButtonWidget(
+                      onTap: () {
+                        controller.tapToWelcome();
+                      },
+                      text: "INVITADO",
+                      width: 200,
+                    ),
+                    const SizedBox(height: 40),
+                    Image.asset(
+                      MyImages.instance.groupHeros,
+                      height: MediaQuery.of(context).size.height * 0.25,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 30),
-                ButtonWidget(
-                  onTap: () {
-                    controller.tapToLoginUser();
-                  },
-                  text: "USUARIO",
-                  width: 200,
-                ),
-                const SizedBox(height: 20),
-                ButtonWidget(
-                  onTap: () {
-                    controller.tapToWelcome();
-                  },
-                  text: "INVITADO",
-                  width: 200,
-                ),
-
-              ],
-            ),
+              ),
+            ],
           ),
     );
   }

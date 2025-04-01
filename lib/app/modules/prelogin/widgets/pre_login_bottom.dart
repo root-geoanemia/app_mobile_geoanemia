@@ -9,11 +9,7 @@ class PreLoginBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
-      builder:
-          (_) => Image.asset(
-            MyImages.instance.imageAnemia,
-            height: MediaQuery.of(context).size.height * 0.3,
-          ),
+      builder: (_) => Image.asset(MyImages.instance.logoCerroVerde),
     );
   }
 }

@@ -34,7 +34,7 @@ class InfoVideosControlsOverlay extends StatelessWidget {
                           child: Center(
                             child: Icon(
                               Icons.restore,
-                              color: MyColors.instance.redE11429,
+                              color: MyColors.instance.redEA132D,
                               size: 60.0,
                               semanticLabel: 'Completed',
                             ),
@@ -51,7 +51,7 @@ class InfoVideosControlsOverlay extends StatelessWidget {
                           child: Center(
                             child: Icon(
                               Icons.play_circle_fill,
-                              color: MyColors.instance.redE11429,
+                              color: MyColors.instance.redEA132D,
                               size: 60.0,
                               semanticLabel: 'Play',
                             ),
@@ -94,7 +94,7 @@ class InfoVideosControlsOverlay extends StatelessWidget {
                           value: speed,
                           child: Text(
                             '${speed}x',
-                            style: MyStyles.instance.redE11429_16W500,
+                            style: MyStyles.instance.redEA132D_16W500,
                           ),
                         ),
                     ];
@@ -106,7 +106,7 @@ class InfoVideosControlsOverlay extends StatelessWidget {
                     ),
                     child: Text(
                       '${controller.infoVideosConnections.controllerVideoPlayer.value.playbackSpeed}x',
-                      style: MyStyles.instance.redE11429_14W500,
+                      style: MyStyles.instance.redEA132D_14W500,
                     ),
                   ),
                 ),

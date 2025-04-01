@@ -29,10 +29,10 @@ class ButtonWidget extends StatelessWidget {
         height: height,
         width: width,
         decoration: BoxDecoration(
-          border: Border.all(width: 2, color: MyColors.instance.redE11429),
+          border: Border.all(width: 2, color: MyColors.instance.redEA132D),
           color:
               (isRed ?? false)
-                  ? MyColors.instance.redE11429
+                  ? MyColors.instance.redEA132D
                   : MyColors.instance.white,
           borderRadius: BorderRadius.circular(50),
         ),
@@ -42,7 +42,7 @@ class ButtonWidget extends StatelessWidget {
             style:
                 (isRed ?? false)
                     ? MyStyles.instance.white_20W500
-                    : MyStyles.instance.redE11429_20W500,
+                    : MyStyles.instance.redEA132D_20W500,
           ),
         ),
       ),

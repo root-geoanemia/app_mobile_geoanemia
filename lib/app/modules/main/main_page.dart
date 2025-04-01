@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/modules/main/widgets/main_body.dart';
+import 'package:geo_anemia/app/modules/main/widgets/main_bottom.dart';
 import 'package:get/get.dart';
 
 import '../../util/exports.dart';
@@ -19,6 +20,10 @@ class MainPage extends StatelessWidget {
                 child: Scaffold(
                   backgroundColor: MyColors.instance.white,
                   body: MainBody(),
+                  bottomNavigationBar: SizedBox(
+                    height: 60,
+                    child: MainBottom(),
+                  ),
                 ),
               ),
             ),

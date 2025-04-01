@@ -20,13 +20,15 @@ class PreLoginPage extends StatelessWidget {
               child: SafeArea(
                 child: Scaffold(
                   backgroundColor: MyColors.instance.white,
-                  body:  const PreLoginBody(),
-                  bottomNavigationBar: PreLoginBottom(),
+                  body: const PreLoginBody(),
+                  bottomNavigationBar: SizedBox(
+                    height: 60,
+                    child: PreLoginBottom(),
                   ),
                 ),
               ),
             ),
-          
+          ),
     );
   }
 }

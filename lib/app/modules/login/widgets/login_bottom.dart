@@ -10,28 +10,7 @@ class LoginBottom extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<LoginController>(
       builder:
-          (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal25Vertical10,
-            child: Column(
-              children: [
-                ButtonWidget(
-                  onTap: () {
-                    controller.tapToWelcome();
-                  },
-                  text: "INGRESAR",
-                  width: 200,
-                ),
-                const SizedBox(height: 20),
-                ButtonWidget(
-                  onTap: () {
-                    controller.tapToWelcome();
-                  },
-                  text: "OMITIR",
-                  width: 200,
-                ),
-              ],
-            ),
-          ),
+          (_) => Image.asset(MyImages.instance.logoCerroVerde, height: 105),
     );
   }
 }

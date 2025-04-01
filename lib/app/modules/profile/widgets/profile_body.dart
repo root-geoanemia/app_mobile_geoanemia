@@ -28,7 +28,7 @@ class ProfileBody extends StatelessWidget {
                       ),
                       border: Border.all(
                         width: 3,
-                        color: MyColors.instance.redE11429,
+                        color: MyColors.instance.redEA132D,
                       ),
                       borderRadius: BorderRadius.circular(90),
                     ),
@@ -37,7 +37,7 @@ class ProfileBody extends StatelessWidget {
                 const SizedBox(height: 50),
                 Row(
                   children: [
-                    Text("Nombre:", style: MyStyles.instance.redE11429_18W700),
+                    Text("Nombre:", style: MyStyles.instance.redEA132D_18W700),
                     const SizedBox(width: 5),
                     Text("Rodrigo ", style: MyStyles.instance.black_16W500),
                   ],
@@ -47,7 +47,7 @@ class ProfileBody extends StatelessWidget {
                   children: [
                     Text(
                       "Apellidos:",
-                      style: MyStyles.instance.redE11429_18W700,
+                      style: MyStyles.instance.redEA132D_18W700,
                     ),
                     const SizedBox(width: 5),
                     Text(
@@ -59,7 +59,7 @@ class ProfileBody extends StatelessWidget {
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    Text("Email:", style: MyStyles.instance.redE11429_18W700),
+                    Text("Email:", style: MyStyles.instance.redEA132D_18W700),
                     const SizedBox(width: 5),
                     Text(
                       "rodrigodelgado@yopmail.com",
@@ -72,7 +72,7 @@ class ProfileBody extends StatelessWidget {
                   children: [
                     Text(
                       "Contraseña:",
-                      style: MyStyles.instance.redE11429_18W700,
+                      style: MyStyles.instance.redEA132D_18W700,
                     ),
                     const SizedBox(width: 5),
                     Text("********", style: MyStyles.instance.black_16W500),

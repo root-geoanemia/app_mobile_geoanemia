@@ -85,23 +85,12 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: BarlowSemiCondensed
+    - family: Aileron
       fonts:
-        - asset: assets/fonts/BarlowSemiCondensed-Black.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-BlackItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-Bold.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-BoldItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-ExtraBold.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-ExtraBoldItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-ExtraLight.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-ExtraLightItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-Italic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-Light.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-LightItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-Medium.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-MediumItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-Regular.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-SemiBold.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-SemiBoldItalic.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-Thin.ttf
-        - asset: assets/fonts/BarlowSemiCondensed-ThinItalic.ttf
+        - asset: assets/fonts/Aileron-Regular.otf
+        - asset: assets/fonts/Aileron-SemiBold.otf
+        - asset: assets/fonts/Aileron-SemiBoldItalic.otf
+
+    - family: ArchivoBlack
+      fonts:
+        - asset: assets/fonts/ArchivoBlack-Regular.ttf

@@ -16,7 +16,7 @@ class InfoVideosBody extends StatelessWidget {
               (controller.infoVideosConnections.loading)
                   ? Center(
                     child: CircularProgressIndicator(
-                      color: MyColors.instance.redE11429,
+                      color: MyColors.instance.redEA132D,
                     ),
                   )
                   : Container(
@@ -39,7 +39,7 @@ class InfoVideosBody extends StatelessWidget {
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   width: 2,
-                                  color: MyColors.instance.redE11429,
+                                  color: MyColors.instance.redEA132D,
                                 ),
                                 borderRadius: BorderRadius.circular(20),
                               ),

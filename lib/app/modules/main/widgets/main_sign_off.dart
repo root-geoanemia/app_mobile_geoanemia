@@ -33,7 +33,7 @@ class MainSignOff extends StatelessWidget {
                       },
                       child: Icon(
                         Icons.close,
-                        color: MyColors.instance.redE11429,
+                        color: MyColors.instance.redEA132D,
                         size: 24,
                       ),
                     ),
@@ -42,7 +42,7 @@ class MainSignOff extends StatelessWidget {
                   Center(
                     child: Text(
                       "¿Estás seguro de que quieres cerrar sesión?",
-                      style: MyStyles.instance.redE11429_18W700,
+                      style: MyStyles.instance.redEA132D_18W700,
                       textAlign: TextAlign.center,
                     ),
                   ),

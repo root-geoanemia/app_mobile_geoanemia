@@ -37,7 +37,7 @@ class LoginPage extends StatelessWidget {
                       child: const LoginBody(),
                     ),
                     bottomNavigationBar: SizedBox(
-                      height: 200,
+                      height: 60,
                       child: LoginBottom(),
                     ),
                   ),

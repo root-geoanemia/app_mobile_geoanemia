@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: MyColors.instance.white,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
         useMaterial3: true,
-        fontFamily: "BarlowSemiCondensed",
+        fontFamily: "Aileron",
       ),
       home: const SplashPage(),
       initialBinding: SplashBinding(),

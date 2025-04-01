@@ -10,55 +10,65 @@ class MainBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<MainController>(
       builder:
-          (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal25Vertical30,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                InkWell(
-                  onTap: () {
-                    controller.tapToWelcome();
-                  },
-                  child: Text(
-                    "Inicio",
-                    style: MyStyles.instance.redE11429_45W900,
-                  ),
+          (controller) => Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  MyImages.instance.backgroundCerroVerde,
+                  fit: BoxFit.cover,
+                  opacity: const AlwaysStoppedAnimation(.2),
                 ),
-                const SizedBox(height: 20),
-                InkWell(
-                  onTap: () {
-                    controller.tapToInfoVideos();
-                  },
-                  child: Text(
-                    "Videos",
-                    style: MyStyles.instance.redE11429_45W900,
-                  ),
+              ),
+              Padding(
+                padding: MyMargins.instance.marginHorizontal25Vertical20,
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        controller.tapToWelcome();
+                      },
+                      child: Text(
+                        "Inicio",
+                        style: MyStyles.instance.redEA132D_45W500,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    InkWell(
+                      onTap: () {
+                        controller.tapToInfoVideos();
+                      },
+                      child: Text(
+                        "Videos",
+                        style: MyStyles.instance.redEA132D_45W500,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    InkWell(
+                      onTap: () {
+                        controller.tapToProfile();
+                      },
+                      child: Text(
+                        "Perfil",
+                        style: MyStyles.instance.redEA132D_45W500,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    InkWell(
+                      onTap: () {
+                        controller.tapToSignOffDialog();
+                      },
+                      child: Text(
+                        "Cerrar Sesión",
+                        style: MyStyles.instance.redEA132D_45W500,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 20),
-                InkWell(
-                  onTap: () {
-                    controller.tapToProfile();
-                  },
-                  child: Text(
-                    "Perfil",
-                    style: MyStyles.instance.redE11429_45W900,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                InkWell(
-                  onTap: () {
-                    controller.tapToSignOffDialog();
-                  },
-                  child: Text(
-                    "Cerrar Sesión",
-                    style: MyStyles.instance.redE11429_45W900,
-                  ),
-                ),
-                const SizedBox(height: 20),
-              ],
-            ),
+              ),
+            ],
           ),
     );
   }

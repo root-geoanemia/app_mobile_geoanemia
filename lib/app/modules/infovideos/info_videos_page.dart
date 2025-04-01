@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/modules/infovideos/widgets/info_videos_appbar.dart';
 import 'package:geo_anemia/app/modules/infovideos/widgets/info_videos_body.dart';
+import 'package:geo_anemia/app/modules/infovideos/widgets/info_videos_bottom.dart';
 import 'package:get/get.dart';
 
 import '../../util/exports.dart';
@@ -30,6 +31,12 @@ class InfoVideosPage extends StatelessWidget {
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     child: const InfoVideosBody(),
                   ),
+                  bottomNavigationBar: /* Container(
+                    height: 100,
+                    color: MyColors.instance.orangeFF6900,
+                    child: InfoVideosBottom(),
+                  ),*/
+                      InfoVideosBottom(),
                 ),
               ),
             ),

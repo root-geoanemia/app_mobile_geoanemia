@@ -51,7 +51,7 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
   Widget build(BuildContext context) {
     return (widget.isPassword ?? false)
         ? TextFormField(
-          style: MyStyles.instance.redE11429_18W500,
+          style: MyStyles.instance.redEA132D_18W600,
           onChanged: widget.onChanged,
           controller: widget.controller,
           autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -61,7 +61,7 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
           textAlign: TextAlign.start,
           textInputAction: TextInputAction.next,
           autocorrect: false,
-          cursorColor: MyColors.instance.redE11429,
+          cursorColor: MyColors.instance.redEA132D,
           focusNode: widget.focusNode,
           keyboardType: widget.keyboardType,
           onFieldSubmitted: widget.onSubmitted,
@@ -73,12 +73,12 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
                   (widget.isVisiblePass!)
                       ? Icon(
                         Icons.visibility_off,
-                        color: MyColors.instance.redE11429,
+                        color: MyColors.instance.redEA132D,
                         size: 21,
                       )
                       : Icon(
                         Icons.visibility,
-                        color: MyColors.instance.redE11429,
+                        color: MyColors.instance.redEA132D,
                         size: 21,
                       ),
             ),
@@ -88,39 +88,39 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
             focusColor: MyColors.instance.white,
             hintText: widget.text ?? "",
-            hintStyle: MyStyles.instance.redE11429_18W500,
-            errorStyle: MyStyles.instance.redE11429_18W500,
+            hintStyle: MyStyles.instance.redEA132D_18W600,
+            errorStyle: MyStyles.instance.redEA132D_18W600,
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
           ),
         )
         : TextFormField(
-          style: MyStyles.instance.redE11429_18W500,
+          style: MyStyles.instance.redEA132D_18W600,
           onChanged: widget.onChanged,
           controller: widget.controller,
           readOnly: widget.readOnly ?? false,
@@ -132,7 +132,7 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
           minLines: widget.minLines,
           maxLines: widget.maxLines ?? 1,
           maxLength: widget.maxLength ?? 999999,
-          cursorColor: MyColors.instance.redE11429,
+          cursorColor: MyColors.instance.redEA132D,
           focusNode: widget.focusNode,
           onFieldSubmitted: widget.onSubmitted,
           textInputAction: TextInputAction.next,
@@ -148,32 +148,32 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
-            focusColor: MyColors.instance.redE11429,
+            focusColor: MyColors.instance.redEA132D,
             hintText: widget.text ?? "",
-            hintStyle: MyStyles.instance.redE11429_18W500,
-            errorStyle: MyStyles.instance.redE11429_18W500,
+            hintStyle: MyStyles.instance.redEA132D_18W600,
+            errorStyle: MyStyles.instance.redEA132D_18W600,
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(
-                color: MyColors.instance.redE11429,
+                color: MyColors.instance.redEA132D,
                 width: 1.0,
               ),
             ),

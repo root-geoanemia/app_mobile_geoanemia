@@ -9,6 +9,7 @@ class MyColors {
   final Color white = const Color(0xffffffff);
   final Color black = const Color(0xff000000);
   final Color backgroundColor = const Color(0xffFEFEFF);
-  final Color redE11429 = const Color(0xffE11429);
+  final Color redEA132D = const Color(0xffEA132D);
   final Color greyD9D9D9 = const Color(0xffD9D9D9);
+  final Color orangeFF6900 = const Color(0xffFF6900);
 }

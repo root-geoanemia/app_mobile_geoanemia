@@ -16,7 +16,7 @@ class InfoVideosAppbar extends StatelessWidget {
               children: [
                 const BackArrow(),
                 const SizedBox(width: 10),
-                Text("Videos", style: MyStyles.instance.redE11429_45W900),
+                Text("Videos", style: MyStyles.instance.redEA132D_45W500),
               ],
             ),
           ),
