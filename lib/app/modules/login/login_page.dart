@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/data/others/dialogs_api.dart';
 import 'package:geo_anemia/app/modules/login/widgets/login_appbar.dart';
 import 'package:geo_anemia/app/modules/login/widgets/login_body.dart';
 import 'package:geo_anemia/app/modules/login/widgets/login_bottom.dart';
@@ -7,7 +8,7 @@ import 'package:get/get.dart';
 
 import '../../util/exports.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatelessWidget with DialogApi {
   const LoginPage({super.key});
 
   @override

@@ -72,7 +72,10 @@ class LoginBody extends StatelessWidget {
                 const SizedBox(height: 60),
                 ButtonWidget(
                   onTap: () {
-                    controller.tapToWelcome();
+                    FocusScope.of(
+                      context,
+                    ).requestFocus(controller.loginConnections.fieldName);
+                    controller.setToLogin();
                   },
                   text: "INGRESAR",
                   width: 200,

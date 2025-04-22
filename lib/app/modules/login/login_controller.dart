@@ -30,4 +30,9 @@ class LoginController extends GetxController {
     _loginConnections.goToWelcome();
     update();
   }
+
+  void setToLogin(){
+    _loginConnections.setLogin();
+    update();
+  }
 }

@@ -6,3 +6,4 @@ export 'app_helpers.dart';
 export 'global_widgets.dart';
 export 'logger_util.dart';
 export 'network.dart';
+export 'models.dart';
