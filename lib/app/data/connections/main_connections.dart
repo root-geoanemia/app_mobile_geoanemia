@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/modules/main/widgets/main_sign_off.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
@@ -32,4 +34,6 @@ class MainConnections {
     //Prefs.remove(AppHelpers.instance.rememberMe);
     Get.offAllNamed(AppRoutes.instance.splash);
   }
+
+  
 }

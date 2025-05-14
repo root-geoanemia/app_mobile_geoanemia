@@ -1,5 +1,7 @@
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 
@@ -10,22 +12,39 @@ class GeoAnemiaServices {
 
   final NetworkUtil _net = NetworkUtil();
 
-  //Onboarding
-  /*Future<OnboardingModel> getOnboarding() async {
+  //Me
+  Future<String> getMe() async {
     try {
-      final data = await _net.get(url: '/onboarding');
-      return OnboardingModel.fromJson(data);
+      final data = await _net.get(url: '/api/users/me/');
+      //return OnboardingModel.fromJson(data);
+      return data;
     } catch (e) {
-      debugPrint('Error api getOnboarding $e');
+      log('Error api getMe $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {
         throw GeoAnemiaException(e.toString(), 500);
       }
     }
-  }*/
+  }
 
-  //Register
+  //Profile
+  Future<String> getProfile() async {
+    try {
+      final data = await _net.get(url: '/api/users/profile/');
+      //return OnboardingModel.fromJson(data);
+      return data;
+    } catch (e) {
+      log('Error api getProfile $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Login
   Future<LoginModel> setLogin({
     required String email, required String password
   }) async {
@@ -40,6 +59,135 @@ class GeoAnemiaServices {
       return LoginModel.fromJson(data);
     } catch (e) {
       log('Error api setLogin $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Register
+  Future<LoginModel> setSignUp({
+    required String name,required String email, required String password
+  }) async {
+    try {
+      final data = await _net.post(
+        url: '/api/users/signup/',
+        map: {
+          'name': name,
+          'email': email,
+          'password': password,
+        },
+      );
+      return LoginModel.fromJson(data);
+    } catch (e) {
+      log('Error api setSignUp $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get 1 Information
+  Future<String> getInformation({required String idInformation}) async {
+    try {
+      final data = await _net.get(url: '/api/information/$idInformation/');
+      //return OnboardingModel.fromJson(data);
+      return data;
+    } catch (e) {
+      log('Error api getInformation $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Information
+  Future<String> getAllInformation() async {
+    try {
+      final data = await _net.get(url: '/api/information/');
+      //return OnboardingModel.fromJson(data);
+      return data;
+    } catch (e) {
+      log('Error api getAllInformation $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Create Information
+  Future<LoginModel> setCreateInfo({
+    required String title, required String description, required String content, required File file
+  }) async {
+    try {
+      final data = await _net.post(
+        url: '/api/information/',
+        map: {
+          'title': title,
+          'description': description,
+          'content': content,
+          'file':
+                await MultipartFile.fromFile(file.path,
+                    filename: file.path.split("/").last)
+        },
+      );
+      return LoginModel.fromJson(data);
+    } catch (e) {
+      log('Error api setCreateInfo $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Actualizar Information
+  Future<LoginModel> updateInfo({
+     String? title,  String? description,  String? content,  File? file
+  }) async {
+    try {
+      final data = await _net.patch(
+        url: '/api/information/2/',
+        data: {
+          'title': title,
+          'description': description,
+          'content': content,
+          'file': (file == null)
+                ? null
+                :
+                await MultipartFile.fromFile(file.path,
+                    filename: file.path.split("/").last)
+        },
+      );
+      return LoginModel.fromJson(data);
+    } catch (e) {
+      log('Error api updateInfo $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Delete Information
+  Future<LoginModel> deleteInfo() async {
+    try {
+      final data = await _net.delete(
+        url: '/api/information/2/',
+      );
+      return LoginModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteInfo $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

@@ -19,4 +19,4 @@ enum ApiStatus {
   final String name;
 }
 
-enum ColorLoader { white, blue, none }
+enum ColorLoader { white, blue,red, none }

@@ -79,7 +79,6 @@ class LoginConnections {
         print("Este es el token: $token");
         _nameController.text = "";
         _passwordController.text = "";
-        
         _loginPage.closeDialogLoader();
         goToWelcome();
      

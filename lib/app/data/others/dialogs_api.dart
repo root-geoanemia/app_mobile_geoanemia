@@ -14,7 +14,7 @@ abstract mixin class DialogApi {
       case ColorLoader.white:
         color = Colors.white;
         break;
-      case ColorLoader.blue:
+      case ColorLoader.red:
         color = MyColors.instance.redEA132D;
         break;
       default:

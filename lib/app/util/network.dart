@@ -132,6 +132,80 @@ class NetworkUtil {
         .catchError((error) => logger.d("EL ERROR $error"));
   }
 
+  // PATCH
+  Future<dynamic> patch({
+    String url = '',
+    Map<String, dynamic>? data,
+    String? token,
+  }) async {
+    if (!await _checkInternetConnection()) {
+      throw noInternet;
+    }
+
+    if (token != null) {
+      _dio.options.headers.addAll({"Authorization": token});
+    } else {
+      _dio.options.headers.remove("Authorization");
+    }
+
+    _dio.options.contentType = Headers.jsonContentType;
+
+    logger.d("URL PATCH: ${AppConfig.instance.networkUrl}$url");
+    logger.d("Headers: ${_dio.options.headers}");
+    logger.d("Body: $data");
+
+    try {
+      final response = await _dio.patch(
+        url,
+        data: data,
+        options: Options(method: 'PATCH', responseType: ResponseType.json),
+      );
+
+      logger.d("Response [${response.statusCode}]: $response");
+      return response.data;
+    } on DioException catch (e) {
+      logger.d("EL ERROR Dio Exception : $e");
+      rethrow;
+    }
+  }
+
+  // DELETE
+  Future<dynamic> delete({
+    String url = '',
+    Map<String, dynamic>? data,
+    String? token,
+  }) async {
+    if (!await _checkInternetConnection()) {
+      throw noInternet;
+    }
+
+    if (token != null) {
+      _dio.options.headers.addAll({"Authorization": token});
+    } else {
+      _dio.options.headers.remove("Authorization");
+    }
+
+    _dio.options.contentType = Headers.jsonContentType;
+
+    logger.d("URL DELETE: ${AppConfig.instance.networkUrl}$url");
+    logger.d("Headers: ${_dio.options.headers}");
+    if (data != null) logger.d("Body: $data");
+
+    try {
+      final response = await _dio.delete(
+        url,
+        data: data,
+        options: Options(method: 'DELETE', responseType: ResponseType.json),
+      );
+
+      logger.d("Response [${response.statusCode}]: $response");
+      return response.data;
+    } on DioException catch (e) {
+      logger.d("EL ERROR Dio Exception : $e");
+      rethrow;
+    }
+  }
+
   Future<bool> _checkInternetConnection() async {
     var connectivityResult = await (Connectivity().checkConnectivity());
     // ignore: unrelated_type_equality_checks

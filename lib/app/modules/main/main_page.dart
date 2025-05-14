@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/data/others/dialogs_api.dart';
 import 'package:geo_anemia/app/modules/main/widgets/main_body.dart';
 import 'package:geo_anemia/app/modules/main/widgets/main_bottom.dart';
 import 'package:get/get.dart';
 
 import '../../util/exports.dart';
 
-class MainPage extends StatelessWidget {
+class MainPage extends StatelessWidget with DialogApi  {
   const MainPage({super.key});
 
   @override
