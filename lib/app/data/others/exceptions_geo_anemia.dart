@@ -6,7 +6,7 @@ class GeoAnemiaException implements Exception {
 
   @override
   String toString() {
-    return 'Boost Exception -> $msg - $code';
+    return 'GeoAnemia Exception -> $msg - $code';
   }
 
   bool get offline => msg == 'NO INTERNET';

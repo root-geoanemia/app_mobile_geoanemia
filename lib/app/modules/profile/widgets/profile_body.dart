@@ -39,7 +39,7 @@ class ProfileBody extends StatelessWidget {
                   children: [
                     Text("Nombre:", style: MyStyles.instance.redEA132D_18W700),
                     const SizedBox(width: 5),
-                    Text("Rodrigo ", style: MyStyles.instance.black_16W500),
+                    Text("Admin", style: MyStyles.instance.black_16W500),
                   ],
                 ),
                 const SizedBox(height: 10),
@@ -51,7 +51,7 @@ class ProfileBody extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      "Delgado Juarez",
+                      "Geoanemia",
                       style: MyStyles.instance.black_16W500,
                     ),
                   ],
@@ -62,7 +62,7 @@ class ProfileBody extends StatelessWidget {
                     Text("Email:", style: MyStyles.instance.redEA132D_18W700),
                     const SizedBox(width: 5),
                     Text(
-                      "rodrigodelgado@yopmail.com",
+                      controller.profileConnections.email,
                       style: MyStyles.instance.black_16W500,
                     ),
                   ],

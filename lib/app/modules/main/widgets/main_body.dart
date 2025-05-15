@@ -21,6 +21,26 @@ class MainBody extends StatelessWidget {
               ),
               Padding(
                 padding: MyMargins.instance.marginHorizontal25Vertical20,
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: InkWell(
+                    onTap: () {
+                      controller.tapToSignOffDialog();
+                    },
+                    child: Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(50),
+                            color: MyColors.instance.redEA132D,
+                          ),
+                          child: Icon(Icons.close, size: 30),
+                        ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: MyMargins.instance.marginHorizontal25Vertical20,
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.center,

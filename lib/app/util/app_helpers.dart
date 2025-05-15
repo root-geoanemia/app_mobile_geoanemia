@@ -4,7 +4,7 @@ class AppHelpers {
   static AppHelpers get instance => _instance;
 
   String envUrlDebug = "http://localhost:8000";
-  String envUrlProd = "https://";
+  String envUrlProd = "http://54.144.216.202";
   final String tokenKeyPrefs = "token";
 
   final String regexMail =

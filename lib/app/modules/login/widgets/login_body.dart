@@ -11,85 +11,97 @@ class LoginBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<LoginController>(
       builder:
-          (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal20Vertical30,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Center(
-                  child: Container(
-                    width: 120,
-                    height: 120,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(MyImages.instance.profileAnonymous),
-                        fit: BoxFit.cover,
+          (controller) => Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  MyImages.instance.backgroundCerroVerde,
+                  fit: BoxFit.cover,
+                  opacity: const AlwaysStoppedAnimation(.2),
+                ),
+              ),
+              Padding(
+                padding: MyMargins.instance.marginHorizontal20Vertical30,
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 120,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            image: AssetImage(MyImages.instance.profileAnonymous),
+                            fit: BoxFit.cover,
+                          ),
+                          border: Border.all(
+                            width: 3,
+                            color: MyColors.instance.redEA132D,
+                          ),
+                          borderRadius: BorderRadius.circular(90),
+                        ),
                       ),
-                      border: Border.all(
-                        width: 3,
-                        color: MyColors.instance.redEA132D,
-                      ),
-                      borderRadius: BorderRadius.circular(90),
                     ),
-                  ),
+                    const SizedBox(height: 50),
+                    FormFieldWidget(
+                      text: "Nombre",
+                      onChanged: (value) {
+                        controller.validateName(value);
+                      },
+                      controller: controller.loginConnections.nameController,
+                      focusNode: controller.loginConnections.fieldName,
+                      onSubmitted: (p0) {
+                        FocusScope.of(
+                          context,
+                        ).requestFocus(controller.loginConnections.fieldPassword);
+                      },
+                      isError: !controller.loginConnections.isValidName,
+                      keyboardType: TextInputType.text,
+                    ),
+                    const SizedBox(height: 20),
+                    FormFieldWidget(
+                      text: "Contraseña",
+                      isPassword: true,
+                      isVisiblePass: controller.loginConnections.isVisiblePass,
+                      tapViewPass: () {
+                        controller.tapViewPassw();
+                      },
+                      onChanged: (value) {
+                        controller.validatePassword(value);
+                      },
+                      controller: controller.loginConnections.passwordController,
+                      focusNode: controller.loginConnections.fieldPassword,
+                      onSubmitted: (p0) {
+                        FocusScope.of(context).unfocus();
+                      },
+                      isError: !controller.loginConnections.isValidPassword,
+                      keyboardType: TextInputType.text,
+                    ),
+                    const SizedBox(height: 60),
+                    ButtonWidget(
+                      onTap: () {
+                        FocusScope.of(
+                          context,
+                        ).requestFocus(controller.loginConnections.fieldName);
+                        controller.setToLogin();
+                      },
+                      text: "INGRESAR",
+                      width: 200,
+                    ),
+                    const SizedBox(height: 20),
+                    ButtonWidget(
+                      onTap: () {
+                        controller.tapToWelcome();
+                      },
+                      text: "OMITIR",
+                      width: 200,
+                    ),
+                    const SizedBox(height: 60),
+                  ],
                 ),
-                const SizedBox(height: 50),
-                FormFieldWidget(
-                  text: "Nombre",
-                  onChanged: (value) {
-                    controller.validateName(value);
-                  },
-                  controller: controller.loginConnections.nameController,
-                  focusNode: controller.loginConnections.fieldName,
-                  onSubmitted: (p0) {
-                    FocusScope.of(
-                      context,
-                    ).requestFocus(controller.loginConnections.fieldPassword);
-                  },
-                  isError: !controller.loginConnections.isValidName,
-                  keyboardType: TextInputType.text,
-                ),
-                const SizedBox(height: 20),
-                FormFieldWidget(
-                  text: "Contraseña",
-                  isPassword: true,
-                  isVisiblePass: controller.loginConnections.isVisiblePass,
-                  tapViewPass: () {
-                    controller.tapViewPassw();
-                  },
-                  onChanged: (value) {
-                    controller.validatePassword(value);
-                  },
-                  controller: controller.loginConnections.passwordController,
-                  focusNode: controller.loginConnections.fieldPassword,
-                  onSubmitted: (p0) {
-                    FocusScope.of(context).unfocus();
-                  },
-                  isError: !controller.loginConnections.isValidPassword,
-                  keyboardType: TextInputType.text,
-                ),
-                const SizedBox(height: 60),
-                ButtonWidget(
-                  onTap: () {
-                    FocusScope.of(
-                      context,
-                    ).requestFocus(controller.loginConnections.fieldName);
-                    controller.setToLogin();
-                  },
-                  text: "INGRESAR",
-                  width: 200,
-                ),
-                const SizedBox(height: 20),
-                ButtonWidget(
-                  onTap: () {
-                    controller.tapToWelcome();
-                  },
-                  text: "OMITIR",
-                  width: 200,
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
     );
   }

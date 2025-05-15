@@ -15,6 +15,7 @@ class InfoVideosController extends GetxController {
   void onReady() async {
     super.onReady();
     await _getInfoVideos();
+    //await _getAllInfo();
   }
 
   @override
@@ -31,6 +32,11 @@ class InfoVideosController extends GetxController {
 
   Future<void> _getInfoVideos() async {
     await _infoVideosConnections.getInfoVideos();
+    update();
+  }
+
+  Future<void> _getAllInfo() async {
+    await _infoVideosConnections.getAllInfo();
     update();
   }
 }

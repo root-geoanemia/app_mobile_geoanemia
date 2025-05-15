@@ -2,8 +2,11 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:geo_anemia/app/data/models/allinformation_model.dart';
+import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/util/exports.dart';
+import 'package:geo_anemia/app/util/user_util.dart';
 
 class GeoAnemiaServices {
   GeoAnemiaServices._internal();
@@ -29,11 +32,10 @@ class GeoAnemiaServices {
   }
 
   //Profile
-  Future<String> getProfile() async {
+  Future<ProfileModel> getProfile() async {
     try {
-      final data = await _net.get(url: '/api/users/profile/');
-      //return OnboardingModel.fromJson(data);
-      return data;
+      final data = await _net.get(url: '/api/users/profile/', token: "Bearer ${UserUtil.getToken()}");
+      return ProfileModel.fromJson(data);
     } catch (e) {
       log('Error api getProfile $e');
       if (e is GeoAnemiaException) {
@@ -108,11 +110,11 @@ class GeoAnemiaServices {
   }
 
   //Get All Information
-  Future<String> getAllInformation() async {
+  Future<List<AllInformationModel>> getAllInformation() async {
     try {
-      final data = await _net.get(url: '/api/information/');
-      //return OnboardingModel.fromJson(data);
-      return data;
+      final data = await _net.get(url: '/api/information/', token: "Bearer ${UserUtil.getToken()}");
+      //return AllInformationModel.fromJson(data);
+      return List<AllInformationModel>.from(data.map((x) => AllInformationModel.fromJson(x)));
     } catch (e) {
       log('Error api getAllInformation $e');
       if (e is GeoAnemiaException) {

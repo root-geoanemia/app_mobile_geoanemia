@@ -10,4 +10,17 @@ class ProfileController extends GetxController {
     super.onInit();
     _profileConnections = ProfileConnections();
   }
+
+  @override
+  void onReady() async {
+    super.onReady();
+    await _getProfile();
+  }
+
+  Future<void> _getProfile() async {
+    await _profileConnections.getProfile();
+    update();
+  }
+
+
 }

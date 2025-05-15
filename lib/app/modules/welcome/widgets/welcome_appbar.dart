@@ -12,7 +12,26 @@ class WelcomeAppbar extends StatelessWidget {
       builder:
           (controller) => Container(
             padding: MyMargins.instance.marginHorizontal25,
-            child: const BackArrow(),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const BackArrow(),
+                InkWell(
+                  onTap: () {
+                    controller.tapToMain();
+                  },
+                  child: Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
+                      color: MyColors.instance.redEA132D,
+                    ),
+                    child: Icon(Icons.menu, size: 30),
+                  ),
+                )
+              ],
+            ),
           ),
     );
   }

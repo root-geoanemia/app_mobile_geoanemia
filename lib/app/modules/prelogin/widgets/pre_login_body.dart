@@ -11,15 +11,7 @@ class PreLoginBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
       builder:
-          (controller) => Stack(
-            children: [
-              Positioned.fill(
-                child: Image.asset(
-                  MyImages.instance.backgroundCerroVerde,
-                  fit: BoxFit.cover,
-                  opacity: const AlwaysStoppedAnimation(.2),
-                ),
-              ),
+          (controller) => 
               Padding(
                 padding: MyMargins.instance.marginHorizontal20Vertical30,
                 child: Column(
@@ -61,8 +53,7 @@ class PreLoginBody extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
-          ),
+            
     );
   }
 }

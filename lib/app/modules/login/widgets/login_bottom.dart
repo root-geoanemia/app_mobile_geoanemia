@@ -10,7 +10,7 @@ class LoginBottom extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<LoginController>(
       builder:
-          (_) => Image.asset(MyImages.instance.logoCerroVerde, height: 105),
+          (_) => Image.asset(MyImages.instance.logoCerroVerde),
     );
   }
 }

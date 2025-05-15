@@ -23,7 +23,8 @@ class InfoVideosBody extends StatelessWidget {
                     height: MediaQuery.sizeOf(context).height * 0.85,
                     padding: MyMargins.instance.marginHorizontal25Vertical20,
                     child: ListView.builder(
-                      itemCount: 8,
+                      //itemCount: controller.infoVideosConnections.allInformationModel.length,
+                      itemCount: 1,
                       physics: const AlwaysScrollableScrollPhysics(),
                       shrinkWrap: false,
                       controller:
@@ -73,6 +74,7 @@ class InfoVideosBody extends StatelessWidget {
                             const SizedBox(height: 10),
                             Text(
                               "Descripción del video de anemia videos, notas, infografías y recetas, Descripcion del video de anemia videos, notas, infografías y recetas, Descripcion del video de anemia videos, notas, infografías y recetas",
+                              //controller.infoVideosConnections.allInformationModel[index].description!,
                               style: MyStyles.instance.black_16W500,
                               textAlign: TextAlign.justify,
                             ),
