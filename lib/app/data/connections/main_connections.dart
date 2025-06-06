@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/modules/main/widgets/main_sign_off.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
@@ -15,7 +13,7 @@ class MainConnections {
   }
 
   void goToWelcome() {
-    Get.until((route) => route.settings.name == AppRoutes.instance.welcome);
+    Get.toNamed(AppRoutes.instance.newWelcome);
   }
 
   void goToInfoVideos() {
@@ -34,6 +32,4 @@ class MainConnections {
     //Prefs.remove(AppHelpers.instance.rememberMe);
     Get.offAllNamed(AppRoutes.instance.splash);
   }
-
-  
 }

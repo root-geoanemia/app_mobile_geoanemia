@@ -15,7 +15,7 @@ class BackArrow extends StatelessWidget {
           onTap: (onTap != null) ? onTap : Get.back,
           child: Icon(
             Icons.arrow_back_ios,
-            size: 30,
+            size: 25,
             color: MyColors.instance.redEA132D,
           ),
         ),

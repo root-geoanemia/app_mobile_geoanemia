@@ -25,3 +25,21 @@ export 'package:geo_anemia/app/modules/infovideos/info_videos_page.dart';
 export 'package:geo_anemia/app/modules/profile/profile_binding.dart';
 export 'package:geo_anemia/app/modules/profile/profile_controller.dart';
 export 'package:geo_anemia/app/modules/profile/profile_page.dart';
+
+export 'package:geo_anemia/app/modules/newwelcome/new_welcome_binding.dart';
+export 'package:geo_anemia/app/modules/newwelcome/new_welcome_controller.dart';
+export 'package:geo_anemia/app/modules/newwelcome/new_welcome_page.dart';
+
+export 'package:geo_anemia/app/modules/childprofile/child_profile_controller.dart';
+export 'package:geo_anemia/app/modules/childprofile/child_profile_page.dart';
+
+export 'package:geo_anemia/app/modules/newmain/new_main_binding.dart';
+export 'package:geo_anemia/app/modules/newmain/new_main_controller.dart';
+export 'package:geo_anemia/app/modules/newmain/new_main_page.dart';
+
+export 'package:geo_anemia/app/modules/scheduledetail/schedule_detail_binding.dart';
+export 'package:geo_anemia/app/modules/scheduledetail/schedule_detail_controller.dart';
+export 'package:geo_anemia/app/modules/scheduledetail/schedule_detail_page.dart';
+
+export 'package:geo_anemia/app/modules/searchchild/search_child_controller.dart';
+export 'package:geo_anemia/app/modules/searchchild/search_child_page.dart';

@@ -11,7 +11,7 @@ class WelcomeBody extends StatelessWidget {
     return GetBuilder<WelcomeController>(
       builder:
           (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal25Vertical30,
+            padding: MyMargins.instance.marginHorizontal25Vertical25,
             child: Column(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.center,

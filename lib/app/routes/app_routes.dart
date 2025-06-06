@@ -10,4 +10,8 @@ class AppRoutes {
   final main = '/main';
   final profile = '/profile';
   final infoVideos = '/infovideos';
+  final newWelcome = '/newwelcome';
+  final childProfile = '/childprofile';
+  final newMain = '/newmain';
+  final scheduleDetail = '/scheduledetail';
 }

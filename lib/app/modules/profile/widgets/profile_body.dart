@@ -11,7 +11,7 @@ class ProfileBody extends StatelessWidget {
     return GetBuilder<ProfileController>(
       builder:
           (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal25Vertical30,
+            padding: MyMargins.instance.marginHorizontal25Vertical25,
             child: Column(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.start,
@@ -50,10 +50,7 @@ class ProfileBody extends StatelessWidget {
                       style: MyStyles.instance.redEA132D_18W700,
                     ),
                     const SizedBox(width: 5),
-                    Text(
-                      "Geoanemia",
-                      style: MyStyles.instance.black_16W500,
-                    ),
+                    Text("Geoanemia", style: MyStyles.instance.black_16W500),
                   ],
                 ),
                 const SizedBox(height: 10),

@@ -1,3 +1,6 @@
+import 'package:geo_anemia/app/modules/newwelcome/new_welcome_binding.dart';
+import 'package:geo_anemia/app/modules/newwelcome/new_welcome_page.dart';
+import 'package:geo_anemia/app/modules/scheduledetail/schedule_detail_page.dart';
 import 'package:get/get.dart';
 
 import '../util/exports.dart';
@@ -69,6 +72,36 @@ class AppPages {
         return pp;
       },
       binding: ProfileBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.newWelcome,
+      page: () {
+        const nwp = NewWelcomePage();
+        Get.put<NewWelcomePage>(nwp);
+        return nwp;
+      },
+      binding: NewWelcomeBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.newMain,
+      page: () {
+        final nmp = NewMainPage();
+        Get.put<NewMainPage>(nmp);
+        return nmp;
+      },
+      binding: NewMainBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.scheduleDetail,
+      page: () {
+        final sdp = ScheduleDetailPage();
+        Get.put<ScheduleDetailPage>(sdp);
+        return sdp;
+      },
+      binding: ScheduleDetailBinding(),
     ),
   ];
 }

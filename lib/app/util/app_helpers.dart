@@ -6,6 +6,7 @@ class AppHelpers {
   String envUrlDebug = "http://localhost:8000";
   String envUrlProd = "http://54.144.216.202";
   final String tokenKeyPrefs = "token";
+  int currentTabIndex = 0;
 
   final String regexMail =
       r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
