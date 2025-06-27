@@ -33,7 +33,6 @@ class ButtonWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: MyMargins.instance.marginHorizontal20Vertical10,
         height: height,
         width: width,
         decoration: BoxDecoration(

@@ -43,7 +43,9 @@ class NewWelcomeBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 15),
                 ButtonWidget(
-                  onTap: () {},
+                  onTap: () {
+                    controller.tapToNotifications();
+                  },
                   text: "Log in as Nurse",
                   isGray: true,
                   isRectangular: true,

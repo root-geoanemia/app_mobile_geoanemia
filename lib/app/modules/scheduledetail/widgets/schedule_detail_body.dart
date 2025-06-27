@@ -54,10 +54,17 @@ class ScheduleDetailBody extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.calendar_month,
-                      size: 20,
-                      color: MyColors.instance.redEA132D,
+                    Container(
+                      padding: MyMargins.instance.marginAll8,
+                      decoration: BoxDecoration(
+                        color: MyColors.instance.redF2E8E8,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Icon(
+                        Icons.calendar_month,
+                        size: 20,
+                        color: MyColors.instance.black,
+                      ),
                     ),
                     const SizedBox(width: 20),
                     Text("Fecha", style: MyStyles.instance.black_16W500),
@@ -72,10 +79,17 @@ class ScheduleDetailBody extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.timer,
-                      size: 20,
-                      color: MyColors.instance.redEA132D,
+                    Container(
+                      padding: MyMargins.instance.marginAll8,
+                      decoration: BoxDecoration(
+                        color: MyColors.instance.redF2E8E8,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Icon(
+                        Icons.timer,
+                        size: 20,
+                        color: MyColors.instance.black,
+                      ),
                     ),
                     const SizedBox(width: 20),
                     Text("Horario", style: MyStyles.instance.black_16W500),
@@ -87,10 +101,17 @@ class ScheduleDetailBody extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.location_on,
-                      size: 20,
-                      color: MyColors.instance.redEA132D,
+                    Container(
+                      padding: MyMargins.instance.marginAll8,
+                      decoration: BoxDecoration(
+                        color: MyColors.instance.redF2E8E8,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Icon(
+                        Icons.location_on,
+                        size: 20,
+                        color: MyColors.instance.black,
+                      ),
                     ),
                     const SizedBox(width: 20),
                     Text("Locación", style: MyStyles.instance.black_16W500),
@@ -106,10 +127,17 @@ class ScheduleDetailBody extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.description,
-                      size: 20,
-                      color: MyColors.instance.redEA132D,
+                    Container(
+                      padding: MyMargins.instance.marginAll8,
+                      decoration: BoxDecoration(
+                        color: MyColors.instance.redF2E8E8,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Icon(
+                        Icons.description,
+                        size: 20,
+                        color: MyColors.instance.black,
+                      ),
                     ),
                     const SizedBox(width: 20),
                     Column(

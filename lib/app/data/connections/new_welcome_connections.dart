@@ -13,4 +13,8 @@ class NewWelcomeConnections {
   void goToNewMain() {
     Get.toNamed(AppRoutes.instance.newMain);
   }
+
+  void goToNotifications() {
+    Get.toNamed(AppRoutes.instance.notifications);
+  }
 }

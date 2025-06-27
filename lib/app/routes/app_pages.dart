@@ -103,5 +103,15 @@ class AppPages {
       },
       binding: ScheduleDetailBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.notifications,
+      page: () {
+        final np = NotificationsPage();
+        Get.put<NotificationsPage>(np);
+        return np;
+      },
+      binding: NotificationsBinding(),
+    ),
   ];
 }

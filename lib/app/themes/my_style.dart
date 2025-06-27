@@ -113,6 +113,12 @@ class MyStyles {
   );
 
   //Black
+  final TextStyle black_14W500 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.black,
+    fontWeight: FontWeight.w500,
+  );
+
   final TextStyle black_14W700 = TextStyle(
     fontSize: 14.0,
     color: MyColors.instance.black,
@@ -123,6 +129,12 @@ class MyStyles {
     fontSize: 16.0,
     color: MyColors.instance.black,
     fontWeight: FontWeight.w500,
+  );
+
+  final TextStyle black_16W700 = TextStyle(
+    fontSize: 16.0,
+    color: MyColors.instance.black,
+    fontWeight: FontWeight.w700,
   );
 
   final TextStyle black_18W700 = TextStyle(
@@ -159,6 +171,12 @@ class MyStyles {
   //White
   final TextStyle white_14W700 = TextStyle(
     fontSize: 14.0,
+    color: MyColors.instance.white,
+    fontWeight: FontWeight.w700,
+  );
+
+  final TextStyle white_16W700 = TextStyle(
+    fontSize: 16.0,
     color: MyColors.instance.white,
     fontWeight: FontWeight.w700,
   );

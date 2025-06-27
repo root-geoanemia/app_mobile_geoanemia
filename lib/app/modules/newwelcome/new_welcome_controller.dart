@@ -15,4 +15,9 @@ class NewWelcomeController extends GetxController {
     _newWelcomeConnections.goToNewMain();
     update();
   }
+
+  void tapToNotifications() {
+    _newWelcomeConnections.goToNotifications();
+    update();
+  }
 }

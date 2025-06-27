@@ -14,4 +14,5 @@ class AppRoutes {
   final childProfile = '/childprofile';
   final newMain = '/newmain';
   final scheduleDetail = '/scheduledetail';
+  final notifications = '/notifications';
 }

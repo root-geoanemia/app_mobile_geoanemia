@@ -41,7 +41,7 @@ class _NewMainPageState extends State<NewMainPage>
                 children: const [
                   Text("Home"),
                   SearchChildPage(),
-                  Text("Mapa o Calendario"),
+                  CalendarPage(),
                   ChildProfilePage(),
                 ],
               ),
