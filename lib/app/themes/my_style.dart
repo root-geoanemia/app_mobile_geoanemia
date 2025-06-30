@@ -14,6 +14,12 @@ class MyStyles {
     fontWeight: FontWeight.w400,
   );
 
+  final TextStyle red8C5C5C_12W400 = TextStyle(
+    fontSize: 12.0,
+    color: MyColors.instance.red8C5C5C,
+    fontWeight: FontWeight.w400,
+  );
+
   final TextStyle redEA132D_14W500 = TextStyle(
     fontSize: 14.0,
     color: MyColors.instance.redEA132D,

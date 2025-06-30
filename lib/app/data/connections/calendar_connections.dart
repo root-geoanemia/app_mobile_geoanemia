@@ -1,4 +1,6 @@
+import 'package:geo_anemia/app/routes/app_routes.dart';
 import 'package:geo_anemia/app/util/exports.dart';
+import 'package:get/get.dart';
 
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -32,5 +34,9 @@ class CalendarConnections {
       String date = DateFormat('dd/MM/yyyy').format(args.value);
       print("Esta es la fecha: ${date}");
     }
+  }
+
+  void goToNewMain() {
+    Get.until((route) => Get.currentRoute == AppRoutes.instance.newWelcome);
   }
 }

@@ -24,4 +24,9 @@ class CalendarController extends GetxController {
     _calendarConnections.onSelectionChangedHolidays(args);
     update();
   }
+
+  void tapToNewMain() {
+    _calendarConnections.goToNewMain();
+    update();
+  }
 }

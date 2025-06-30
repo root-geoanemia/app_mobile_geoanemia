@@ -50,3 +50,6 @@ export 'package:geo_anemia/app/modules/calendar/calendar_page.dart';
 export 'package:geo_anemia/app/modules/notifications/notifications_binding.dart';
 export 'package:geo_anemia/app/modules/notifications/notifications_controller.dart';
 export 'package:geo_anemia/app/modules/notifications/notifications_page.dart';
+
+export 'package:geo_anemia/app/modules/videoshome/videos_home_controller.dart';
+export 'package:geo_anemia/app/modules/videoshome/videos_home_page.dart';

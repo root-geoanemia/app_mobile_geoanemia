@@ -10,7 +10,7 @@ class WelcomeConnections {
     _welcomePage = Get.find<WelcomePage>();
   }
 
-  void goToMain() {
-    Get.toNamed(AppRoutes.instance.main);
+  void goToNewMain() {
+    Get.toNamed(AppRoutes.instance.newMain);
   }
 }

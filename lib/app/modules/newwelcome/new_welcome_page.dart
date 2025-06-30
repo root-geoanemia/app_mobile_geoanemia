@@ -21,10 +21,10 @@ class NewWelcomePage extends StatelessWidget {
               child: SafeArea(
                 child: Scaffold(
                   backgroundColor: MyColors.instance.white,
-                  appBar: const PreferredSize(
+                  /*appBar: const PreferredSize(
                     preferredSize: Size.fromHeight(65),
                     child: NewWelcomeAppbar(),
-                  ),
+                  ),*/
                   body: NewWelcomeBody(),
                   bottomNavigationBar: NewWelcomeBottom(),
                 ),

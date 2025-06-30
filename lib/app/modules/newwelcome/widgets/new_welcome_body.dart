@@ -17,10 +17,10 @@ class NewWelcomeBody extends StatelessWidget {
               children: [
                 Center(
                   child: Container(
-                    height: MediaQuery.of(context).size.height * 0.2,
+                    height: MediaQuery.of(context).size.height * 0.25,
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(MyImages.instance.hero2Position),
+                        image: AssetImage(MyImages.instance.welcomeLogo),
                         fit: BoxFit.fitHeight,
                       ),
                     ),
@@ -35,7 +35,7 @@ class NewWelcomeBody extends StatelessWidget {
                 const SizedBox(height: 25),
                 ButtonWidget(
                   onTap: () {
-                    controller.tapToNewMain();
+                    controller.tapToWelcome();
                   },
                   text: "Continue as Guest",
                   isRed: true,
@@ -44,7 +44,7 @@ class NewWelcomeBody extends StatelessWidget {
                 const SizedBox(height: 15),
                 ButtonWidget(
                   onTap: () {
-                    controller.tapToNotifications();
+                    //controller.tapToNotifications();
                   },
                   text: "Log in as Nurse",
                   isGray: true,

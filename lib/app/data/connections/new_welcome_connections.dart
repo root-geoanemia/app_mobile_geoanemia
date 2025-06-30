@@ -10,8 +10,8 @@ class NewWelcomeConnections {
     _newWelcomePage = Get.find<NewWelcomePage>();
   }
 
-  void goToNewMain() {
-    Get.toNamed(AppRoutes.instance.newMain);
+  void goToWelcome() {
+    Get.toNamed(AppRoutes.instance.welcome);
   }
 
   void goToNotifications() {

@@ -20,6 +20,7 @@ class MyImages {
   final String logoCerroVerde = '$path/logo-cerro-verde.jpg';
   final String logoCerroVerdeNaranja = '$path/logo-cerro-verde-naranja.jpg';
   final String backgroundCerroVerde = '$path/fondo-cerro-verde.jpg';
+  final String welcomeLogo = '$path/welcome-logo.png';
 
   // Menu
   final String profesorIcon = '$pathMenu/profesor.png';

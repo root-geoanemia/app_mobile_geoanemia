@@ -18,18 +18,24 @@ class WelcomeAppbar extends StatelessWidget {
                 const BackArrow(),
                 InkWell(
                   onTap: () {
-                    controller.tapToMain();
+                    controller.tapToNewMain();
                   },
                   child: Container(
-                    width: 50,
-                    height: 50,
+                    height: 40,
+                    width: 40,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(50),
                       color: MyColors.instance.redEA132D,
                     ),
-                    child: Icon(Icons.menu, size: 30),
+                    child: Center(
+                      child: Icon(
+                        Icons.arrow_forward_ios,
+                        size: 25,
+                        color: MyColors.instance.white,
+                      ),
+                    ),
                   ),
-                )
+                ),
               ],
             ),
           ),

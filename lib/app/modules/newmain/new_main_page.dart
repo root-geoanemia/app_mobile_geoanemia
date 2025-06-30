@@ -17,7 +17,7 @@ class NewMainPage extends StatefulWidget with DialogApi {
 
 class _NewMainPageState extends State<NewMainPage>
     with TickerProviderStateMixin {
-  final lengthTableView = 4;
+  final lengthTableView = 2;
 
   @override
   void initState() {
@@ -27,8 +27,8 @@ class _NewMainPageState extends State<NewMainPage>
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<MainController>(
-      builder: (_) {
+    return GetBuilder<NewMainController>(
+      builder: (controller) {
         return PopScope(
           canPop: true,
           child: DefaultTabController(
@@ -39,10 +39,10 @@ class _NewMainPageState extends State<NewMainPage>
                 physics: const NeverScrollableScrollPhysics(),
                 controller: widget.tabController,
                 children: const [
-                  Text("Home"),
-                  SearchChildPage(),
+                  VideosHomePage(),
+                  //SearchChildPage(),
                   CalendarPage(),
-                  ChildProfilePage(),
+                  //ChildProfilePage(),
                 ],
               ),
               bottomNavigationBar: NewMainBottomNavigation(

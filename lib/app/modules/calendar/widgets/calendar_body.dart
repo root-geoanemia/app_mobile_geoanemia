@@ -18,7 +18,7 @@ class CalendarBody extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                /*Row(
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -49,7 +49,7 @@ class CalendarBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Divider(color: MyColors.instance.greyD9D9D9),
-                const SizedBox(height: 15),
+                const SizedBox(height: 15),*/
                 /*(_.availabilityConnections.indexBodyView == 0)
                     ? const AvailabilityMyData()
                     : const AvailabilityHoliday(),*/
@@ -87,7 +87,7 @@ class CalendarBody extends StatelessWidget {
                     DateTime.now().add(const Duration(days: 1)),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 25),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [

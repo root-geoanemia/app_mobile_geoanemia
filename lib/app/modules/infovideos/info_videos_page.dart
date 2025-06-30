@@ -31,12 +31,7 @@ class InfoVideosPage extends StatelessWidget {
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     child: const InfoVideosBody(),
                   ),
-                  bottomNavigationBar: /* Container(
-                    height: 100,
-                    color: MyColors.instance.orangeFF6900,
-                    child: InfoVideosBottom(),
-                  ),*/
-                      InfoVideosBottom(),
+                  bottomNavigationBar: InfoVideosBottom(),
                 ),
               ),
             ),

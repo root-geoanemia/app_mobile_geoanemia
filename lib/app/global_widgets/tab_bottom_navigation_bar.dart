@@ -58,14 +58,14 @@ class TabBottomNavigationBar extends StatelessWidget {
             Tab(
               iconMargin: const EdgeInsets.only(bottom: 3),
               icon: Icon(
-                Icons.home,
+                Icons.camera_alt,
                 color:
                     AppHelpers.instance.currentTabIndex == 0
                         ? MyColors.instance.redEA132D
                         : MyColors.instance.greyD9D9D9,
               ),
               child: Text(
-                "Inicio",
+                "Videos",
                 style:
                     (AppHelpers.instance.currentTabIndex == 0)
                         ? MyStyles.instance.redEA132D_12W400
@@ -76,14 +76,14 @@ class TabBottomNavigationBar extends StatelessWidget {
             Tab(
               iconMargin: const EdgeInsets.only(bottom: 3),
               icon: Icon(
-                Icons.search,
+                Icons.calendar_month,
                 color:
                     AppHelpers.instance.currentTabIndex == 1
                         ? MyColors.instance.redEA132D
                         : MyColors.instance.greyD9D9D9,
               ),
               child: Text(
-                "Buscar",
+                "Calendario",
                 style:
                     (AppHelpers.instance.currentTabIndex == 1)
                         ? MyStyles.instance.redEA132D_12W400
@@ -91,7 +91,7 @@ class TabBottomNavigationBar extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ),
-            Tab(
+            /*Tab(
               iconMargin: const EdgeInsets.only(bottom: 3),
               icon: Icon(
                 Icons.map,
@@ -126,7 +126,7 @@ class TabBottomNavigationBar extends StatelessWidget {
                         : MyStyles.instance.greyD9D9D9_12W400,
                 textAlign: TextAlign.center,
               ),
-            ),
+            ),*/
           ],
         ),
       ),
