@@ -1,8 +1,11 @@
+import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
+import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
+import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
+import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
 
-import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class CalendarConnections {
@@ -11,8 +14,16 @@ class CalendarConnections {
 
   bool _loading = true;
   bool get loading => _loading;
+
   int _indexBodyView = 0;
   int get indexBodyView => _indexBodyView;
+  List<CalendarInfoModel> _listCalendar = [];
+  List<CalendarInfoModel> get listCalendar => _listCalendar;
+
+  DateTime dateNow = DateTime.now();
+  int dayNow = 0;
+  int mounthNow = 0;
+  int yearNow = 0;
 
   CalendarConnections(CalendarPage cp) {
     _calendarPage = cp;
@@ -29,10 +40,29 @@ class CalendarConnections {
     }
   }
 
-  void onSelectionChangedHolidays(DateRangePickerSelectionChangedArgs args) {
+  void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
     if (args.value is DateTime) {
-      String date = DateFormat('dd/MM/yyyy').format(args.value);
-      print("Esta es la fecha: ${date}");
+      await getAllInfoCalendar(
+        args.value.day,
+        args.value.month,
+        args.value.year,
+      );
+      Get.find<CalendarController>().update();
+    }
+  }
+
+  Future<void> getAllInfoCalendar(int day, int month, int year) async {
+    _loading = true;
+    try {
+      final response = await GeoAnemiaServices.instance.getAllInfoCalendar(
+        year: year,
+        month: month,
+        day: day,
+      );
+      _listCalendar = response;
+      _loading = false;
+    } on GeoAnemiaException catch (e) {
+      ErrorUtilPopup.popUpError(e.toString());
     }
   }
 

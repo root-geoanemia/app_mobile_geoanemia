@@ -4,7 +4,7 @@ class AppHelpers {
   static AppHelpers get instance => _instance;
 
   String envUrlDebug = "http://localhost:8000";
-  String envUrlProd = "http://54.144.216.202";
+  String envUrlProd = "http://54.83.104.38";
   final String tokenKeyPrefs = "token";
   int currentTabIndex = 0;
 

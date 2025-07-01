@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
-import 'package:geo_anemia/app/data/models/allinformation_model.dart';
+import 'package:geo_anemia/app/data/models/all_information_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';

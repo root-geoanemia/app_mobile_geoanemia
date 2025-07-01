@@ -9,9 +9,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   AppConfig.instance.init(
-    apiHost: AppHelpers.instance.envUrlDebug,
+    apiHost: AppHelpers.instance.envUrlProd,
     debugMode: false,
-    env: Environment.dev,
+    env: Environment.prod,
   );
 
   runApp(const MyApp());

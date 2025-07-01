@@ -2,7 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:geo_anemia/app/data/models/allinformation_model.dart';
+import 'package:geo_anemia/app/data/models/all_information_model.dart';
+import 'package:geo_anemia/app/data/models/all_videos_home_model.dart';
+import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/util/exports.dart';
@@ -34,7 +36,10 @@ class GeoAnemiaServices {
   //Profile
   Future<ProfileModel> getProfile() async {
     try {
-      final data = await _net.get(url: '/api/users/profile/', token: "Bearer ${UserUtil.getToken()}");
+      final data = await _net.get(
+        url: '/api/users/profile/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
       return ProfileModel.fromJson(data);
     } catch (e) {
       log('Error api getProfile $e');
@@ -48,15 +53,13 @@ class GeoAnemiaServices {
 
   //Login
   Future<LoginModel> setLogin({
-    required String email, required String password
+    required String email,
+    required String password,
   }) async {
     try {
       final data = await _net.post(
         url: '/api/users/login/',
-        map: {
-          'email': email,
-          'password': password,
-        },
+        map: {'email': email, 'password': password},
       );
       return LoginModel.fromJson(data);
     } catch (e) {
@@ -71,16 +74,14 @@ class GeoAnemiaServices {
 
   //Register
   Future<LoginModel> setSignUp({
-    required String name,required String email, required String password
+    required String name,
+    required String email,
+    required String password,
   }) async {
     try {
       final data = await _net.post(
         url: '/api/users/signup/',
-        map: {
-          'name': name,
-          'email': email,
-          'password': password,
-        },
+        map: {'name': name, 'email': email, 'password': password},
       );
       return LoginModel.fromJson(data);
     } catch (e) {
@@ -112,9 +113,14 @@ class GeoAnemiaServices {
   //Get All Information
   Future<List<AllInformationModel>> getAllInformation() async {
     try {
-      final data = await _net.get(url: '/api/information/', token: "Bearer ${UserUtil.getToken()}");
+      final data = await _net.get(
+        url: '/api/information/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
       //return AllInformationModel.fromJson(data);
-      return List<AllInformationModel>.from(data.map((x) => AllInformationModel.fromJson(x)));
+      return List<AllInformationModel>.from(
+        data.map((x) => AllInformationModel.fromJson(x)),
+      );
     } catch (e) {
       log('Error api getAllInformation $e');
       if (e is GeoAnemiaException) {
@@ -127,7 +133,10 @@ class GeoAnemiaServices {
 
   //Create Information
   Future<LoginModel> setCreateInfo({
-    required String title, required String description, required String content, required File file
+    required String title,
+    required String description,
+    required String content,
+    required File file,
   }) async {
     try {
       final data = await _net.post(
@@ -136,9 +145,10 @@ class GeoAnemiaServices {
           'title': title,
           'description': description,
           'content': content,
-          'file':
-                await MultipartFile.fromFile(file.path,
-                    filename: file.path.split("/").last)
+          'file': await MultipartFile.fromFile(
+            file.path,
+            filename: file.path.split("/").last,
+          ),
         },
       );
       return LoginModel.fromJson(data);
@@ -154,7 +164,10 @@ class GeoAnemiaServices {
 
   //Actualizar Information
   Future<LoginModel> updateInfo({
-     String? title,  String? description,  String? content,  File? file
+    String? title,
+    String? description,
+    String? content,
+    File? file,
   }) async {
     try {
       final data = await _net.patch(
@@ -163,11 +176,13 @@ class GeoAnemiaServices {
           'title': title,
           'description': description,
           'content': content,
-          'file': (file == null)
-                ? null
-                :
-                await MultipartFile.fromFile(file.path,
-                    filename: file.path.split("/").last)
+          'file':
+              (file == null)
+                  ? null
+                  : await MultipartFile.fromFile(
+                    file.path,
+                    filename: file.path.split("/").last,
+                  ),
         },
       );
       return LoginModel.fromJson(data);
@@ -184,12 +199,50 @@ class GeoAnemiaServices {
   //Delete Information
   Future<LoginModel> deleteInfo() async {
     try {
-      final data = await _net.delete(
-        url: '/api/information/2/',
-      );
+      final data = await _net.delete(url: '/api/information/2/');
       return LoginModel.fromJson(data);
     } catch (e) {
       log('Error api deleteInfo $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Calendar Info
+  Future<List<CalendarInfoModel>> getAllInfoCalendar({
+    required int year,
+    required int month,
+    required int day,
+  }) async {
+    try {
+      final data = await _net.get(
+        url: '/api/event/by-date/?year=$year&month=$month&day=$day',
+      );
+      return List<CalendarInfoModel>.from(
+        data.map((x) => CalendarInfoModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllInfoCalendar $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Info Videos Home
+  Future<List<AllVideosHomeModel>> getAllVideosHome() async {
+    try {
+      final data = await _net.get(url: '/api/information');
+      return List<AllVideosHomeModel>.from(
+        data.map((x) => AllVideosHomeModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllVideosHome $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:video_player/video_player.dart';
 
 import '../../../util/exports.dart';
 
 class VideosHomeControlsOverlay extends StatelessWidget {
-  const VideosHomeControlsOverlay({super.key});
+  final VideoPlayerController videoController;
+  const VideosHomeControlsOverlay({required this.videoController, super.key});
 
   static const List<double> _examplePlaybackRates = <double>[
     0.25,
@@ -24,11 +26,7 @@ class VideosHomeControlsOverlay extends StatelessWidget {
                 duration: const Duration(milliseconds: 50),
                 reverseDuration: const Duration(milliseconds: 200),
                 child:
-                    controller
-                            .videosHomeConnections
-                            .controllerVideoPlayer
-                            .value
-                            .isCompleted
+                    videoController.value.isCompleted
                         ? ColoredBox(
                           color: Colors.black26,
                           child: Center(
@@ -40,11 +38,7 @@ class VideosHomeControlsOverlay extends StatelessWidget {
                             ),
                           ),
                         )
-                        : controller
-                            .videosHomeConnections
-                            .controllerVideoPlayer
-                            .value
-                            .isPlaying
+                        : videoController.value.isPlaying
                         ? const SizedBox.shrink()
                         : ColoredBox(
                           color: Colors.black26,
@@ -60,31 +54,19 @@ class VideosHomeControlsOverlay extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  controller
-                          .videosHomeConnections
-                          .controllerVideoPlayer
-                          .value
-                          .isPlaying
-                      ? controller.videosHomeConnections.controllerVideoPlayer
-                          .pause()
-                      : controller.videosHomeConnections.controllerVideoPlayer
-                          .play();
+                  videoController.value.isPlaying
+                      ? videoController.pause()
+                      : videoController.play();
                   // Get.find<InfoVideosController>().update();
                 },
               ),
               Align(
                 alignment: Alignment.topRight,
                 child: PopupMenuButton<double>(
-                  initialValue:
-                      controller
-                          .videosHomeConnections
-                          .controllerVideoPlayer
-                          .value
-                          .playbackSpeed,
+                  initialValue: videoController.value.playbackSpeed,
                   tooltip: 'Playback speed',
                   onSelected: (double speed) {
-                    controller.videosHomeConnections.controllerVideoPlayer
-                        .setPlaybackSpeed(speed);
+                    videoController.setPlaybackSpeed(speed);
                     //Get.find<InfoVideosController>().update();
                   },
                   itemBuilder: (BuildContext context) {
@@ -105,7 +87,7 @@ class VideosHomeControlsOverlay extends StatelessWidget {
                       horizontal: 16,
                     ),
                     child: Text(
-                      '${controller.videosHomeConnections.controllerVideoPlayer.value.playbackSpeed}x',
+                      '${videoController.value.playbackSpeed}x',
                       style: MyStyles.instance.redEA132D_12W400,
                     ),
                   ),

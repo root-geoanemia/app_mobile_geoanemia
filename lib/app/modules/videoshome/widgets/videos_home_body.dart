@@ -23,14 +23,14 @@ class VideosHomeBody extends StatelessWidget {
                   : Padding(
                     padding: MyMargins.instance.marginHorizontal25Vertical20,
                     child: GridView.builder(
-                      //itemCount: controller.infoVideosConnections.allInformationModel.length,
+                      itemCount:
+                          controller.videosHomeConnections.listVideos.length,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             crossAxisSpacing: 15,
                             mainAxisSpacing: 15,
                           ),
-                      itemCount: 10,
                       physics: const AlwaysScrollableScrollPhysics(),
                       shrinkWrap: false,
                       controller:
@@ -61,13 +61,18 @@ class VideosHomeBody extends StatelessWidget {
                                       VideoPlayer(
                                         controller
                                             .videosHomeConnections
-                                            .controllerVideoPlayer,
+                                            .controllersVideos[index],
                                       ),
-                                      VideosHomeControlsOverlay(),
+                                      VideosHomeControlsOverlay(
+                                        videoController:
+                                            controller
+                                                .videosHomeConnections
+                                                .controllersVideos[index],
+                                      ),
                                       VideoProgressIndicator(
                                         controller
                                             .videosHomeConnections
-                                            .controllerVideoPlayer,
+                                            .controllersVideos[index],
                                         allowScrubbing: true,
                                       ),
                                     ],
@@ -77,13 +82,21 @@ class VideosHomeBody extends StatelessWidget {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              "Anemia en el Perú",
+                              controller
+                                      .videosHomeConnections
+                                      .listVideos[index]
+                                      .title ??
+                                  "",
                               style: MyStyles.instance.black_14W700,
                               textAlign: TextAlign.justify,
                             ),
                             const SizedBox(height: 5),
                             Text(
-                              "Cargado por el Admin",
+                              controller
+                                      .videosHomeConnections
+                                      .listVideos[index]
+                                      .description ??
+                                  "",
                               style: MyStyles.instance.red8C5C5C_12W400,
                               textAlign: TextAlign.justify,
                             ),

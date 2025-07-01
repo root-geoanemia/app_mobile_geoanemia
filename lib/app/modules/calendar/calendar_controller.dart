@@ -13,20 +13,33 @@ class CalendarController extends GetxController {
     _calendarConnections = CalendarConnections(cp);
   }
 
+  @override
+  void onReady() async {
+    super.onReady();
+    await _getAllInfoCalendar();
+  }
+
   void tapChangeView(int index) {
     _calendarConnections.changeView(index);
     update();
   }
 
-  void selectionChangedCalendarHolidays(
-    DateRangePickerSelectionChangedArgs args,
-  ) {
-    _calendarConnections.onSelectionChangedHolidays(args);
+  void selectionChangedCalendar(DateRangePickerSelectionChangedArgs args) {
+    _calendarConnections.onSelectionChanged(args);
     update();
   }
 
   void tapToNewMain() {
     _calendarConnections.goToNewMain();
+    update();
+  }
+
+  Future<void> _getAllInfoCalendar() async {
+    await _calendarConnections.getAllInfoCalendar(
+      DateTime.now().day,
+      DateTime.now().month,
+      DateTime.now().year,
+    );
     update();
   }
 }
