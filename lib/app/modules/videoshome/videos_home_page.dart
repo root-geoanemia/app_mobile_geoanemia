@@ -13,6 +13,7 @@ class VideosHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<VideosHomeController>(
       init: VideosHomeController(this),
+      dispose: (_) => Get.delete<VideosHomeController>(),
       builder:
           (controller) => PopScope(
             canPop: false,

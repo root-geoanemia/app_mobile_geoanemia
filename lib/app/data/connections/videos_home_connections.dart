@@ -14,10 +14,12 @@ class VideosHomeConnections {
   late final VideosHomePage _videosHomePage;
   VideosHomePage get videosHomePage => _videosHomePage;
 
-  bool _loading = true;
-  bool get loading => _loading;
+  bool get loading => _loadingData || _initializingVideos;
+  bool _initializingVideos = false;
+  bool get initializingVideos => _initializingVideos;
+  bool _loadingData = true;
+  bool get loadingData => _loadingData;
 
-  late VideoPlayerController controllerVideoPlayer;
   List<VideoPlayerController> _controllersVideos = [];
   List<VideoPlayerController> get controllersVideos => _controllersVideos;
 
@@ -30,64 +32,53 @@ class VideosHomeConnections {
     _videosHomePage = vhc;
   }
 
-  Future<void> getInfoVideos() async {
-    _loading = true;
-
-    controllerVideoPlayer = VideoPlayerController.networkUrl(
-      Uri.parse(
-        "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
-      ),
-    );
-    controllerVideoPlayer.addListener(() {
-      Get.find<VideosHomeController>().update();
-    });
-    controllerVideoPlayer.initialize();
-    _loading = false;
-  }
-
   void goToNewMain() {
     Get.until((route) => Get.currentRoute == AppRoutes.instance.newWelcome);
   }
 
   Future<void> getAllVideosHome() async {
-    _loading = true;
+    _loadingData = true;
+    _initializingVideos = true;
     try {
       final response = await GeoAnemiaServices.instance.getAllVideosHome();
       _listVideos = response;
       await initVideos();
-      _loading = false;
+      _loadingData = false;
+      _initializingVideos = false;
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
     }
   }
 
   Future<void> initVideos() async {
-    _loading = true;
+    _initializingVideos = true;
     _controllersVideos.clear();
-
     try {
       for (var video in _listVideos) {
         final initVideo = VideoPlayerController.networkUrl(
-          Uri.parse(video.url ?? ""),
+          Uri.parse(
+            video.url ??
+                "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+          ),
         );
         await initVideo.initialize(); // Espera a que cada uno se inicialice
-        initVideo.addListener(() {
-          Get.find<VideosHomeController>().update();
-        });
+
         _controllersVideos.add(initVideo);
       }
     } catch (e) {
       print("Este es el error: $e");
       ErrorUtilPopup.popUpError("Error al cargar los videos");
     }
-
-    _loading = false;
-    Get.find<VideosHomeController>().update();
+    _initializingVideos = false;
   }
 
   void disposeVideos() {
     for (var controller in _controllersVideos) {
-      controller.dispose();
+      if (controller.value.isInitialized) {
+        controller.pause(); // detenerlo primero
+      }
+      controller.dispose(); // liberar recursos
     }
+    _controllersVideos.clear();
   }
 }

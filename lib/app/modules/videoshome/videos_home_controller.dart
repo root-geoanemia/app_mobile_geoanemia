@@ -13,35 +13,32 @@ class VideosHomeController extends GetxController {
   }
 
   @override
+  void onInit() {
+    super.onInit();
+    _getAllVideosHome(); // vuelve a traer los videos
+  }
+
+  @override
   void onReady() async {
     super.onReady();
-    await _getAllVideosHome();
+    //await _getAllVideosHome();
   }
 
   @override
   void dispose() {
     //_videosHomeConnections.controllerVideoPlayer.dispose();
-    disposeVideos();
+    //disposeVideos();
     super.dispose();
   }
 
   @override
   void onClose() {
-    /*if (_videosHomeConnections.controllerVideoPlayer.value.isInitialized) {
-      _videosHomeConnections.controllerVideoPlayer.pause();
-      _videosHomeConnections.controllerVideoPlayer.dispose();
-    }*/
     disposeVideos();
     super.onClose();
   }
 
   void tapToNewMain() {
     _videosHomeConnections.goToNewMain();
-    update();
-  }
-
-  Future<void> _getInfoVideos() async {
-    await _videosHomeConnections.getInfoVideos();
     update();
   }
 

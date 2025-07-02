@@ -30,6 +30,7 @@ class VideosHomeBody extends StatelessWidget {
                             crossAxisCount: 2,
                             crossAxisSpacing: 15,
                             mainAxisSpacing: 15,
+                            childAspectRatio: 0.65,
                           ),
                       physics: const AlwaysScrollableScrollPhysics(),
                       shrinkWrap: false,
@@ -88,17 +89,23 @@ class VideosHomeBody extends StatelessWidget {
                                       .title ??
                                   "",
                               style: MyStyles.instance.black_14W700,
-                              textAlign: TextAlign.justify,
+                              textAlign: TextAlign.start,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(height: 5),
-                            Text(
-                              controller
-                                      .videosHomeConnections
-                                      .listVideos[index]
-                                      .description ??
-                                  "",
-                              style: MyStyles.instance.red8C5C5C_12W400,
-                              textAlign: TextAlign.justify,
+                            const SizedBox(height: 2),
+                            Expanded(
+                              child: Text(
+                                controller
+                                        .videosHomeConnections
+                                        .listVideos[index]
+                                        .description ??
+                                    "",
+                                style: MyStyles.instance.red8C5C5C_12W400,
+                                textAlign: TextAlign.justify,
+                                maxLines: 6,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ],
                         );
