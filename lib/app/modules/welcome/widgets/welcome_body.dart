@@ -31,8 +31,8 @@ class WelcomeBody extends StatelessWidget {
                 Text("Bienvenid@", style: MyStyles.instance.redEA132D_50W500),
                 const SizedBox(height: 20),
                 Text(
-                  "El plan de lucha contra la anemia 2024-2025 este aplicativo nos ayudará con el monitoreo y seguimiento de pacientes con anemia, integrando mapas de calor para geolocalización de casos y un módulo de información educativa para invitados.",
-                  style: MyStyles.instance.black_16W500,
+                  "El plan de lucha contra la anemia",
+                  style: MyStyles.instance.black_16W700,
                   textAlign: TextAlign.justify,
                 ),
               ],

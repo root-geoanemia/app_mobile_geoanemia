@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 
 import '../../util/exports.dart';
 
-class MainPage extends StatelessWidget with DialogApi  {
+class MainPage extends StatelessWidget with DialogApi {
   const MainPage({super.key});
 
   @override
@@ -21,10 +21,7 @@ class MainPage extends StatelessWidget with DialogApi  {
                 child: Scaffold(
                   backgroundColor: MyColors.instance.white,
                   body: MainBody(),
-                  bottomNavigationBar: SizedBox(
-                    height: 60,
-                    child: MainBottom(),
-                  ),
+                  bottomNavigationBar: MainBottom(),
                 ),
               ),
             ),

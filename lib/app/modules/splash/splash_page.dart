@@ -23,7 +23,22 @@ class SplashPage extends StatelessWidget {
             ZoomIn(
               delay: const Duration(seconds: 1),
               duration: const Duration(seconds: 2),
-              child: const Center(child: LogoGeoAnemia()),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(),
+                  Center(child: LogoGeoAnemia()),
+                  Padding(
+                    padding: MyMargins.instance.marginOnlyBottom50,
+                    child: Center(
+                      child: Image.asset(
+                        MyImages.instance.logoCerroVerde,
+                        width: 200,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         );

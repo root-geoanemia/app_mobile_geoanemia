@@ -16,7 +16,7 @@ class MainBody extends StatelessWidget {
                 child: Image.asset(
                   MyImages.instance.backgroundCerroVerde,
                   fit: BoxFit.cover,
-                  opacity: const AlwaysStoppedAnimation(.2),
+                  //opacity: const AlwaysStoppedAnimation(.2),
                 ),
               ),
               Padding(
@@ -28,14 +28,14 @@ class MainBody extends StatelessWidget {
                       controller.tapToSignOffDialog();
                     },
                     child: Container(
-                          width: 50,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50),
-                            color: MyColors.instance.redEA132D,
-                          ),
-                          child: Icon(Icons.close, size: 30),
-                        ),
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(50),
+                        color: MyColors.instance.redEA132D,
+                      ),
+                      child: Icon(Icons.close, size: 40),
+                    ),
                   ),
                 ),
               ),
@@ -55,7 +55,7 @@ class MainBody extends StatelessWidget {
                         style: MyStyles.instance.redEA132D_45W500,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 5),
                     InkWell(
                       onTap: () {
                         controller.tapToInfoVideos();
@@ -65,17 +65,17 @@ class MainBody extends StatelessWidget {
                         style: MyStyles.instance.redEA132D_45W500,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 5),
                     InkWell(
                       onTap: () {
                         controller.tapToProfile();
                       },
                       child: Text(
-                        "Perfil",
+                        "Calendario",
                         style: MyStyles.instance.redEA132D_45W500,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    /* const SizedBox(height: 10),
                     InkWell(
                       onTap: () {
                         controller.tapToSignOffDialog();
@@ -84,7 +84,7 @@ class MainBody extends StatelessWidget {
                         "Cerrar Sesión",
                         style: MyStyles.instance.redEA132D_45W500,
                       ),
-                    ),
+                    ),*/
                   ],
                 ),
               ),

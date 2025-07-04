@@ -24,13 +24,24 @@ class InfoVideosPage extends StatelessWidget {
                     preferredSize: Size.fromHeight(80),
                     child: InfoVideosAppbar(),
                   ),
-                  body: SingleChildScrollView(
+                  body: ScrollbarTheme(
+                    data: ScrollbarThemeData(
+                      thumbColor: WidgetStateProperty.all(
+                        Colors.red,
+                      ), // Color rojo
+                      thickness: WidgetStateProperty.all(12), // Grosor
+                      radius: Radius.circular(10), // Bordes redondeados
+                      trackColor: WidgetStateProperty.all(Colors.red),
+                    ),
+                    child: const InfoVideosBody(),
+                  ),
+                  /*SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     controller: ScrollController(),
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     child: const InfoVideosBody(),
-                  ),
+                  ),*/
                   bottomNavigationBar: InfoVideosBottom(),
                 ),
               ),

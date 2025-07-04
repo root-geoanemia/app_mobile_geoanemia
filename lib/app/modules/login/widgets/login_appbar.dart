@@ -11,7 +11,7 @@ class LoginAppbar extends StatelessWidget {
     return GetBuilder<LoginController>(
       builder:
           (controller) => Container(
-            padding: MyMargins.instance.marginHorizontal25,
+            padding: MyMargins.instance.marginHorizontal10,
             child: const BackArrow(),
           ),
     );

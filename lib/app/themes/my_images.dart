@@ -17,10 +17,26 @@ class MyImages {
   final String hero1Position = '$path/heroe-1-postura.png';
   final String hero2 = '$path/heroe-2.png';
   final String hero2Position = '$path/heroe-2-postura.png';
-  final String logoCerroVerde = '$path/logo-cerro-verde.jpg';
-  final String logoCerroVerdeNaranja = '$path/logo-cerro-verde-naranja.jpg';
-  final String backgroundCerroVerde = '$path/fondo-cerro-verde.jpg';
+  final String logoCerroVerde = '$path/logo-cerro-verde.png';
+  final String logoCerroVerdeNaranja = '$path/logo-cerro-verde-naranja.png';
+  final String backgroundCerroVerde = '$path/fondo-cerro-verde.png';
   final String welcomeLogo = '$path/welcome-logo.png';
+  final String userIconPng = '$path/user-icon.png';
+
+  //SVG
+  final String welcomeLogoAnemia = '$path/gotita_bienvenida.svg';
+  final String bloodLogo1 = '$path/gotita_bienvenida_1.svg';
+  final String bloodLogo = '$path/gotita_sentada.svg';
+  final String logoBloodPrincipal = '$path/logo-blood-principal.svg';
+  final String backArrow = '$path/flecha.svg';
+  final String hamburgerMenu = '$path/menu-hamburguesa.svg';
+  final String userIcon = '$path/user_icon.svg';
+  final String crossMenu = '$path/x.svg';
+  final String buttonNurse = '$path/button-nurse.svg';
+  final String buttonGuest = '$path/button-guest.svg';
+  final String buttonAdmin = '$path/button-admin.svg';
+  final String buttonGetInto = '$path/button-get-into.svg';
+  final String buttonSkip = '$path/button-skip.svg';
 
   // Menu
   final String profesorIcon = '$pathMenu/profesor.png';

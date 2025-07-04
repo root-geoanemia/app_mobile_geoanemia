@@ -11,7 +11,7 @@ class SplashConnections {
 
   Future<void> delay() async {
     await Future.delayed(const Duration(seconds: 3), () {
-      Get.offAllNamed(AppRoutes.instance.newWelcome);
+      Get.offAllNamed(AppRoutes.instance.preLogin);
     });
   }
 }

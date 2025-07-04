@@ -37,10 +37,7 @@ class LoginPage extends StatelessWidget with DialogApi {
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       child: const LoginBody(),
                     ),
-                    bottomNavigationBar: SizedBox(
-                      height: 60,
-                      child: LoginBottom(),
-                    ),
+                    bottomNavigationBar: LoginBottom(),
                   ),
                 ),
               ),

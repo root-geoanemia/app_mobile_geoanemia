@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:get/get.dart';
 
@@ -17,7 +18,7 @@ class LoginBody extends StatelessWidget {
                 child: Image.asset(
                   MyImages.instance.backgroundCerroVerde,
                   fit: BoxFit.cover,
-                  opacity: const AlwaysStoppedAnimation(.2),
+                  //opacity: const AlwaysStoppedAnimation(.2),
                 ),
               ),
               Padding(
@@ -32,14 +33,14 @@ class LoginBody extends StatelessWidget {
                         height: 120,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: AssetImage(MyImages.instance.profileAnonymous),
+                            image: AssetImage(MyImages.instance.userIconPng),
                             fit: BoxFit.cover,
                           ),
-                          border: Border.all(
+                          /*border: Border.all(
                             width: 3,
                             color: MyColors.instance.redEA132D,
                           ),
-                          borderRadius: BorderRadius.circular(90),
+                          borderRadius: BorderRadius.circular(90),*/
                         ),
                       ),
                     ),
@@ -52,9 +53,9 @@ class LoginBody extends StatelessWidget {
                       controller: controller.loginConnections.nameController,
                       focusNode: controller.loginConnections.fieldName,
                       onSubmitted: (p0) {
-                        FocusScope.of(
-                          context,
-                        ).requestFocus(controller.loginConnections.fieldPassword);
+                        FocusScope.of(context).requestFocus(
+                          controller.loginConnections.fieldPassword,
+                        );
                       },
                       isError: !controller.loginConnections.isValidName,
                       keyboardType: TextInputType.text,
@@ -70,7 +71,8 @@ class LoginBody extends StatelessWidget {
                       onChanged: (value) {
                         controller.validatePassword(value);
                       },
-                      controller: controller.loginConnections.passwordController,
+                      controller:
+                          controller.loginConnections.passwordController,
                       focusNode: controller.loginConnections.fieldPassword,
                       onSubmitted: (p0) {
                         FocusScope.of(context).unfocus();
@@ -79,7 +81,7 @@ class LoginBody extends StatelessWidget {
                       keyboardType: TextInputType.text,
                     ),
                     const SizedBox(height: 60),
-                    ButtonWidget(
+                    /*ButtonWidget(
                       onTap: () {
                         FocusScope.of(
                           context,
@@ -96,8 +98,30 @@ class LoginBody extends StatelessWidget {
                       },
                       text: "OMITIR",
                       width: 200,
+                    ),*/
+                    InkWell(
+                      onTap: () {
+                        FocusScope.of(
+                          context,
+                        ).requestFocus(controller.loginConnections.fieldName);
+                        controller.setToLogin();
+                      },
+                      child: SvgPicture.asset(
+                        MyImages.instance.buttonGetInto,
+                        height: 60,
+                      ),
                     ),
-                    const SizedBox(height: 60),
+                    const SizedBox(height: 20),
+                    InkWell(
+                      onTap: () {
+                        controller.tapToWelcome();
+                      },
+                      child: SvgPicture.asset(
+                        MyImages.instance.buttonSkip,
+                        height: 60,
+                      ),
+                    ),
+                    const SizedBox(height: 80),
                   ],
                 ),
               ),

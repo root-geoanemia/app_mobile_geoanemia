@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../util/exports.dart';
@@ -18,7 +19,7 @@ class WelcomeAppbar extends StatelessWidget {
                 const BackArrow(),
                 InkWell(
                   onTap: () {
-                    controller.tapToNewMain();
+                    controller.tapToMain();
                   },
                   child: Container(
                     height: 40,
@@ -28,11 +29,7 @@ class WelcomeAppbar extends StatelessWidget {
                       color: MyColors.instance.redEA132D,
                     ),
                     child: Center(
-                      child: Icon(
-                        Icons.arrow_forward_ios,
-                        size: 25,
-                        color: MyColors.instance.white,
-                      ),
+                      child: SvgPicture.asset(MyImages.instance.hamburgerMenu),
                     ),
                   ),
                 ),

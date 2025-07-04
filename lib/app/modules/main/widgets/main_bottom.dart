@@ -9,7 +9,12 @@ class MainBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MainController>(
-      builder: (_) => Image.asset(MyImages.instance.logoCerroVerde),
+      builder:
+          (_) => Image.asset(
+            MyImages.instance.logoCerroVerde,
+            width: 200,
+            height: 42,
+          ),
     );
   }
 }

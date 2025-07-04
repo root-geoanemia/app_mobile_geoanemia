@@ -26,7 +26,8 @@ class WelcomePage extends StatelessWidget {
                   ),
                   body: WelcomeBody(),
                   bottomNavigationBar: SizedBox(
-                    height: 100,
+                    height: 120,
+
                     child: WelcomeBottom(),
                   ),
                 ),

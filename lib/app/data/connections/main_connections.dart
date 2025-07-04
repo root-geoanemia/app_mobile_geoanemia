@@ -13,7 +13,7 @@ class MainConnections {
   }
 
   void goToWelcome() {
-    Get.toNamed(AppRoutes.instance.newWelcome);
+    Get.until((route) => Get.currentRoute == AppRoutes.instance.login);
   }
 
   void goToInfoVideos() {

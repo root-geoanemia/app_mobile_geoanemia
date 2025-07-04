@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import 'package:get/get.dart';
 
@@ -11,26 +12,26 @@ class PreLoginBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
       builder:
-          (controller) => 
-              Padding(
-                padding: MyMargins.instance.marginHorizontal20Vertical30,
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Luchemos contra\nla Anemia",
-                      style: MyStyles.instance.redEA132D_55W500,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      "Ingresar como:",
-                      style: MyStyles.instance.redEA132D_20W500,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 20),
-                    ButtonWidget(
+          (controller) => Padding(
+            padding: MyMargins.instance.marginHorizontal20Vertical30,
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  "Luchemos contra\nla Anemia",
+                  style: MyStyles.instance.redEA132D_55W500,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  "Ingresar como:",
+                  style: MyStyles.instance.redEA132D_20W500,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+
+                /*ButtonWidget(
                       onTap: () {
                         controller.tapToLoginUser();
                       },
@@ -44,16 +45,42 @@ class PreLoginBody extends StatelessWidget {
                       },
                       text: "INVITADO",
                       width: 200,
-                    ),
-                    const SizedBox(height: 40),
-                    Image.asset(
-                      MyImages.instance.groupHeros,
-                      height: MediaQuery.of(context).size.height * 0.25,
-                    ),
-                  ],
+                    ),*/
+                InkWell(
+                  onTap: () {
+                    controller.tapToLoginUser();
+                  },
+                  child: SvgPicture.asset(
+                    MyImages.instance.buttonNurse,
+                    width: 160,
+                    height: 60,
+                  ),
                 ),
-              ),
-            
+                //const SizedBox(height: 10),
+                InkWell(
+                  onTap: () {
+                    controller.tapToWelcome();
+                  },
+                  child: SvgPicture.asset(
+                    MyImages.instance.buttonGuest,
+                    width: 160,
+                    height: 50,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                InkWell(
+                  onTap: () {
+                    controller.tapToLoginUser();
+                  },
+                  child: SvgPicture.asset(
+                    MyImages.instance.buttonAdmin,
+                    width: 160,
+                    height: 50,
+                  ),
+                ),
+              ],
+            ),
+          ),
     );
   }
 }

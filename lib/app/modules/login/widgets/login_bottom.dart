@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 import '../../../util/exports.dart';
 
@@ -8,9 +7,10 @@ class LoginBottom extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<LoginController>(
-      builder:
-          (_) => Image.asset(MyImages.instance.logoCerroVerde),
+    return Image.asset(
+      MyImages.instance.logoCerroVerde,
+      width: 200,
+      height: 42,
     );
   }
 }
