@@ -44,6 +44,7 @@ export 'package:geo_anemia/app/modules/scheduledetail/schedule_detail_page.dart'
 export 'package:geo_anemia/app/modules/searchchild/search_child_controller.dart';
 export 'package:geo_anemia/app/modules/searchchild/search_child_page.dart';
 
+export 'package:geo_anemia/app/modules/calendar/calendar_binding.dart';
 export 'package:geo_anemia/app/modules/calendar/calendar_controller.dart';
 export 'package:geo_anemia/app/modules/calendar/calendar_page.dart';
 
@@ -53,3 +54,7 @@ export 'package:geo_anemia/app/modules/notifications/notifications_page.dart';
 
 export 'package:geo_anemia/app/modules/videoshome/videos_home_controller.dart';
 export 'package:geo_anemia/app/modules/videoshome/videos_home_page.dart';
+
+export 'package:geo_anemia/app/modules/detailvideo/detail_video_binding.dart';
+export 'package:geo_anemia/app/modules/detailvideo/detail_video_controller.dart';
+export 'package:geo_anemia/app/modules/detailvideo/detail_video_page.dart';

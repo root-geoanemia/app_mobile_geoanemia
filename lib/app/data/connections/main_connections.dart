@@ -16,8 +16,12 @@ class MainConnections {
     Get.until((route) => Get.currentRoute == AppRoutes.instance.login);
   }
 
-  void goToInfoVideos() {
+  void goToAllInfoVideos() {
     Get.toNamed(AppRoutes.instance.infoVideos);
+  }
+
+  void goToCalendar() {
+    Get.toNamed(AppRoutes.instance.calendar);
   }
 
   void goToProfile() {

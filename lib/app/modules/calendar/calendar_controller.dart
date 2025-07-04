@@ -1,7 +1,5 @@
 import 'package:geo_anemia/app/data/connections/calendar_connections.dart';
 
-import 'package:geo_anemia/app/util/exports.dart';
-
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -9,8 +7,10 @@ class CalendarController extends GetxController {
   late CalendarConnections _calendarConnections;
   CalendarConnections get calendarConnections => _calendarConnections;
 
-  CalendarController(CalendarPage cp) {
-    _calendarConnections = CalendarConnections(cp);
+  @override
+  void onInit() {
+    super.onInit();
+    _calendarConnections = CalendarConnections();
   }
 
   @override

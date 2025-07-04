@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geo_anemia/app/modules/login/widgets/login_appbar.dart';
 
 import 'package:get/get.dart';
 
@@ -27,6 +28,8 @@ class LoginBody extends StatelessWidget {
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    LoginAppbar(),
+                    const SizedBox(height: 40),
                     Center(
                       child: Container(
                         width: 120,

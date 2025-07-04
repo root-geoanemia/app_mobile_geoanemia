@@ -10,15 +10,10 @@ class WelcomeBottom extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<WelcomeController>(
       builder:
-          (controller) => /*Padding(
-            padding: MyMargins.instance.marginHorizontal25Vertical10,
-            child: ButtonWidget(
-              onTap: () {
-                controller.tapToMain();
-              },
-              text: "CONTINUAR",
-            ),
-          ),*/ Image.asset(MyImages.instance.logoCerroVerdeNaranja),
+          (controller) => Image.asset(
+            MyImages.instance.logoCerroVerdeNaranja,
+            width: MediaQuery.of(context).size.width,
+          ),
     );
   }
 }

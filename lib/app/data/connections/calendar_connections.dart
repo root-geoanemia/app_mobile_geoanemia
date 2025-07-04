@@ -25,8 +25,8 @@ class CalendarConnections {
   int mounthNow = 0;
   int yearNow = 0;
 
-  CalendarConnections(CalendarPage cp) {
-    _calendarPage = cp;
+  CalendarConnections() {
+    _calendarPage = Get.find<CalendarPage>();
   }
 
   void changeView(int index) {

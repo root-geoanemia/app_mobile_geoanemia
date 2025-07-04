@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/modules/calendar/widgets/calendar_appbar.dart';
 import 'package:geo_anemia/app/modules/calendar/widgets/calendar_body.dart';
+import 'package:geo_anemia/app/modules/calendar/widgets/calendar_bottom.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,6 @@ class CalendarPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CalendarController>(
-      init: CalendarController(this),
       builder:
           (controller) => PopScope(
             canPop: false,
@@ -24,11 +24,25 @@ class CalendarPage extends StatelessWidget {
                     child: CalendarAppbar(),
                   ),
                   backgroundColor: MyColors.instance.white,
-                  body: SingleChildScrollView(
+                  body: ScrollbarTheme(
+                    data: ScrollbarThemeData(
+                      thumbColor: WidgetStateProperty.all(
+                        MyColors.instance.redEA132D,
+                      ),
+                      thickness: WidgetStateProperty.all(12),
+                      radius: Radius.circular(10),
+                      trackColor: WidgetStateProperty.all(
+                        MyColors.instance.redEA132D,
+                      ),
+                    ),
+                    child: const CalendarBody(),
+                  ),
+                  /*SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     controller: ScrollController(),
                     child: const CalendarBody(),
-                  ),
+                  ),*/
+                  bottomNavigationBar: CalendarBottom(),
                 ),
               ),
             ),

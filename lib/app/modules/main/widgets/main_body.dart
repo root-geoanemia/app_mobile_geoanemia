@@ -25,7 +25,8 @@ class MainBody extends StatelessWidget {
                   alignment: Alignment.topRight,
                   child: InkWell(
                     onTap: () {
-                      controller.tapToSignOffDialog();
+                      //controller.tapToSignOffDialog();
+                      controller.tapToWelcome();
                     },
                     child: Container(
                       width: 50,
@@ -41,41 +42,79 @@ class MainBody extends StatelessWidget {
               ),
               Padding(
                 padding: MyMargins.instance.marginHorizontal25Vertical20,
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        controller.tapToWelcome();
-                      },
-                      child: Text(
-                        "Inicio",
-                        style: MyStyles.instance.redEA132D_45W500,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    InkWell(
-                      onTap: () {
-                        controller.tapToInfoVideos();
-                      },
-                      child: Text(
-                        "Videos",
-                        style: MyStyles.instance.redEA132D_45W500,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    InkWell(
-                      onTap: () {
-                        controller.tapToProfile();
-                      },
-                      child: Text(
-                        "Calendario",
-                        style: MyStyles.instance.redEA132D_45W500,
-                      ),
-                    ),
-                    /* const SizedBox(height: 10),
+                child:
+                    (true)
+                        ? Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                controller.tapToWelcome();
+                              },
+                              child: Text(
+                                "Encuesta psicológica",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            InkWell(
+                              onTap: () {
+                                controller.tapToAllInfoVideos();
+                              },
+                              child: Text(
+                                "Encuesta PDTM",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            InkWell(
+                              onTap: () {
+                                controller.tapToCalendar();
+                              },
+                              child: Text(
+                                "Tratamiento y Seguimiento de casos",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
+                          ],
+                        )
+                        : Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                controller.tapToWelcome();
+                              },
+                              child: Text(
+                                "Inicio",
+                                style: MyStyles.instance.redEA132D_45W500,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            InkWell(
+                              onTap: () {
+                                controller.tapToAllInfoVideos();
+                              },
+                              child: Text(
+                                "Videos",
+                                style: MyStyles.instance.redEA132D_45W500,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            InkWell(
+                              onTap: () {
+                                controller.tapToCalendar();
+                              },
+                              child: Text(
+                                "Calendario",
+                                style: MyStyles.instance.redEA132D_45W500,
+                              ),
+                            ),
+                            /* const SizedBox(height: 10),
                     InkWell(
                       onTap: () {
                         controller.tapToSignOffDialog();
@@ -85,8 +124,8 @@ class MainBody extends StatelessWidget {
                         style: MyStyles.instance.redEA132D_45W500,
                       ),
                     ),*/
-                  ],
-                ),
+                          ],
+                        ),
               ),
             ],
           ),

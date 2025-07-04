@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-List<AllVideosHomeModel> allVideosHomeModelFromJson(String str) =>
-    List<AllVideosHomeModel>.from(
-      json.decode(str).map((x) => AllVideosHomeModel.fromJson(x)),
+List<AllInfoVideosModel> allVideosHomeModelFromJson(String str) =>
+    List<AllInfoVideosModel>.from(
+      json.decode(str).map((x) => AllInfoVideosModel.fromJson(x)),
     );
 
-String allVideosHomeModelToJson(List<AllVideosHomeModel> data) =>
+String allVideosHomeModelToJson(List<AllInfoVideosModel> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
-class AllVideosHomeModel {
+class AllInfoVideosModel {
   int? id;
   DateTime? created;
   DateTime? modified;
@@ -20,7 +20,7 @@ class AllVideosHomeModel {
   dynamic file;
   String? url;
 
-  AllVideosHomeModel({
+  AllInfoVideosModel({
     this.id,
     this.created,
     this.modified,
@@ -33,8 +33,8 @@ class AllVideosHomeModel {
     this.url,
   });
 
-  factory AllVideosHomeModel.fromJson(Map<String, dynamic> json) =>
-      AllVideosHomeModel(
+  factory AllInfoVideosModel.fromJson(Map<String, dynamic> json) =>
+      AllInfoVideosModel(
         id: json["id"],
         created:
             json["created"] == null ? null : DateTime.parse(json["created"]),

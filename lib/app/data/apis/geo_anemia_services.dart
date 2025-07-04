@@ -3,8 +3,9 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:geo_anemia/app/data/models/all_information_model.dart';
-import 'package:geo_anemia/app/data/models/all_videos_home_model.dart';
+import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
+import 'package:geo_anemia/app/data/models/detail_video_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/util/exports.dart';
@@ -235,14 +236,29 @@ class GeoAnemiaServices {
   }
 
   //Get All Info Videos Home
-  Future<List<AllVideosHomeModel>> getAllVideosHome() async {
+  Future<List<AllInfoVideosModel>> getAllInfoVideos() async {
     try {
       final data = await _net.get(url: '/api/information');
-      return List<AllVideosHomeModel>.from(
-        data.map((x) => AllVideosHomeModel.fromJson(x)),
+      return List<AllInfoVideosModel>.from(
+        data.map((x) => AllInfoVideosModel.fromJson(x)),
       );
     } catch (e) {
-      log('Error api getAllVideosHome $e');
+      log('Error api getAllInfoVideos $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get Detail Video
+  Future<DetailVideoModel> getDetailVideo({required int idDetailVideo}) async {
+    try {
+      final data = await _net.get(url: '/api/information/$idDetailVideo/');
+      return DetailVideoModel.fromJson(data);
+    } catch (e) {
+      log('Error api getDetailVideo $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

@@ -16,8 +16,13 @@ class MainController extends GetxController {
     update();
   }
 
-  void tapToInfoVideos() {
-    _mainConnections.goToInfoVideos();
+  void tapToAllInfoVideos() {
+    _mainConnections.goToAllInfoVideos();
+    update();
+  }
+
+  void tapToCalendar() {
+    _mainConnections.goToCalendar();
     update();
   }
 

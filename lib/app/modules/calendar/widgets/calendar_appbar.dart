@@ -13,25 +13,22 @@ class CalendarAppbar extends StatelessWidget {
       builder:
           (controller) => Container(
             padding: MyMargins.instance.marginHorizontal25,
-            child: Stack(
+            child: Row(
               children: [
-                Align(
-                  alignment: Alignment.center,
-                  child: Text(
-                    "Calendar",
-                    style: MyStyles.instance.redEA132D_20W700,
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: InkWell(
-                    onTap: () {
-                      controller.tapToNewMain();
-                    },
-                    child: Icon(
-                      Icons.home_outlined,
+                Text("Calendar", style: MyStyles.instance.redEA132D_45W500),
+                Spacer(),
+                InkWell(
+                  onTap: () {
+                    Get.back();
+                  },
+                  child: Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
                       color: MyColors.instance.redEA132D,
                     ),
+                    child: Icon(Icons.menu, size: 30),
                   ),
                 ),
               ],

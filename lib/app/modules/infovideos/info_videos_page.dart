@@ -27,11 +27,13 @@ class InfoVideosPage extends StatelessWidget {
                   body: ScrollbarTheme(
                     data: ScrollbarThemeData(
                       thumbColor: WidgetStateProperty.all(
-                        Colors.red,
-                      ), // Color rojo
-                      thickness: WidgetStateProperty.all(12), // Grosor
-                      radius: Radius.circular(10), // Bordes redondeados
-                      trackColor: WidgetStateProperty.all(Colors.red),
+                        MyColors.instance.redEA132D,
+                      ),
+                      thickness: WidgetStateProperty.all(12),
+                      radius: Radius.circular(10),
+                      trackColor: WidgetStateProperty.all(
+                        MyColors.instance.redEA132D,
+                      ),
                     ),
                     child: const InfoVideosBody(),
                   ),

@@ -15,4 +15,6 @@ class AppRoutes {
   final newMain = '/newmain';
   final scheduleDetail = '/scheduledetail';
   final notifications = '/notifications';
+  final detailVideo = '/detailvideo';
+  final calendar = '/calendar';
 }

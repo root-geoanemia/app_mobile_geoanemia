@@ -14,29 +14,16 @@ class InfoVideosController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
-    await _getInfoVideos();
-    //await _getAllInfo();
+    await _getAllInfoVideos();
   }
 
-  @override
-  void dispose() {
-    _infoVideosConnections.controllerVideoPlayer.dispose();
-    super.dispose();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-    _infoVideosConnections.controllerVideoPlayer.dispose();
-  }
-
-  Future<void> _getInfoVideos() async {
-    await _infoVideosConnections.getInfoVideos();
+  Future<void> _getAllInfoVideos() async {
+    await _infoVideosConnections.getAllInfoVideos();
     update();
   }
 
-  Future<void> _getAllInfo() async {
-    await _infoVideosConnections.getAllInfo();
+  void tapToDetailVideo(int idDetailVideo) {
+    _infoVideosConnections.goToDetailVideo(idDetailVideo);
     update();
   }
 }

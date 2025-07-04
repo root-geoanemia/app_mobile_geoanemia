@@ -11,14 +11,12 @@ class CalendarBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CalendarController>(
       builder:
-          (controller) => Padding(
-            padding: MyMargins.instance.marginHorizontal25Vertical25,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /*Row(
+          (controller) => Column(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /*Row(
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -50,10 +48,12 @@ class CalendarBody extends StatelessWidget {
                 const SizedBox(height: 5),
                 Divider(color: MyColors.instance.greyD9D9D9),
                 const SizedBox(height: 15),*/
-                /*(_.availabilityConnections.indexBodyView == 0)
+              /*(_.availabilityConnections.indexBodyView == 0)
                     ? const AvailabilityMyData()
                     : const AvailabilityHoliday(),*/
-                SfDateRangePicker(
+              Padding(
+                padding: MyMargins.instance.marginHorizontal25Vertical20,
+                child: SfDateRangePicker(
                   onSelectionChanged: controller.selectionChangedCalendar,
                   todayHighlightColor: MyColors.instance.redEA132D,
                   backgroundColor: MyColors.instance.white,
@@ -86,84 +86,99 @@ class CalendarBody extends StatelessWidget {
                     DateTime.now().add(const Duration(days: 1)),
                   ),
                 ),
-                const SizedBox(height: 25),
-                (controller.calendarConnections.loading)
-                    ? Center(
-                      child: CircularProgressIndicator(
-                        color: MyColors.instance.redEA132D,
-                      ),
-                    )
-                    : (controller.calendarConnections.listCalendar.isEmpty)
-                    ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(height: 80),
-                        Center(
-                          child: Text(
-                            "No hay citas para este día",
-                            style: MyStyles.instance.black_20W700,
-                          ),
-                        ),
-                      ],
-                    )
-                    : ListView.builder(
-                      scrollDirection: Axis.vertical,
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount:
-                          controller.calendarConnections.listCalendar.length,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: MyMargins.instance.marginVertical5,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Container(
-                                padding: MyMargins.instance.marginAll10,
-                                decoration: BoxDecoration(
-                                  color: MyColors.instance.redF2E8E8,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: Icon(
-                                  Icons.calendar_month,
-                                  size: 24,
-                                  color: MyColors.instance.black,
-                                ),
-                              ),
-                              const SizedBox(width: 15),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      controller
-                                              .calendarConnections
-                                              .listCalendar[index]
-                                              .title ??
-                                          "",
-                                      style: MyStyles.instance.black_14W500,
-                                      textAlign: TextAlign.justify,
-                                    ),
-
-                                    Text(
-                                      controller
-                                              .calendarConnections
-                                              .listCalendar[index]
-                                              .description ??
-                                          "",
-                                      style: MyStyles.instance.red8C5C5C_14W500,
-                                      textAlign: TextAlign.justify,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
+              ),
+              const SizedBox(height: 10),
+              (controller.calendarConnections.loading)
+                  ? Center(
+                    child: CircularProgressIndicator(
+                      color: MyColors.instance.redEA132D,
                     ),
-              ],
-            ),
+                  )
+                  : (controller.calendarConnections.listCalendar.isEmpty)
+                  ? Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 80),
+                      Center(
+                        child: Text(
+                          "No hay citas para este día",
+                          style: MyStyles.instance.black_20W700,
+                        ),
+                      ),
+                    ],
+                  )
+                  : Expanded(
+                    child: Scrollbar(
+                      thumbVisibility: true,
+                      child: Padding(
+                        padding: MyMargins.instance.marginHorizontal25,
+                        child: ListView.builder(
+                          scrollDirection: Axis.vertical,
+                          shrinkWrap: true,
+                          physics: AlwaysScrollableScrollPhysics(),
+                          itemCount:
+                              controller
+                                  .calendarConnections
+                                  .listCalendar
+                                  .length,
+                          itemBuilder: (context, index) {
+                            return Padding(
+                              padding: MyMargins.instance.marginOnlyBottom15,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    padding: MyMargins.instance.marginAll10,
+                                    decoration: BoxDecoration(
+                                      color: MyColors.instance.redF2E8E8,
+                                      borderRadius: BorderRadius.circular(5),
+                                    ),
+                                    child: Icon(
+                                      Icons.calendar_month,
+                                      size: 24,
+                                      color: MyColors.instance.black,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 15),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          controller
+                                                  .calendarConnections
+                                                  .listCalendar[index]
+                                                  .title ??
+                                              "",
+                                          style: MyStyles.instance.black_14W500,
+                                          textAlign: TextAlign.justify,
+                                        ),
+
+                                        Text(
+                                          controller
+                                                  .calendarConnections
+                                                  .listCalendar[index]
+                                                  .description ??
+                                              "",
+                                          style:
+                                              MyStyles
+                                                  .instance
+                                                  .red8C5C5C_14W500,
+                                          textAlign: TextAlign.justify,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+            ],
           ),
     );
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
-import 'package:geo_anemia/app/data/models/all_videos_home_model.dart';
+import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 
 import 'package:geo_anemia/app/routes/app_routes.dart';
@@ -25,8 +25,8 @@ class VideosHomeConnections {
 
   ScrollController scrollController = ScrollController();
 
-  List<AllVideosHomeModel> _listVideos = [];
-  List<AllVideosHomeModel> get listVideos => _listVideos;
+  List<AllInfoVideosModel> _listVideos = [];
+  List<AllInfoVideosModel> get listVideos => _listVideos;
 
   VideosHomeConnections(VideosHomePage vhc) {
     _videosHomePage = vhc;
@@ -40,7 +40,7 @@ class VideosHomeConnections {
     _loadingData = true;
     _initializingVideos = true;
     try {
-      final response = await GeoAnemiaServices.instance.getAllVideosHome();
+      final response = await GeoAnemiaServices.instance.getAllInfoVideos();
       _listVideos = response;
       await initVideos();
       _loadingData = false;

@@ -113,5 +113,25 @@ class AppPages {
       },
       binding: NotificationsBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.detailVideo,
+      page: () {
+        final dvp = DetailVideoPage();
+        Get.put<DetailVideoPage>(dvp);
+        return dvp;
+      },
+      binding: DetailVideoBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.calendar,
+      page: () {
+        final cp = CalendarPage();
+        Get.put<CalendarPage>(cp);
+        return cp;
+      },
+      binding: CalendarBinding(),
+    ),
   ];
 }

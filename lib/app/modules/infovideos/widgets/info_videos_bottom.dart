@@ -10,15 +10,9 @@ class InfoVideosBottom extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<InfoVideosController>(
       builder:
-          (_) => Container(
-            height: 100,
-            decoration: BoxDecoration(
-              color: MyColors.instance.orangeFF6900,
-              image: DecorationImage(
-                scale: 2,
-                image: AssetImage(MyImages.instance.logoCerroVerdeNaranja),
-              ),
-            ),
+          (_) => Image.asset(
+            MyImages.instance.logoCerroVerdeNaranja,
+            width: MediaQuery.of(context).size.width,
           ),
     );
   }
