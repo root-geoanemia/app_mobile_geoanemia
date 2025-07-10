@@ -1,5 +1,6 @@
 import 'package:geo_anemia/app/data/connections/psychological_survey_connections.dart';
 import 'package:get/get.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class PsychologicalSurveyController extends GetxController {
   late PsychologicalSurveyConnections _psychologicalSurveyConnections;
@@ -14,6 +15,21 @@ class PsychologicalSurveyController extends GetxController {
 
   void validateDate(String value) {
     _psychologicalSurveyConnections.validateDate(value);
+    update();
+  }
+
+  void selectionChangedCalendar(DateRangePickerSelectionChangedArgs args) {
+    _psychologicalSurveyConnections.onSelectionChanged(args);
+    update();
+  }
+
+  void tapVisibleCalendar() {
+    _psychologicalSurveyConnections.tapVisibleCalendar();
+    update();
+  }
+
+  void tapNotVisibleCalendar() {
+    _psychologicalSurveyConnections.notVisibleCalendar();
     update();
   }
 

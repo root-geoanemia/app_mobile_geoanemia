@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../util/exports.dart';
 
@@ -23,26 +25,86 @@ class PsychologicalSurveyBody extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 10),
-                FormFieldWidget(
-                  text: "Ingresar fecha - hora",
-                  onChanged: (value) {
-                    controller.validateDate(value);
+                InkWell(
+                  onTap: () {
+                    controller.tapVisibleCalendar();
                   },
-                  controller:
-                      controller.psychologicalSurveyConnections.dateController,
-                  focusNode:
-                      controller.psychologicalSurveyConnections.fieldDate,
-                  onSubmitted: (p0) {
-                    FocusScope.of(context).requestFocus(
-                      controller.psychologicalSurveyConnections.fieldText,
-                    );
-                  },
-                  isError:
-                      !controller.psychologicalSurveyConnections.isValidDate,
-                  keyboardType: TextInputType.text,
-                  isTextStyle: MyStyles.instance.redEA132D_14W500,
-                  isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
-                  isBackgroundColor: true,
+                  child: TextField(
+                    onTap: () {
+                      controller.tapVisibleCalendar();
+                    },
+                    style: MyStyles.instance.redEA132D_14W500,
+                    controller:
+                        controller
+                            .psychologicalSurveyConnections
+                            .dateController,
+                    readOnly: true,
+                    textAlign: TextAlign.start,
+                    cursorColor: MyColors.instance.redEA132D,
+                    decoration: InputDecoration(
+                      counterText: "",
+                      contentPadding:
+                          MyMargins.instance.marginHorizontal20Vertical15,
+                      filled: true,
+                      isDense: true,
+                      fillColor: MyColors.instance.redEA132D.withValues(
+                        alpha: 0.1,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: BorderSide(
+                          color: MyColors.instance.redEA132D,
+                          width: 1.0,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: BorderSide(
+                          color: MyColors.instance.redEA132D,
+                          width: 1.0,
+                        ),
+                      ),
+                      focusColor: MyColors.instance.redEA132D,
+                      hintText: DateFormat('dd/MM/yy').format(
+                        controller.psychologicalSurveyConnections.datenow,
+                      ),
+                      hintStyle: MyStyles.instance.greyAEA0A2_14W700,
+                      errorStyle: MyStyles.instance.redEA132D_18W600,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Visibility(
+                  visible:
+                      controller
+                          .psychologicalSurveyConnections
+                          .visibilityCalendar,
+                  child: SfDateRangePicker(
+                    onSelectionChanged: controller.selectionChangedCalendar,
+                    todayHighlightColor: MyColors.instance.redEA132D,
+                    backgroundColor: MyColors.instance.white,
+                    selectionShape: DateRangePickerSelectionShape.rectangle,
+                    selectionMode: DateRangePickerSelectionMode.single,
+                    selectionColor: MyColors.instance.redEA132D,
+                    startRangeSelectionColor: MyColors.instance.redEA132D,
+                    endRangeSelectionColor: MyColors.instance.redEA132D,
+                    showNavigationArrow: true,
+                    rangeSelectionColor: MyColors.instance.redEA132D.withValues(
+                      alpha: 0.20,
+                    ),
+                    headerStyle: DateRangePickerHeaderStyle(
+                      backgroundColor: MyColors.instance.white,
+                      textAlign: TextAlign.center,
+                      textStyle: MyStyles.instance.black_18W700,
+                    ),
+                    monthViewSettings: DateRangePickerMonthViewSettings(
+                      showTrailingAndLeadingDates: true,
+                      dayFormat: "EEE",
+                      viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                        textStyle: MyStyles.instance.black_16W700,
+                      ),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Text(

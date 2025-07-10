@@ -20,6 +20,7 @@ class PsychologicalSurveyPage extends StatelessWidget with DialogApi {
             child: GestureDetector(
               onTap: () {
                 FocusScope.of(context).unfocus();
+                controller.tapNotVisibleCalendar();
               },
               child: Container(
                 color: MyColors.instance.backgroundColor,

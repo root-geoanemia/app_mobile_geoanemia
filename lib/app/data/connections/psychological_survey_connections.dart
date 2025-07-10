@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
-import 'package:geo_anemia/app/modules/main/widgets/main_sign_off.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class PsychologicalSurveyConnections {
   late final PsychologicalSurveyPage _psychologicalSurveyPage;
@@ -31,6 +32,10 @@ class PsychologicalSurveyConnections {
   bool get isChecked1 => _isChecked1;
   bool _isChecked2 = false;
   bool get isChecked2 => _isChecked2;
+  bool isValidForm = false;
+
+  bool _visibilityCalendar = false;
+  bool get visibilityCalendar => _visibilityCalendar;
 
   FocusNode fieldDate = FocusNode();
   FocusNode fieldText = FocusNode();
@@ -40,8 +45,25 @@ class PsychologicalSurveyConnections {
 
   final scrollController = ScrollController();
 
+  DateTime datenow = DateTime.now();
+
   PsychologicalSurveyConnections() {
     _psychologicalSurveyPage = Get.find<PsychologicalSurveyPage>();
+  }
+
+  void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
+    if (args.value is DateTime) {
+      _dateController.text = DateFormat('dd/MM/yy').format(args.value);
+      _visibilityCalendar = false;
+    }
+  }
+
+  void tapVisibleCalendar() {
+    _visibilityCalendar = !_visibilityCalendar;
+  }
+
+  void notVisibleCalendar() {
+    _visibilityCalendar = false;
   }
 
   String? validateDate(String? date) {
@@ -101,31 +123,45 @@ class PsychologicalSurveyConnections {
     Get.back();
   }
 
+  void validAnswers() {
+    isValidForm = _isValidDate && _isValidText && _isValidEmail;
+  }
+
   void goToMessageInfo() {
-    Get.dialog(
-      barrierDismissible: false,
-      Center(
-        child: /*MessageInfo(
-          text: "Encuesta de [DNI] guardada existosamente",
-          button: MyImages.instance.buttonOk,
-          onTap: () {
-            Get.back();
-          },
-        ),*/ /*MessageInfo(
-          text: "Ingrese todos los campos obligatorios marcados con (*)",
-          button: MyImages.instance.buttonBack,
-          onTap: () {
-            Get.back();
-          },
-        ),*/ MessageInfo(
-          text:
-              "La encuesta ingresada ya se encuentra registrada. Revisar fecha de inicio",
-          button: MyImages.instance.buttonBack,
-          onTap: () {
-            Get.back();
-          },
+    validAnswers();
+    if (isValidForm == false) {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ingrese todos los campos obligatorios marcados con (*)",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
         ),
-      ),
-    );
+      );
+    } else {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Encuesta de [DNI] guardada existosamente",
+            button: MyImages.instance.buttonOk,
+            onTap: () {
+              Get.back();
+            },
+          ) /*MessageInfo(
+            text:
+                "La encuesta ingresada ya se encuentra registrada. Revisar fecha de inicio",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),*/,
+        ),
+      );
+    }
   }
 }
