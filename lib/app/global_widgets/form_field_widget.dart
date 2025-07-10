@@ -19,6 +19,9 @@ class FormFieldWidget extends StatefulWidget {
   final int? minLines;
   final int? maxLines;
   final bool? isFormatter;
+  final TextStyle? isTextStyle;
+  final TextStyle? isTextStyleHint;
+  final bool? isBackgroundColor;
   final void Function(String)? onSubmitted;
 
   const FormFieldWidget({
@@ -39,6 +42,9 @@ class FormFieldWidget extends StatefulWidget {
     this.minLines,
     this.maxLines,
     this.isFormatter,
+    this.isTextStyle,
+    this.isTextStyleHint,
+    this.isBackgroundColor,
     this.onSubmitted,
   });
 
@@ -120,7 +126,10 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
           ),
         )
         : TextFormField(
-          style: MyStyles.instance.redEA132D_18W600,
+          style:
+              (widget.isTextStyle != null)
+                  ? widget.isTextStyle
+                  : MyStyles.instance.redEA132D_18W600,
           onChanged: widget.onChanged,
           controller: widget.controller,
           readOnly: widget.readOnly ?? false,
@@ -142,7 +151,9 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
             filled: true,
             isDense: true,
             fillColor:
-                (widget.readOnly ?? false)
+                (widget.isBackgroundColor ?? false)
+                    ? MyColors.instance.redEA132D.withValues(alpha: 0.1)
+                    : (widget.readOnly ?? false)
                     ? MyColors.instance.greyD9D9D9
                     : MyColors.instance.white,
             enabledBorder: OutlineInputBorder(
@@ -161,7 +172,10 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
             ),
             focusColor: MyColors.instance.redEA132D,
             hintText: widget.text ?? "",
-            hintStyle: MyStyles.instance.redEA132D_18W600,
+            hintStyle:
+                (widget.isTextStyleHint != null)
+                    ? widget.isTextStyleHint
+                    : MyStyles.instance.redEA132D_18W600,
             errorStyle: MyStyles.instance.redEA132D_18W600,
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),

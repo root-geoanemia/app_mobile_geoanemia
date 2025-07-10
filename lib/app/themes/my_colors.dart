@@ -12,8 +12,10 @@ class MyColors {
   final Color redEA132D = const Color(0xffEA132D);
   final Color red8C5C5C = const Color(0xff8C5C5C);
   final Color redF2E8E8 = const Color(0xffF2E8E8);
+  final Color redFDE8EB = const Color(0xffFDE8EB);
   final Color greyD9D9D9 = const Color(0xffD9D9D9);
   final Color grey61758A = const Color(0xff61758A);
   final Color greyF5F2F2 = const Color(0xffF5F2F2);
+  final Color greyAEA0A2 = const Color(0xffAEA0A2);
   final Color orangeFF6900 = const Color(0xffFF6900);
 }

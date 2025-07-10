@@ -27,7 +27,7 @@ class InfoVideosAppbar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(50),
                       color: MyColors.instance.redEA132D,
                     ),
-                    child: Icon(Icons.menu, size: 30),
+                    child: Icon(Icons.menu, size: 35),
                   ),
                 ),
               ],

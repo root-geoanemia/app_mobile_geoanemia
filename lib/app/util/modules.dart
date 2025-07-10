@@ -58,3 +58,7 @@ export 'package:geo_anemia/app/modules/videoshome/videos_home_page.dart';
 export 'package:geo_anemia/app/modules/detailvideo/detail_video_binding.dart';
 export 'package:geo_anemia/app/modules/detailvideo/detail_video_controller.dart';
 export 'package:geo_anemia/app/modules/detailvideo/detail_video_page.dart';
+
+export 'package:geo_anemia/app/modules/psychologicalsurvey/psychological_survey_binding.dart';
+export 'package:geo_anemia/app/modules/psychologicalsurvey/psychological_survey_controller.dart';
+export 'package:geo_anemia/app/modules/psychologicalsurvey/psychological_survey_page.dart';

@@ -214,10 +214,22 @@ class MyStyles {
     fontWeight: FontWeight.w400,
   );
 
+  final TextStyle greyAEA0A2_14W500 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.greyAEA0A2,
+    fontWeight: FontWeight.w500,
+  );
+
   final TextStyle grey61758A_14W500 = TextStyle(
     fontSize: 14.0,
     color: MyColors.instance.grey61758A,
     fontWeight: FontWeight.w500,
+  );
+
+  final TextStyle greyAEA0A2_14W700 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.greyAEA0A2,
+    fontWeight: FontWeight.w700,
   );
 
   final TextStyle grey61758A_16W500 = TextStyle(

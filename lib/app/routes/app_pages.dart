@@ -133,5 +133,15 @@ class AppPages {
       },
       binding: CalendarBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.phychologicalSurvival,
+      page: () {
+        final psp = PsychologicalSurveyPage();
+        Get.put<PsychologicalSurveyPage>(psp);
+        return psp;
+      },
+      binding: PsychologicalSurveyBinding(),
+    ),
   ];
 }

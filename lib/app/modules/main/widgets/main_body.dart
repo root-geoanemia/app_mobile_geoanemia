@@ -51,7 +51,7 @@ class MainBody extends StatelessWidget {
                           children: [
                             InkWell(
                               onTap: () {
-                                controller.tapToWelcome();
+                                controller.tapToPsychologicalSurvey();
                               },
                               child: Text(
                                 "Encuesta psicológica",

@@ -20,7 +20,7 @@ class InfoVideosBody extends StatelessWidget {
                   : SizedBox(
                     height: MediaQuery.sizeOf(context).height * 0.85,
                     child: Scrollbar(
-                      thumbVisibility: true,
+                      thumbVisibility: false,
                       child: ListView.builder(
                         itemCount:
                             controller.infoVideosConnections.listVideos.length,

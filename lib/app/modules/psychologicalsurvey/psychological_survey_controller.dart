@@ -1,0 +1,60 @@
+import 'package:geo_anemia/app/data/connections/psychological_survey_connections.dart';
+import 'package:get/get.dart';
+
+class PsychologicalSurveyController extends GetxController {
+  late PsychologicalSurveyConnections _psychologicalSurveyConnections;
+  PsychologicalSurveyConnections get psychologicalSurveyConnections =>
+      _psychologicalSurveyConnections;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _psychologicalSurveyConnections = PsychologicalSurveyConnections();
+  }
+
+  void validateDate(String value) {
+    _psychologicalSurveyConnections.validateDate(value);
+    update();
+  }
+
+  void validateText(String value) {
+    _psychologicalSurveyConnections.validateText(value);
+    update();
+  }
+
+  void validateEmail(String value) {
+    _psychologicalSurveyConnections.validateEmail(value);
+    update();
+  }
+
+  void tapMultipleOption() {
+    _psychologicalSurveyConnections.tapMultipleOption();
+    update();
+  }
+
+  void tapToCancel() {
+    _psychologicalSurveyConnections.goToCancel();
+    update();
+  }
+
+  void dropDownOption(String selectValue) {
+    _psychologicalSurveyConnections.dropDownOption(selectValue);
+    update();
+  }
+
+  void tapCheck1() {
+    _psychologicalSurveyConnections.tapCheck1();
+    update();
+  }
+
+  void tapCheck2() {
+    _psychologicalSurveyConnections.tapCheck2();
+    update();
+  }
+
+  void tapToMessageInfo() {
+    _psychologicalSurveyConnections.goToMessageInfo();
+
+    update();
+  }
+}

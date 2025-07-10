@@ -17,4 +17,5 @@ class AppRoutes {
   final notifications = '/notifications';
   final detailVideo = '/detailvideo';
   final calendar = '/calendar';
+  final phychologicalSurvival = '/phychologicalsurvival';
 }

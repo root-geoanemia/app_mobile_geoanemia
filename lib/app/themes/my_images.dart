@@ -38,6 +38,10 @@ class MyImages {
   final String buttonAdmin = '$path/button-admin.svg';
   final String buttonGetInto = '$path/button-get-into.svg';
   final String buttonSkip = '$path/button-skip.svg';
+  final String buttonBack = '$path/button-back.svg';
+  final String buttonOk = '$path/button-ok.svg';
+  final String buttonCancel = '$path/button-cancel.svg';
+  final String buttonSend = '$path/button-send.svg';
 
   // Menu
   final String profesorIcon = '$pathMenu/profesor.png';

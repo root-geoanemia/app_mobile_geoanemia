@@ -109,7 +109,7 @@ class CalendarBody extends StatelessWidget {
                   )
                   : Expanded(
                     child: Scrollbar(
-                      thumbVisibility: true,
+                      thumbVisibility: false,
                       child: Padding(
                         padding: MyMargins.instance.marginHorizontal25,
                         child: ListView.builder(
