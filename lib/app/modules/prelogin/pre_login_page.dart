@@ -22,7 +22,7 @@ class PreLoginPage extends StatelessWidget {
                   backgroundColor: MyColors.instance.white,
                   body: const PreLoginBody(),
                   bottomNavigationBar: SizedBox(
-                    height: 300,
+                    height: 290,
                     child: PreLoginBottom(),
                   ),
                 ),

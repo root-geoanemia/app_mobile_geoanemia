@@ -21,6 +21,289 @@ class PsychologicalSurveyBody extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
+                  "Distrito:",
+                  style: MyStyles.instance.redEA132D_18W500,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                ButtonTheme(
+                  alignedDropdown: true,
+                  padding: EdgeInsets.zero,
+                  child: DrowpdownWidget(
+                    textHint: "Selecciona el distrito",
+                    value:
+                        controller
+                            .psychologicalSurveyConnections
+                            .dropDownDistrict,
+                    items: [
+                      DropdownMenuItem<String>(
+                        value: "1",
+                        child: Text("Tiabaya",  style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "2",
+                        child: Text(
+                          "Uchumayo",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "3",
+                        child: Text(
+                          "La Joya",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "4",
+                        child: Text(
+                          "Matarani",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "5",
+                        child: Text(
+                          "Yarabamba",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      controller.dropDownOptionDistrict(value.toString());
+                    },
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  "Centro de Salud:",
+                  style: MyStyles.instance.redEA132D_18W500,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                ButtonTheme(
+                  alignedDropdown: true,
+                  padding: EdgeInsets.zero,
+                  child: DrowpdownWidget(
+                    textHint: "Selecciona el Centro de Salud",
+                    value:
+                        controller
+                            .psychologicalSurveyConnections
+                            .dropDownHealthCenter,
+                    items: [
+                      DropdownMenuItem<String>(
+                        value: "1",
+                        child: Text(
+                          "Puesto de Salud Yarabamba",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "2",
+                        child: Text(
+                          "Centro de Salud Matarani",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "3",
+                        child: Text(
+                          "Centro de Salud La Joya",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "4",
+                        child: Text(
+                          "Centro de Salud El Cruce",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "5",
+                        child: Text(
+                          "Puesto de Salud Los Medanos",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "6",
+                        child: Text(
+                          "Puesto de Salud Benito Lazo",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "7",
+                        child: Text(
+                          "Puesto de Salud Cerrito Buena Vista",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "8",
+                        child: Text(
+                          "Puesto de Salud La Cano",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "9",
+                        child: Text(
+                          "Centro de Salud San Isidro",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "10",
+                        child: Text(
+                          "Puesto de Salud San José",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "11",
+                        child: Text(
+                          "Puesto de Salud San Camilo 6",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "12",
+                        child: Text(
+                          "Puesto de Salud San Camilo 7",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "13",
+                        child: Text(
+                          "Centro de Salud Uchumayo",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "14",
+                        child: Text(
+                          "Centro Salud Tiabaya",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "15",
+                        child: Text(
+                          "Centro de Salud Congata",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "16",
+                        child: Text(
+                          "Centro de Salud Cerro Verde",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            const TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      controller.dropDownOptionHealthCenter(value.toString());
+                    },
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  "Tipo de paciente:",
+                  style: MyStyles.instance.redEA132D_18W500,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                ButtonTheme(
+                  alignedDropdown: true,
+                  padding: EdgeInsets.zero,
+                  child: DrowpdownWidget(
+                    textHint: "Selecciona el tipo de paciente",
+                    value:
+                        controller
+                            .psychologicalSurveyConnections
+                            .dropDownTypePatient,
+                    items: [
+                      DropdownMenuItem<String>(
+                        value: "1",
+                        child: Text("Madre gestante",  style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "2",
+                        child: Text(
+                          "Nino menor de 5 anios",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "3",
+                        child: Text(
+                          "Nina menor a 5 anios",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      controller.dropDownOptionTypePatient(value.toString());
+                    },
+                  ),
+                ),
+                const SizedBox(height: 15),
+                
+                
+                
+                
+                Text(
                   "Input en formato Fecha - Hora",
                   style: MyStyles.instance.redEA132D_18W500,
                   textAlign: TextAlign.center,
@@ -244,63 +527,7 @@ class PsychologicalSurveyBody extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 10),
-                ButtonTheme(
-                  alignedDropdown: true,
-                  padding: EdgeInsets.zero,
-                  child: DrowpdownWidget(
-                    textHint: "Selecionaaaaa",
-                    value:
-                        controller
-                            .psychologicalSurveyConnections
-                            .dropDownOptionText,
-                    items: [
-                      const DropdownMenuItem<String>(
-                        value: "",
-                        child: Text("Precio"),
-                      ),
-                      DropdownMenuItem<String>(
-                        value: "1",
-                        child: Text(
-                          "S/. 0 - 50",
-                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
-                            TextStyle(fontFamily: "Aileron"),
-                          ),
-                        ),
-                      ),
-                      DropdownMenuItem<String>(
-                        value: "2",
-                        child: Text(
-                          "S/. 50 - 100",
-                          style: MyStyles.instance.greyAEA0A2_14W700,
-                        ),
-                      ),
-                      DropdownMenuItem<String>(
-                        value: "3",
-                        child: Text(
-                          "S/. 100 - 150",
-                          style: MyStyles.instance.greyAEA0A2_14W700,
-                        ),
-                      ),
-                      DropdownMenuItem<String>(
-                        value: "4",
-                        child: Text(
-                          "S/. 150 - 200",
-                          style: MyStyles.instance.greyAEA0A2_14W700,
-                        ),
-                      ),
-                      DropdownMenuItem<String>(
-                        value: "5",
-                        child: Text(
-                          "S/. 200 a más",
-                          style: MyStyles.instance.greyAEA0A2_14W700,
-                        ),
-                      ),
-                    ],
-                    onChanged: (value) {
-                      controller.dropDownOption(value.toString());
-                    },
-                  ),
-                ),
+                
                 const SizedBox(height: 20),
                 ButtonTheme(
                   alignedDropdown: true,
@@ -314,7 +541,7 @@ class PsychologicalSurveyBody extends StatelessWidget {
                     value:
                         controller
                             .psychologicalSurveyConnections
-                            .dropDownOptionText,
+                            .dropDownDistrict,
                     style: MyStyles.instance.greyAEA0A2_14W700,
                     dropdownColor: MyColors.instance.redFDE8EB,
                     hint: Text(
@@ -375,7 +602,7 @@ class PsychologicalSurveyBody extends StatelessWidget {
                       ),
                     ],
                     onChanged: (value) {
-                      controller.dropDownOption(value.toString());
+                      controller.dropDownOptionDistrict(value.toString());
                     },
                     decoration: InputDecoration(
                       contentPadding:
