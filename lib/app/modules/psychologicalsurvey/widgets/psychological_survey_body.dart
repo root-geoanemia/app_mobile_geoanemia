@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:geo_anemia/app/global_widgets/dropdown_widget.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -246,6 +247,64 @@ class PsychologicalSurveyBody extends StatelessWidget {
                 ButtonTheme(
                   alignedDropdown: true,
                   padding: EdgeInsets.zero,
+                  child: DrowpdownWidget(
+                    textHint: "Selecionaaaaa",
+                    value:
+                        controller
+                            .psychologicalSurveyConnections
+                            .dropDownOptionText,
+                    items: [
+                      const DropdownMenuItem<String>(
+                        value: "",
+                        child: Text("Precio"),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "1",
+                        child: Text(
+                          "S/. 0 - 50",
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "2",
+                        child: Text(
+                          "S/. 50 - 100",
+                          style: MyStyles.instance.greyAEA0A2_14W700,
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "3",
+                        child: Text(
+                          "S/. 100 - 150",
+                          style: MyStyles.instance.greyAEA0A2_14W700,
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "4",
+                        child: Text(
+                          "S/. 150 - 200",
+                          style: MyStyles.instance.greyAEA0A2_14W700,
+                        ),
+                      ),
+                      DropdownMenuItem<String>(
+                        value: "5",
+                        child: Text(
+                          "S/. 200 a más",
+                          style: MyStyles.instance.greyAEA0A2_14W700,
+                        ),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      controller.dropDownOption(value.toString());
+                    },
+                  ),
+                ),
+                const SizedBox(height: 20),
+                ButtonTheme(
+                  alignedDropdown: true,
+                  padding: EdgeInsets.zero,
                   child: DropdownButtonFormField(
                     icon: Icon(
                       Icons.expand_more,
@@ -281,7 +340,9 @@ class PsychologicalSurveyBody extends StatelessWidget {
                         value: "1",
                         child: Text(
                           "S/. 0 - 50",
-                          style: MyStyles.instance.greyAEA0A2_14W700,
+                          style: MyStyles.instance.greyAEA0A2_14W700.merge(
+                            TextStyle(fontFamily: "Aileron"),
+                          ),
                         ),
                       ),
                       DropdownMenuItem<String>(
