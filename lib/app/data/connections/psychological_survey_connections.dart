@@ -21,6 +21,13 @@ class PsychologicalSurveyConnections {
   List<QuestionsFormModel> get listQuestionsFormModel =>
       _listQuestionsFormModel;
 
+  bool _loading = true;
+  bool get loading => _loading;
+
+  final Map<int, TextEditingController> textControllers = {};
+  final Map<int, FocusNode> focusNodes = {};
+  final Map<int, bool> validationStates = {};
+
   final TextEditingController _dateController = TextEditingController();
   TextEditingController get dateController => _dateController;
   final TextEditingController _textController = TextEditingController();
@@ -28,8 +35,6 @@ class PsychologicalSurveyConnections {
   final TextEditingController _emailController = TextEditingController();
   TextEditingController get emailController => _emailController;
 
-  bool _loading = true;
-  bool get loading => _loading;
   bool _isValidDate = false;
   bool get isValidDate => _isValidDate;
   bool _isValidText = false;
@@ -53,9 +58,9 @@ class PsychologicalSurveyConnections {
   FocusNode fieldText = FocusNode();
   FocusNode fieldEmail = FocusNode();
 
-  String dropDownDistrict= "1";
-  String dropDownHealthCenter= "1";
-  String dropDownTypePatient= "1";
+  String dropDownDistrict = "1";
+  String dropDownHealthCenter = "1";
+  String dropDownTypePatient = "1";
 
   final scrollController = ScrollController();
 
@@ -71,10 +76,36 @@ class PsychologicalSurveyConnections {
     try {
       final response = await GeoAnemiaServices.instance.getAllQuestionsForm();
       _questionsFormModel = response;
+      // ⚠️ Asegúrate de que no sea null
+      final questions = _questionsFormModel.questions ?? [];
+      initDynamicControllers(questions);
       _loading = false;
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
     }
+  }
+
+  void initDynamicControllers(List<Question> questions) {
+    for (var question in questions) {
+      final id = question.id!;
+      if (!textControllers.containsKey(id)) {
+        textControllers[id] = TextEditingController();
+      }
+      if (!focusNodes.containsKey(id)) {
+        focusNodes[id] = FocusNode();
+      }
+      if (!validationStates.containsKey(id)) {
+        validationStates[id] = false; // o false si quieres que inicie inválido
+      }
+    }
+  }
+
+  void validateField(int id, String value, {bool isRequired = true}) {
+    if (!isRequired) {
+      validationStates[id] = true;
+      return;
+    }
+    validationStates[id] = value.trim().isNotEmpty;
   }
 
   void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {

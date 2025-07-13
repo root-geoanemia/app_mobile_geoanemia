@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/data/models/questions_form_model.dart';
+import 'package:geo_anemia/app/util/exports.dart';
 
-Widget psychologicalSurveyWidgetForm(String typeForm) {
+Widget psychologicalSurveyWidgetForm(
+  String typeForm,
+  BuildContext context,
+  PsychologicalSurveyController controller,
+  Question question,
+) {
   switch (typeForm) {
     case 'text':
       return Text("text");
@@ -15,18 +22,36 @@ Widget psychologicalSurveyWidgetForm(String typeForm) {
                 : null,
       );*/
     case 'number':
-      return Text("number");
-    /*TextFormField(
-        controller: controller,
+      return FormFieldWidget(
+        text: question.questionText ?? "number",
+        onChanged: (value) {
+          controller.psychologicalSurveyConnections.validateField(
+            question.id!,
+            value,
+            isRequired: question.isRequired ?? false,
+          );
+        },
+        controller:
+            controller.psychologicalSurveyConnections.textControllers[question
+                .id!],
+        focusNode:
+            controller.psychologicalSurveyConnections.focusNodes[question.id!],
+        onSubmitted: (p0) {
+          FocusScope.of(
+            context,
+          ).requestFocus(controller.psychologicalSurveyConnections.fieldEmail);
+        },
+        isError:
+            !(controller
+                    .psychologicalSurveyConnections
+                    .validationStates[question.id!] ??
+                true),
         keyboardType: TextInputType.number,
-        decoration: InputDecoration(labelText: question.questionText),
-        maxLength: question.sizeNumber,
-        validator:
-            question.isRequired
-                ? (value) =>
-                    value == null || value.isEmpty ? 'Campo requerido' : null
-                : null,
-      );*/
+        isTextStyle: MyStyles.instance.redEA132D_14W500,
+        isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
+        isBackgroundColor: true,
+        maxLength: question.sizeNumberType,
+      );
     case 'list':
       return Text("list");
 

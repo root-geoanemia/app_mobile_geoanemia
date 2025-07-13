@@ -58,6 +58,12 @@ class PsychologicalSurveyBody extends StatelessWidget {
                                     .questionsFormModel
                                     .questions![index]
                                     .typeQuestion!,
+                                context,
+                                controller,
+                                controller
+                                    .psychologicalSurveyConnections
+                                    .questionsFormModel
+                                    .questions![index],
                               ),
 
                               FormFieldWidget(
