@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.geo_anemia"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 35
     //ndkVersion = flutter.ndkVersion
     ndkVersion = "27.0.12077973"
 

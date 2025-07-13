@@ -1,3 +1,6 @@
+
+
+
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
@@ -6,6 +9,7 @@ import 'package:geo_anemia/app/global_widgets/message_info.dart';
 import 'package:geo_anemia/app/util/error_util.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -25,8 +29,11 @@ class PsychologicalSurveyConnections {
   bool get loading => _loading;
 
   final Map<int, TextEditingController> textControllers = {};
+  final Map<int, String?> dropDownValues = {};
   final Map<int, FocusNode> focusNodes = {};
   final Map<int, bool> validationStates = {};
+  final Map<int, TextEditingController> dateControllers = {};
+  final Map<int, bool> calendarVisibility = {};
 
   final TextEditingController _dateController = TextEditingController();
   TextEditingController get dateController => _dateController;
@@ -97,6 +104,13 @@ class PsychologicalSurveyConnections {
       if (!validationStates.containsKey(id)) {
         validationStates[id] = false; // o false si quieres que inicie inválido
       }
+      if (!dateControllers.containsKey(id)) {
+        dateControllers[id] = TextEditingController();
+      }
+      if (!calendarVisibility.containsKey(id)) {
+        calendarVisibility[id] = false;
+      }
+      
     }
   }
 
@@ -107,6 +121,44 @@ class PsychologicalSurveyConnections {
     }
     validationStates[id] = value.trim().isNotEmpty;
   }
+
+  void toggleCalendarVisibility(int id) {
+    calendarVisibility[id] = !(calendarVisibility[id] ?? false);
+  }
+
+  void selectDate(int id, DateRangePickerSelectionChangedArgs args) {
+  if (args.value is DateTime) {
+    final selectedDate = args.value as DateTime;
+    final formatted = DateFormat('dd/MM/yy').format(selectedDate);
+    dateControllers[id]?.text = formatted;
+    validationStates[id] = true; // Puedes validar aquí si es obligatorio
+    calendarVisibility[id] = false;
+  }
+}
+
+Future<String> getCurrentCoordinates() async {
+  bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  if (!serviceEnabled) {
+    return 'GPS desactivado';
+  }
+
+  LocationPermission permission = await Geolocator.checkPermission();
+  if (permission == LocationPermission.denied) {
+    permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.denied) {
+      return 'Permiso denegado';
+    }
+  }
+
+  if (permission == LocationPermission.deniedForever) {
+    return 'Permiso denegado permanentemente';
+  }
+
+  Position position = await Geolocator.getCurrentPosition( locationSettings: LocationSettings(accuracy: LocationAccuracy.best));
+
+  return '${position.latitude},${position.longitude}';
+}
+
 
   void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
     if (args.value is DateTime) {

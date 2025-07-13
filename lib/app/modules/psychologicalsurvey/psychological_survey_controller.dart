@@ -17,12 +17,14 @@ class PsychologicalSurveyController extends GetxController {
   void onReady() async {
     super.onReady();
     await _getAllQuestionsForm();
+    
   }
 
   Future<void> _getAllQuestionsForm() async {
     await _psychologicalSurveyConnections.getAllQuestionsForm();
     update();
   }
+
 
   void validateDate(String value) {
     _psychologicalSurveyConnections.validateDate(value);

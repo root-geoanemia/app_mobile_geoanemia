@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geo_anemia/app/global_widgets/dropdown_widget.dart';
-import 'package:geo_anemia/app/modules/psychologicalsurvey/widgets/psychological_survey_widgetForm.dart';
+import 'package:geo_anemia/app/modules/psychologicalsurvey/widgets/psychological_survey_widget_form.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -64,39 +64,6 @@ class PsychologicalSurveyBody extends StatelessWidget {
                                     .psychologicalSurveyConnections
                                     .questionsFormModel
                                     .questions![index],
-                              ),
-
-                              FormFieldWidget(
-                                text: "Ingresar Texto",
-                                onChanged: (value) {
-                                  controller.validateText(value);
-                                },
-                                controller:
-                                    controller
-                                        .psychologicalSurveyConnections
-                                        .textController,
-                                focusNode:
-                                    controller
-                                        .psychologicalSurveyConnections
-                                        .fieldText,
-                                onSubmitted: (p0) {
-                                  FocusScope.of(context).requestFocus(
-                                    controller
-                                        .psychologicalSurveyConnections
-                                        .fieldEmail,
-                                  );
-                                },
-                                isError:
-                                    !controller
-                                        .psychologicalSurveyConnections
-                                        .isValidText,
-                                keyboardType: TextInputType.multiline,
-                                minLines: 1,
-                                maxLines: 5,
-                                isTextStyle: MyStyles.instance.redEA132D_14W500,
-                                isTextStyleHint:
-                                    MyStyles.instance.greyAEA0A2_14W700,
-                                isBackgroundColor: true,
                               ),
                               const SizedBox(height: 10),
                             ],
