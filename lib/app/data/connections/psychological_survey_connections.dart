@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
+import 'package:geo_anemia/app/data/models/questions_form_model.dart';
+import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
+import 'package:geo_anemia/app/util/error_util.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
@@ -11,6 +15,12 @@ class PsychologicalSurveyConnections {
   PsychologicalSurveyPage get psychologicalSurveyPage =>
       _psychologicalSurveyPage;
 
+  QuestionsFormModel _questionsFormModel = QuestionsFormModel();
+  QuestionsFormModel get questionsFormModel => _questionsFormModel;
+  List<QuestionsFormModel> _listQuestionsFormModel = [];
+  List<QuestionsFormModel> get listQuestionsFormModel =>
+      _listQuestionsFormModel;
+
   final TextEditingController _dateController = TextEditingController();
   TextEditingController get dateController => _dateController;
   final TextEditingController _textController = TextEditingController();
@@ -18,6 +28,8 @@ class PsychologicalSurveyConnections {
   final TextEditingController _emailController = TextEditingController();
   TextEditingController get emailController => _emailController;
 
+  bool _loading = true;
+  bool get loading => _loading;
   bool _isValidDate = false;
   bool get isValidDate => _isValidDate;
   bool _isValidText = false;
@@ -49,6 +61,18 @@ class PsychologicalSurveyConnections {
 
   PsychologicalSurveyConnections() {
     _psychologicalSurveyPage = Get.find<PsychologicalSurveyPage>();
+  }
+
+  Future<void> getAllQuestionsForm() async {
+    _loading = true;
+
+    try {
+      final response = await GeoAnemiaServices.instance.getAllQuestionsForm();
+      _questionsFormModel = response;
+      _loading = false;
+    } on GeoAnemiaException catch (e) {
+      ErrorUtilPopup.popUpError(e.toString());
+    }
   }
 
   void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {

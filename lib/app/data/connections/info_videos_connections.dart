@@ -1,15 +1,11 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
-import 'package:geo_anemia/app/data/models/all_information_model.dart';
+
 import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
 import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
-import 'package:video_player/video_player.dart';
 
 class InfoVideosConnections {
   late final InfoVideosPage _infoVideosPage;

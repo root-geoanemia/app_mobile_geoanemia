@@ -312,6 +312,12 @@ class MyMargins {
     bottom: 20,
   );
 
+  final EdgeInsets marginHorizontal20Bottom30 = const EdgeInsets.only(
+    left: 20,
+    right: 20,
+    bottom: 30,
+  );
+
   final EdgeInsets marginHorizontal20Bottom40 = const EdgeInsets.only(
     left: 20,
     right: 20,
@@ -322,6 +328,13 @@ class MyMargins {
     left: 25.0,
     right: 25,
     bottom: 40,
+  );
+
+  final EdgeInsets marginHorizontal20Bottom30Top10 = const EdgeInsets.only(
+    left: 20,
+    right: 20,
+    bottom: 30,
+    top: 10,
   );
 
   final EdgeInsets marginHorizontal25Bottom40Top30 = const EdgeInsets.only(
