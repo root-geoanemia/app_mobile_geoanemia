@@ -64,8 +64,18 @@ class PsychologicalSurveyController extends GetxController {
     update();
   }
 
-  void dropDownOption(String selectValue) {
-    _psychologicalSurveyConnections.dropDownOption(selectValue);
+  void dropDownOptionDistrict(String selectValue) {
+    _psychologicalSurveyConnections.dropDownOptionDistrict(selectValue);
+    update();
+  }
+
+  void dropDownOptionHealthCenter(String selectValue) {
+    _psychologicalSurveyConnections.dropDownOptionHealthCenter(selectValue);
+    update();
+  }
+
+  void dropDownOptionTypePatient(String selectValue) {
+    _psychologicalSurveyConnections.dropDownOptionTypePatient(selectValue);
     update();
   }
 

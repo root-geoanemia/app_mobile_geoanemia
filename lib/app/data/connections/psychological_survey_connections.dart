@@ -53,7 +53,9 @@ class PsychologicalSurveyConnections {
   FocusNode fieldText = FocusNode();
   FocusNode fieldEmail = FocusNode();
 
-  String dropDownOptionText = "";
+  String dropDownDistrict= "1";
+  String dropDownHealthCenter= "1";
+  String dropDownTypePatient= "1";
 
   final scrollController = ScrollController();
 
@@ -129,9 +131,21 @@ class PsychologicalSurveyConnections {
     _optionMultiple = !_optionMultiple;
   }
 
-  void dropDownOption(String? selectValue) async {
+  void dropDownOptionDistrict(String? selectValue) async {
     if (selectValue is String) {
-      dropDownOptionText = selectValue;
+      dropDownDistrict = selectValue;
+    }
+  }
+
+  void dropDownOptionHealthCenter(String? selectValue) async {
+    if (selectValue is String) {
+      dropDownHealthCenter = selectValue;
+    }
+  }
+
+  void dropDownOptionTypePatient(String? selectValue) async {
+    if (selectValue is String) {
+      dropDownTypePatient = selectValue;
     }
   }
 

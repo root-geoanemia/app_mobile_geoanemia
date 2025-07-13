@@ -30,7 +30,7 @@ class _InputDecorationDropdownState extends State<DrowpdownWidget> {
         size: 20,
       ),
       value: widget.value,
-      style: MyStyles.instance.greyAEA0A2_14W700,
+      style: MyStyles.instance.white_14W700,
       dropdownColor: MyColors.instance.redFDE8EB,
       hint: Text(
         widget.textHint ?? "Seleccion una opción",
