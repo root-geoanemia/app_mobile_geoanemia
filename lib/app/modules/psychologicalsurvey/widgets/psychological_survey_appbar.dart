@@ -26,7 +26,7 @@ class PsychologicalSurveyAppbar extends StatelessWidget {
                 Spacer(),
                 InkWell(
                   onTap: () {
-                    Get.back();
+                    controller.tapToCancel();
                   },
                   child: Container(
                     width: 50,

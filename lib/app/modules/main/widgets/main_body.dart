@@ -43,7 +43,7 @@ class MainBody extends StatelessWidget {
               Padding(
                 padding: MyMargins.instance.marginHorizontal25Vertical20,
                 child:
-                    (true)
+                    (controller.mainConnections.typeAccess == "NURSE")
                         ? Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,

@@ -9,6 +9,7 @@ import 'package:geo_anemia/app/data/models/detail_video_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
+import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geo_anemia/app/util/user_util.dart';
 

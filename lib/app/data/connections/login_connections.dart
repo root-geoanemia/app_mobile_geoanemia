@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
+import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geo_anemia/app/util/preferences.dart';
 import 'package:get/get.dart';
@@ -30,6 +31,7 @@ class LoginConnections {
 
   String token = "";
   String refresh = "";
+  String typeAccess = "";
 
   LoginConnections() {
     _loginPage = Get.find<LoginPage>();
@@ -61,7 +63,7 @@ class LoginConnections {
   }
 
   void goToWelcome() {
-    Get.toNamed(AppRoutes.instance.welcome);
+    Get.toNamed(AppRoutes.instance.welcome, arguments: typeAccess);
   }
 
   void setLogin() async {
@@ -69,21 +71,20 @@ class LoginConnections {
 
     try {
       final setLogin = await GeoAnemiaServices.instance.setLogin(
-          email: _nameController.text, password: _passwordController.text);
-        refresh = setLogin.refresh!;
-        token = setLogin.access!;
-        await Prefs.setString(AppHelpers.instance.tokenKeyPrefs, token);
-        /*if (_rememberMe) {
-          await Prefs.setString(AppHelpers.instance.rememberMe, token);
-        }*/
-        print("Este es el token: $token");
-        _nameController.text = "";
-        _passwordController.text = "";
-        _loginPage.closeDialogLoader();
-        goToWelcome();
-     
+        email: _nameController.text,
+        password: _passwordController.text,
+      );
+      refresh = setLogin.refresh!;
+      token = setLogin.access!;
+      typeAccess = setLogin.userType!;
+      await Prefs.setString(AppHelpers.instance.tokenKeyPrefs, token);
+      _nameController.text = "";
+      _passwordController.text = "";
+      _loginPage.closeDialogLoader();
+      goToWelcome();
     } catch (e) {
       _loginPage.closeDialogLoader();
+      ErrorUtilPopup.popUpError("INVALID_CREDENTIALS");
       log("Error en el setLogin connections");
     }
   }

@@ -66,7 +66,7 @@ class DialogOneButton extends StatelessWidget {
                               MyMargins.instance.marginHorizontal25Vertical20,
                           child: Text(
                             subtitle,
-                            style: MyStyles.instance.black_14W700,
+                            style: MyStyles.instance.black_14W500,
                             textAlign: TextAlign.center,
                           ),
                         ),

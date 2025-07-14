@@ -49,7 +49,7 @@ class LoginBody extends StatelessWidget {
                     ),
                     const SizedBox(height: 50),
                     FormFieldWidget(
-                      text: "Nombre",
+                      text: "Email",
                       onChanged: (value) {
                         controller.validateName(value);
                       },
@@ -61,7 +61,7 @@ class LoginBody extends StatelessWidget {
                         );
                       },
                       isError: !controller.loginConnections.isValidName,
-                      keyboardType: TextInputType.text,
+                      keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 20),
                     FormFieldWidget(
@@ -83,25 +83,8 @@ class LoginBody extends StatelessWidget {
                       isError: !controller.loginConnections.isValidPassword,
                       keyboardType: TextInputType.text,
                     ),
-                    const SizedBox(height: 60),
-                    /*ButtonWidget(
-                      onTap: () {
-                        FocusScope.of(
-                          context,
-                        ).requestFocus(controller.loginConnections.fieldName);
-                        controller.setToLogin();
-                      },
-                      text: "INGRESAR",
-                      width: 200,
-                    ),
-                    const SizedBox(height: 20),
-                    ButtonWidget(
-                      onTap: () {
-                        controller.tapToWelcome();
-                      },
-                      text: "OMITIR",
-                      width: 200,
-                    ),*/
+                    const SizedBox(height: 100),
+
                     InkWell(
                       onTap: () {
                         FocusScope.of(
@@ -114,7 +97,7 @@ class LoginBody extends StatelessWidget {
                         height: 60,
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    /*const SizedBox(height: 20),
                     InkWell(
                       onTap: () {
                         controller.tapToWelcome();
@@ -123,8 +106,8 @@ class LoginBody extends StatelessWidget {
                         MyImages.instance.buttonSkip,
                         height: 60,
                       ),
-                    ),
-                    const SizedBox(height: 80),
+                    ),*/
+                    const SizedBox(height: 160),
                   ],
                 ),
               ),

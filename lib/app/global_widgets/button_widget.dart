@@ -35,6 +35,7 @@ class ButtonWidget extends StatelessWidget {
       child: Container(
         height: height,
         width: width,
+        padding: MyMargins.instance.marginHorizontal20,
         decoration: BoxDecoration(
           border:
               (isGray ?? false)
@@ -62,6 +63,7 @@ class ButtonWidget extends StatelessWidget {
                     : (isGray ?? false)
                     ? MyStyles.instance.black_20W700
                     : MyStyles.instance.redEA132D_20W500,
+            textAlign: TextAlign.center,
           ),
         ),
       ),

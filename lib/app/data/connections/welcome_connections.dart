@@ -6,6 +6,8 @@ class WelcomeConnections {
   late final WelcomePage _welcomePage;
   WelcomePage get welcomePage => _welcomePage;
 
+  String typeAccess = Get.arguments;
+
   WelcomeConnections() {
     _welcomePage = Get.find<WelcomePage>();
   }
@@ -15,6 +17,6 @@ class WelcomeConnections {
   }
 
   void goToMain() {
-    Get.toNamed(AppRoutes.instance.main);
+    Get.toNamed(AppRoutes.instance.main, arguments: typeAccess);
   }
 }

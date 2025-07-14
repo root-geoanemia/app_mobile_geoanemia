@@ -8,12 +8,14 @@ class MainConnections {
   late final MainPage _mainPage;
   MainPage get mainPage => _mainPage;
 
+  String typeAccess = Get.arguments;
+
   MainConnections() {
     _mainPage = Get.find<MainPage>();
   }
 
   void goToWelcome() {
-    Get.until((route) => Get.currentRoute == AppRoutes.instance.login);
+    Get.until((route) => Get.currentRoute == AppRoutes.instance.preLogin);
   }
 
   void goToAllInfoVideos() {

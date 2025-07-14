@@ -15,6 +15,6 @@ class PreLoginConnections {
   }
 
   void goToWelcome() {
-    Get.toNamed(AppRoutes.instance.welcome);
+    Get.toNamed(AppRoutes.instance.welcome, arguments: "PATIENT");
   }
 }

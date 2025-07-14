@@ -17,7 +17,6 @@ class PsychologicalSurveyController extends GetxController {
   void onReady() async {
     super.onReady();
     await _getAllQuestionsForm();
-    
   }
 
   Future<void> _getAllQuestionsForm() async {
@@ -25,9 +24,18 @@ class PsychologicalSurveyController extends GetxController {
     update();
   }
 
-
   void validateDate(String value) {
     _psychologicalSurveyConnections.validateDate(value);
+    update();
+  }
+
+  void toggleCalendarVisibility(int id) {
+    _psychologicalSurveyConnections.toggleCalendarVisibility(id);
+    update();
+  }
+
+  void selectDate(int id, DateRangePickerSelectionChangedArgs args) {
+    _psychologicalSurveyConnections.selectDate(id, args);
     update();
   }
 
@@ -93,7 +101,6 @@ class PsychologicalSurveyController extends GetxController {
 
   void tapToMessageInfo() {
     _psychologicalSurveyConnections.goToMessageInfo();
-
     update();
   }
 }

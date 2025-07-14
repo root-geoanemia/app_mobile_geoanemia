@@ -1,11 +1,9 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
+import 'package:geo_anemia/app/routes/app_routes.dart';
 import 'package:geo_anemia/app/util/error_util.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
@@ -110,7 +108,6 @@ class PsychologicalSurveyConnections {
       if (!calendarVisibility.containsKey(id)) {
         calendarVisibility[id] = false;
       }
-      
     }
   }
 
@@ -123,42 +120,151 @@ class PsychologicalSurveyConnections {
   }
 
   void toggleCalendarVisibility(int id) {
-    calendarVisibility[id] = !(calendarVisibility[id] ?? false);
+    calendarVisibility[id] = !calendarVisibility[id]!;
   }
 
   void selectDate(int id, DateRangePickerSelectionChangedArgs args) {
-  if (args.value is DateTime) {
-    final selectedDate = args.value as DateTime;
-    final formatted = DateFormat('dd/MM/yy').format(selectedDate);
-    dateControllers[id]?.text = formatted;
-    validationStates[id] = true; // Puedes validar aquí si es obligatorio
-    calendarVisibility[id] = false;
-  }
-}
-
-Future<String> getCurrentCoordinates() async {
-  bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  if (!serviceEnabled) {
-    return 'GPS desactivado';
-  }
-
-  LocationPermission permission = await Geolocator.checkPermission();
-  if (permission == LocationPermission.denied) {
-    permission = await Geolocator.requestPermission();
-    if (permission == LocationPermission.denied) {
-      return 'Permiso denegado';
+    if (args.value is DateTime) {
+      final selectedDate = args.value as DateTime;
+      final formatted = DateFormat('dd/MM/yy').format(selectedDate);
+      dateControllers[id]?.text = formatted;
+      validationStates[id] = true; // Puedes validar aquí si es obligatorio
+      calendarVisibility[id] = false;
     }
   }
 
-  if (permission == LocationPermission.deniedForever) {
-    return 'Permiso denegado permanentemente';
+  Future<String> getCurrentCoordinates() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      return 'GPS desactivado';
+    }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        return 'Permiso denegado';
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      return 'Permiso denegado permanentemente';
+    }
+
+    Position position = await Geolocator.getCurrentPosition(
+      locationSettings: LocationSettings(accuracy: LocationAccuracy.best),
+    );
+
+    return '${position.latitude},${position.longitude}';
   }
 
-  Position position = await Geolocator.getCurrentPosition( locationSettings: LocationSettings(accuracy: LocationAccuracy.best));
+  void cancelSurvey() {
+    Get.until((route) => Get.currentRoute == AppRoutes.instance.main);
+  }
 
-  return '${position.latitude},${position.longitude}';
-}
+  void goToCancel() {
+    Get.dialog(
+      barrierDismissible: false,
+      Center(
+        child: MessageInfo(
+          text: "¿Estas seguro que quieres cancelar la encuesta?",
+          button: MyImages.instance.buttonBack,
+          onTap: () {
+            cancelSurvey();
+          },
+          typeMessage: "TwoOptions",
+        ),
+      ),
+    );
+  }
 
+  void validAnswers() {
+    isValidForm = true; // Comenzamos asumiendo que todo está bien
+
+    for (var question in _questionsFormModel.questions ?? []) {
+      final id = question.id!;
+      final required = question.isRequired ?? false;
+
+      if (!required) continue;
+
+      switch (question.typeQuestion) {
+        case 'text':
+        case 'number':
+        case 'url':
+          final value = textControllers[id]?.text.trim() ?? '';
+          if (value.isEmpty) {
+            isValidForm = false;
+            validationStates[id] = false;
+          } else {
+            validationStates[id] = true;
+          }
+          break;
+
+        case 'list':
+          final value = dropDownValues[id];
+          if (value == null || value.isEmpty) {
+            isValidForm = false;
+          }
+          break;
+
+        case 'date':
+          final value = dateControllers[id]?.text.trim() ?? '';
+          if (value.isEmpty) {
+            isValidForm = false;
+            validationStates[id] = false;
+          } else {
+            validationStates[id] = true;
+          }
+          break;
+
+        case 'calculated':
+          // Puedes decidir si validas o no los calculados
+          break;
+
+        default:
+          // Otros tipos si existen
+          break;
+      }
+    }
+  }
+
+  void goToMessageInfo() {
+    validAnswers();
+    if (isValidForm == false) {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ingrese todos los campos obligatorios marcados con (*)",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } else {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Encuesta de [DNI] guardada existosamente",
+            button: MyImages.instance.buttonOk,
+            onTap: () {
+              Get.back();
+            },
+          ) /*MessageInfo(
+            text:
+                "La encuesta ingresada ya se encuentra registrada. Revisar fecha de inicio",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),*/,
+        ),
+      );
+    }
+  }
 
   void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
     if (args.value is DateTime) {
@@ -240,49 +346,7 @@ Future<String> getCurrentCoordinates() async {
     _isChecked2 = !_isChecked2;
   }
 
-  void goToCancel() {
-    Get.back();
-  }
-
-  void validAnswers() {
+  void validAnswersAntiguo() {
     isValidForm = _isValidDate && _isValidText && _isValidEmail;
-  }
-
-  void goToMessageInfo() {
-    validAnswers();
-    if (isValidForm == false) {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Ingrese todos los campos obligatorios marcados con (*)",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),
-        ),
-      );
-    } else {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Encuesta de [DNI] guardada existosamente",
-            button: MyImages.instance.buttonOk,
-            onTap: () {
-              Get.back();
-            },
-          ) /*MessageInfo(
-            text:
-                "La encuesta ingresada ya se encuentra registrada. Revisar fecha de inicio",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),*/,
-        ),
-      );
-    }
   }
 }

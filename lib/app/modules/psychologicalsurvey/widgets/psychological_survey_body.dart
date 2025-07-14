@@ -27,48 +27,78 @@ class PsychologicalSurveyBody extends StatelessWidget {
                     child: Padding(
                       padding:
                           MyMargins.instance.marginHorizontal20Bottom30Top10,
-                      child: ListView.builder(
-                        itemCount:
-                            controller
-                                .psychologicalSurveyConnections
-                                .questionsFormModel
-                                .questions!
-                                .length,
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        itemBuilder: (context, index) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text(
+                      child: Column(
+                        children: [
+                          ListView.builder(
+                            itemCount:
                                 controller
+                                    .psychologicalSurveyConnections
+                                    .questionsFormModel
+                                    .questions!
+                                    .length,
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    controller
+                                            .psychologicalSurveyConnections
+                                            .questionsFormModel
+                                            .questions![index]
+                                            .questionText ??
+                                        "-",
+                                    style: MyStyles.instance.redEA132D_18W500,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  const SizedBox(height: 10),
+                                  psychologicalSurveyWidgetForm(
+                                    controller
                                         .psychologicalSurveyConnections
                                         .questionsFormModel
                                         .questions![index]
-                                        .questionText ??
-                                    "-",
-                                style: MyStyles.instance.redEA132D_18W500,
-                                textAlign: TextAlign.center,
+                                        .typeQuestion!,
+                                    context,
+                                    controller,
+                                    controller
+                                        .psychologicalSurveyConnections
+                                        .questionsFormModel
+                                        .questions![index],
+                                  ),
+                                  const SizedBox(height: 10),
+                                ],
+                              );
+                            },
+                          ),
+                          const SizedBox(height: 25),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  controller.tapToCancel();
+                                },
+                                child: SvgPicture.asset(
+                                  MyImages.instance.buttonCancel,
+                                  width: 160,
+                                  height: 50,
+                                ),
                               ),
-                              const SizedBox(height: 10),
-                              psychologicalSurveyWidgetForm(
-                                controller
-                                    .psychologicalSurveyConnections
-                                    .questionsFormModel
-                                    .questions![index]
-                                    .typeQuestion!,
-                                context,
-                                controller,
-                                controller
-                                    .psychologicalSurveyConnections
-                                    .questionsFormModel
-                                    .questions![index],
+                              InkWell(
+                                onTap: () {
+                                  controller.tapToMessageInfo();
+                                },
+                                child: SvgPicture.asset(
+                                  MyImages.instance.buttonSend,
+                                  width: 160,
+                                  height: 50,
+                                ),
                               ),
-                              const SizedBox(height: 10),
                             ],
-                          );
-                        },
+                          ),
+                        ],
                       ),
                     ),
                   ),

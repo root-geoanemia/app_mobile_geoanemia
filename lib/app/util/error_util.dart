@@ -48,12 +48,9 @@ class ErrorUtilPopup {
     String value = '';
 
     switch (msg) {
-      /*case 'Exception: [NOT_INTERNET_EXCEPTION]':
-        value =
-            Dictionary.instance.eRRORNoConnection ??
-            MyStrings.instance.noConnection.tr;
+      case 'INVALID_CREDENTIALS':
+        value = "Credenciales incorrectas";
         break;
-      */
       default:
         value = "Error";
         break;
@@ -66,12 +63,9 @@ class ErrorUtilPopup {
     String value = '';
 
     switch (msg) {
-      /*case 'INACTIVE_USER':
-        value =
-            Dictionary.instance.eRRORAccountDeleteSupport ??
-            MyStrings.instance.accountDeleteSupport.tr;
-        break;*/
-
+      case 'INVALID_CREDENTIALS':
+        value = "Ingresaste tu correo o contraseña incorrecta.";
+        break;
       default:
         value = "Ocurrió un error. Intenta nuevamente.";
         break;

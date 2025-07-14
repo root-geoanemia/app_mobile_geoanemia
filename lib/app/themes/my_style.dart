@@ -189,6 +189,12 @@ class MyStyles {
   );
 
   //White
+  final TextStyle white_14W500 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.white,
+    fontWeight: FontWeight.w500,
+  );
+
   final TextStyle white_14W700 = TextStyle(
     fontSize: 14.0,
     color: MyColors.instance.white,
