@@ -31,8 +31,9 @@ Widget psychologicalSurveyWidgetForm(
                 controller.psychologicalSurveyConnections.focusNodes[question
                     .id!],
             onSubmitted: (p0) {
-              FocusScope.of(context).requestFocus(
-                controller.psychologicalSurveyConnections.fieldEmail,
+              controller.psychologicalSurveyConnections.focusNextField(
+                context,
+                question.id!,
               );
             },
             isError:
@@ -65,8 +66,9 @@ Widget psychologicalSurveyWidgetForm(
                 controller.psychologicalSurveyConnections.focusNodes[question
                     .id!],
             onSubmitted: (p0) {
-              FocusScope.of(context).requestFocus(
-                controller.psychologicalSurveyConnections.fieldEmail,
+              controller.psychologicalSurveyConnections.focusNextField(
+                context,
+                question.id!,
               );
             },
             isError:
@@ -96,9 +98,10 @@ Widget psychologicalSurveyWidgetForm(
         focusNode:
             controller.psychologicalSurveyConnections.focusNodes[question.id!],
         onSubmitted: (p0) {
-          FocusScope.of(
+          controller.psychologicalSurveyConnections.focusNextField(
             context,
-          ).requestFocus(controller.psychologicalSurveyConnections.fieldEmail);
+            question.id!,
+          );
         },
         isError:
             !(controller

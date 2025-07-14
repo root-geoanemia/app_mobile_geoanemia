@@ -266,6 +266,42 @@ class PsychologicalSurveyConnections {
     }
   }
 
+  void focusNextField(BuildContext context, int currentId) {
+    final questions = _questionsFormModel.questions ?? [];
+
+    for (int i = 0; i < questions.length; i++) {
+      if (questions[i].id == currentId) {
+        // Si es el último, simplemente unfocus
+        if (i == questions.length - 1) {
+          FocusScope.of(context).unfocus();
+          return;
+        }
+
+        final nextQuestion = questions[i + 1];
+        final nextId = nextQuestion.id!;
+
+        // Si el siguiente es text o number, hacemos focus
+        if (nextQuestion.typeQuestion == 'text' ||
+            nextQuestion.typeQuestion == 'number') {
+          final nextFocusNode = focusNodes[nextId];
+          if (nextFocusNode != null) {
+            FocusScope.of(context).requestFocus(nextFocusNode);
+          } else {
+            FocusScope.of(context).unfocus();
+          }
+        } else {
+          // Si el siguiente no es de tipo text/number, hacemos unfocus
+          FocusScope.of(context).unfocus();
+        }
+
+        return;
+      }
+    }
+
+    // Si no encontró el id, por seguridad hacemos unfocus
+    FocusScope.of(context).unfocus();
+  }
+
   void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
     if (args.value is DateTime) {
       _dateController.text = DateFormat('dd/MM/yy').format(args.value);
