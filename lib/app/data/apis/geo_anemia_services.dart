@@ -272,8 +272,11 @@ class GeoAnemiaServices {
   //Get All Question Model
   Future<QuestionsFormModel> getAllQuestionsForm() async {
     try {
-      //final data = await _net.get(url: '/api/survey/form/1/');
-      final data = {
+      final data = await _net.get(
+        url: '/api/survey/form/1/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      /*final data = {
         "id": 1,
         "name": "DATOS",
         "description": "",
@@ -801,7 +804,7 @@ class GeoAnemiaServices {
             "order": 20,
           },
         ],
-      };
+      };*/
       return QuestionsFormModel.fromJson(data);
     } catch (e) {
       log('Error api getAllQuestionsForm $e');
