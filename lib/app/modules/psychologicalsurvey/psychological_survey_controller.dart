@@ -39,6 +39,16 @@ class PsychologicalSurveyController extends GetxController {
     update();
   }
 
+  void tapToMessageInfo() {
+    _psychologicalSurveyConnections.goToMessageInfo();
+    update();
+  }
+
+  void tapToCancel() {
+    _psychologicalSurveyConnections.goToCancel();
+    update();
+  }
+
   void selectionChangedCalendar(DateRangePickerSelectionChangedArgs args) {
     _psychologicalSurveyConnections.onSelectionChanged(args);
     update();
@@ -69,11 +79,6 @@ class PsychologicalSurveyController extends GetxController {
     update();
   }
 
-  void tapToCancel() {
-    _psychologicalSurveyConnections.goToCancel();
-    update();
-  }
-
   void dropDownOptionDistrict(String selectValue) {
     _psychologicalSurveyConnections.dropDownOptionDistrict(selectValue);
     update();
@@ -96,11 +101,6 @@ class PsychologicalSurveyController extends GetxController {
 
   void tapCheck2() {
     _psychologicalSurveyConnections.tapCheck2();
-    update();
-  }
-
-  void tapToMessageInfo() {
-    _psychologicalSurveyConnections.goToMessageInfo();
     update();
   }
 }

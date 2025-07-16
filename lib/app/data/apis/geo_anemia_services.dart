@@ -302,6 +302,38 @@ class GeoAnemiaServices {
       );
 
       //log('Survey submitted successfully: $data');
+    } on DioException catch (e) {
+      if (e.response != null) {
+        final statusCode = e.response?.statusCode;
+        final responseData = e.response?.data;
+
+        // Manejo específico para 400 Bad Request
+        if (statusCode == 400 && responseData is Map<String, dynamic>) {
+          final details = responseData['detail'] as List<dynamic>?;
+
+          if (details != null && details.isNotEmpty) {
+            final firstError = details.first;
+            final questionId = firstError['question_id'] ?? '';
+            final errorMsg = firstError['error_msg'] ?? 'Error desconocido';
+
+            // Lanza tu excepción personalizada con mensaje más claro
+            throw GeoAnemiaException(
+              'Error en la pregunta $questionId: $errorMsg',
+              400,
+              idQuestion: int.tryParse(questionId),
+              questionError: errorMsg,
+            );
+          }
+        }
+        // Otros códigos de error
+        throw GeoAnemiaException(
+          'Error ${statusCode ?? 'desconocido'}: ${responseData.toString()}',
+          statusCode ?? 500,
+        );
+      } else {
+        // Si no hay respuesta del servidor
+        throw GeoAnemiaException('Error sin respuesta del servidor', 500);
+      }
     } catch (e) {
       log('Error api sendSurveyAnswers $e');
       if (e is GeoAnemiaException) {
@@ -309,39 +341,6 @@ class GeoAnemiaServices {
       } else {
         throw GeoAnemiaException(e.toString(), 500);
       }
-    }
-  }
-
-  Future<void> sendSurveyAnswers2({
-    required int formId,
-    required List<Map<String, dynamic>> answers,
-  }) async {
-    final Dio _dio = Dio();
-    _dio.options.baseUrl = "http://54.83.104.38"; // Cambia por tu dominio
-    _dio.options.headers = {"Content-Type": "application/json"};
-    final String endpoint = "/api/survey/form-response/";
-
-    // Cuerpo de la petición
-    final Map<String, dynamic> body = {"form": formId, "answers": answers};
-
-    try {
-      print("ESTE ES EL CODIGO: ${jsonEncode(body)}");
-      final response = await _dio.post(
-        endpoint,
-        data: jsonEncode(body), // Se envía el JSON
-        options: Options(
-          headers: {
-            "Authorization": "Bearer ${UserUtil.getToken()}", // Token dinámico
-          },
-        ),
-      );
-
-      print("✅ Respuesta: ${response.statusCode}");
-      print("✅ Data: ${response.data}");
-    } on DioException catch (e) {
-      print("❌ Error en la petición: ${e.response?.statusCode}");
-      print("❌ Mensaje: ${e.message}");
-      throw Exception("Error al enviar encuesta");
     }
   }
 }

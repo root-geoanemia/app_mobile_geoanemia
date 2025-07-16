@@ -263,19 +263,41 @@ class PsychologicalSurveyConnections {
             ),
           ),
         );
-      } catch (e) {
-        Get.dialog(
-          barrierDismissible: false,
-          Center(
-            child: MessageInfo(
-              text: "Ocurrió un error al enviar la encuesta",
-              button: MyImages.instance.buttonBack,
-              onTap: () {
-                Get.back();
-              },
+      } on GeoAnemiaException catch (e) {
+        if (e.code != 400) {
+          Get.dialog(
+            barrierDismissible: false,
+            Center(
+              child: MessageInfo(
+                text: "Ocurrió un error al enviar la encuesta",
+                button: MyImages.instance.buttonBack,
+                onTap: () {
+                  Get.back();
+                },
+              ),
             ),
-          ),
-        );
+          );
+        } else {
+          String messageShow = "";
+          for (var question in _questionsFormModel.questions!) {
+            if (question.id! == e.idQuestion) {
+              messageShow =
+                  "Error en la pregunta: ${question.questionText} - ${e.questionError}";
+            }
+          }
+          Get.dialog(
+            barrierDismissible: false,
+            Center(
+              child: MessageInfo(
+                text: messageShow,
+                button: MyImages.instance.buttonBack,
+                onTap: () {
+                  Get.back();
+                },
+              ),
+            ),
+          );
+        }
       }
     }
   }
