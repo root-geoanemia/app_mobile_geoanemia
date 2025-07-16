@@ -17,9 +17,12 @@ class PsychologicalSurveyBody extends StatelessWidget {
       builder:
           (controller) =>
               (controller.psychologicalSurveyConnections.loading)
-                  ? Center(
-                    child: CircularProgressIndicator(
-                      color: MyColors.instance.redEA132D,
+                  ? SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.7,
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: MyColors.instance.redEA132D,
+                      ),
                     ),
                   )
                   : Scrollbar(

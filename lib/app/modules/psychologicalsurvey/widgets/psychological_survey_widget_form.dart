@@ -131,7 +131,7 @@ Widget psychologicalSurveyWidgetForm(
                   value: option.optionText,
                   child: Text(
                     option.optionText ?? '',
-                    style: MyStyles.instance.greyAEA0A2_14W500,
+                    style: MyStyles.instance.redEA132D_14W500,
                   ),
                 );
               }).toList(),
@@ -180,7 +180,7 @@ Widget psychologicalSurveyWidgetForm(
                 ),
               ),
               focusColor: MyColors.instance.redEA132D,
-              hintText: DateFormat('dd/MM/yy').format(controllerMap.datenow),
+              hintText: DateFormat('yyyy-MM-dd').format(controllerMap.datenow),
               hintStyle: MyStyles.instance.greyAEA0A2_14W700,
               errorStyle: MyStyles.instance.redEA132D_18W600,
             ),

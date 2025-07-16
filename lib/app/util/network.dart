@@ -58,6 +58,45 @@ class NetworkUtil {
     }
   }
 
+  Future<dynamic> postJson({
+    String url = '',
+    Map<String, dynamic>? map,
+    String? token,
+    Encoding? encoding,
+    bool showPrint = true,
+  }) async {
+    if (!await _checkInternetConnection()) {
+      throw noInternet;
+    }
+
+    if (token != null) {
+      _dio.options.headers.addAll({"Authorization": token});
+    } else {
+      _dio.options.headers.remove("Authorization");
+    }
+
+    _dio.options.contentType = Headers.jsonContentType;
+
+    logger.d("URL POST: ${AppConfig.instance.networkUrl}$url");
+    logger.d("Headers: ${_dio.options.headers}");
+
+    if (showPrint) logger.d("Body: $map");
+
+    try {
+      final response = await _dio.post(
+        url,
+        data: map, // ✅ Aquí va el map, no FormData
+        options: Options(method: 'POST', responseType: ResponseType.json),
+      );
+
+      logger.d("Response [${response.statusCode}]: ${response.data}");
+      return response.data;
+    } on DioException catch (e) {
+      logger.d("EL ERROR Dio Exception : $e");
+      rethrow;
+    }
+  }
+
   Future<dynamic> get({
     String url = '',
     Map<String, String>? parameters,

@@ -126,7 +126,7 @@ class PsychologicalSurveyConnections {
   void selectDate(int id, DateRangePickerSelectionChangedArgs args) {
     if (args.value is DateTime) {
       final selectedDate = args.value as DateTime;
-      final formatted = DateFormat('dd/MM/yy').format(selectedDate);
+      final formatted = DateFormat('yyyy-MM-dd').format(selectedDate);
       dateControllers[id]?.text = formatted;
       validationStates[id] = true; // Puedes validar aquí si es obligatorio
       calendarVisibility[id] = false;
@@ -180,7 +180,6 @@ class PsychologicalSurveyConnections {
 
   void validAnswers() {
     isValidForm = true; // Comenzamos asumiendo que todo está bien
-
     for (var question in _questionsFormModel.questions ?? []) {
       final id = question.id!;
       final required = question.isRequired ?? false;
@@ -228,7 +227,7 @@ class PsychologicalSurveyConnections {
     }
   }
 
-  void goToMessageInfo() {
+  void goToMessageInfo() async {
     validAnswers();
     if (isValidForm == false) {
       Get.dialog(
@@ -244,25 +243,40 @@ class PsychologicalSurveyConnections {
         ),
       );
     } else {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Encuesta de [DNI] guardada existosamente",
-            button: MyImages.instance.buttonOk,
-            onTap: () {
-              Get.back();
-            },
-          ) /*MessageInfo(
-            text:
-                "La encuesta ingresada ya se encuentra registrada. Revisar fecha de inicio",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),*/,
-        ),
-      );
+      // Construir respuestas
+      final answers = buildAnswers();
+      try {
+        await GeoAnemiaServices.instance.sendSurveyAnswers(
+          formId: _questionsFormModel.id ?? 1, // Usa el ID real del form
+          answers: answers,
+        );
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "Encuesta de [DNI] guardada existosamente",
+              button: MyImages.instance.buttonOk,
+              onTap: () {
+                Get.back();
+                cancelSurvey();
+              },
+            ),
+          ),
+        );
+      } catch (e) {
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "Ocurrió un error al enviar la encuesta",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
+      }
     }
   }
 
@@ -297,10 +311,41 @@ class PsychologicalSurveyConnections {
         return;
       }
     }
-
     // Si no encontró el id, por seguridad hacemos unfocus
     FocusScope.of(context).unfocus();
   }
+
+  List<Map<String, dynamic>> buildAnswers() {
+    final answers = <Map<String, dynamic>>[];
+    for (var question in _questionsFormModel.questions ?? []) {
+      final id = question.id!;
+      String? value;
+
+      switch (question.typeQuestion) {
+        case 'text':
+        case 'number':
+        case 'url':
+          value = textControllers[id]?.text.trim();
+          break;
+        case 'list':
+          value = dropDownValues[id];
+          break;
+        case 'date':
+          value = dateControllers[id]?.text.trim();
+          break;
+        default:
+          value = null;
+          break;
+      }
+
+      if (value != null && value.isNotEmpty) {
+        answers.add({'question_id': id, 'value': value});
+      }
+    }
+    return answers;
+  }
+
+  //Aqui lo cambio
 
   void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
     if (args.value is DateTime) {
