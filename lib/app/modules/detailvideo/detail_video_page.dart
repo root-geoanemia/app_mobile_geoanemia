@@ -25,6 +25,7 @@ class DetailVideoPage extends StatelessWidget {
               child: Container(
                 color: MyColors.instance.backgroundColor,
                 child: SafeArea(
+                  bottom: false,
                   child: Scaffold(
                     backgroundColor: MyColors.instance.white,
                     appBar: const PreferredSize(

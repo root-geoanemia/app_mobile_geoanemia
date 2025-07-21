@@ -24,6 +24,7 @@ class CalendarPage extends StatelessWidget {
               child: Container(
                 color: MyColors.instance.backgroundColor,
                 child: SafeArea(
+                  bottom: false,
                   child: Scaffold(
                     appBar: const PreferredSize(
                       preferredSize: Size.fromHeight(65),
