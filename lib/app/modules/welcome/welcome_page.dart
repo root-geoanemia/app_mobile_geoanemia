@@ -24,8 +24,10 @@ class WelcomePage extends StatelessWidget {
               child: Container(
                 color: MyColors.instance.backgroundColor,
                 child: SafeArea(
+                  bottom: false,
                   child: Scaffold(
                     backgroundColor: MyColors.instance.white,
+                    extendBody: true,
                     appBar: const PreferredSize(
                       preferredSize: Size.fromHeight(65),
                       child: WelcomeAppbar(),
