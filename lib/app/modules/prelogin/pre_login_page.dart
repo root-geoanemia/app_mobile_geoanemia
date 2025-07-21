@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
 import 'package:geo_anemia/app/modules/prelogin/widgets/pre_login_body.dart';
 import 'package:geo_anemia/app/modules/prelogin/widgets/pre_login_bottom.dart';
 
@@ -13,17 +15,22 @@ class PreLoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PreLoginController>(
       builder:
-          (controller) => PopScope(
-            canPop: false,
-            child: Container(
-              color: MyColors.instance.backgroundColor,
-              child: SafeArea(
-                child: Scaffold(
-                  backgroundColor: MyColors.instance.white,
-                  body: const PreLoginBody(),
-                  bottomNavigationBar: SizedBox(
-                    height: 290,
-                    child: PreLoginBottom(),
+          (controller) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: CustomSystemUi.setNavigationBarColor(
+              navBarColor: MyColors.instance.white,
+            ),
+            child: PopScope(
+              canPop: false,
+              child: Container(
+                color: MyColors.instance.backgroundColor,
+                child: SafeArea(
+                  child: Scaffold(
+                    backgroundColor: MyColors.instance.white,
+                    body: const PreLoginBody(),
+                    bottomNavigationBar: SizedBox(
+                      height: 290,
+                      child: PreLoginBottom(),
+                    ),
                   ),
                 ),
               ),

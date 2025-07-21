@@ -42,6 +42,7 @@ class MyImages {
   final String buttonOk = '$path/button-ok.svg';
   final String buttonCancel = '$path/button-cancel.svg';
   final String buttonSend = '$path/button-send.svg';
+  final String buttonDownload = '$path/button-download.svg';
 
   // Menu
   final String profesorIcon = '$pathMenu/profesor.png';

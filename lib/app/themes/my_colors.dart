@@ -18,4 +18,5 @@ class MyColors {
   final Color greyF5F2F2 = const Color(0xffF5F2F2);
   final Color greyAEA0A2 = const Color(0xffAEA0A2);
   final Color orangeFF6900 = const Color(0xffFF6900);
+  final Color orangeFE6800 = const Color(0xffFE6800);
 }

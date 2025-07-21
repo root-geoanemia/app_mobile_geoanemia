@@ -1,6 +1,11 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
+import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
@@ -10,6 +15,7 @@ import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class PsychologicalSurveyConnections {
@@ -22,9 +28,14 @@ class PsychologicalSurveyConnections {
   List<QuestionsFormModel> _listQuestionsFormModel = [];
   List<QuestionsFormModel> get listQuestionsFormModel =>
       _listQuestionsFormModel;
+  ResponseSurveyForm _responseSurveyForm = ResponseSurveyForm();
+  ResponseSurveyForm get responseSurveyForm => _responseSurveyForm;
 
   bool _loading = true;
   bool get loading => _loading;
+  bool isValidForm = false;
+
+  Future<String>? _coordinatesFuture;
 
   final Map<int, TextEditingController> textControllers = {};
   final Map<int, String?> dropDownValues = {};
@@ -33,43 +44,11 @@ class PsychologicalSurveyConnections {
   final Map<int, TextEditingController> dateControllers = {};
   final Map<int, bool> calendarVisibility = {};
 
-  final TextEditingController _dateController = TextEditingController();
-  TextEditingController get dateController => _dateController;
-  final TextEditingController _textController = TextEditingController();
-  TextEditingController get textController => _textController;
-  final TextEditingController _emailController = TextEditingController();
-  TextEditingController get emailController => _emailController;
-
-  bool _isValidDate = false;
-  bool get isValidDate => _isValidDate;
-  bool _isValidText = false;
-  bool get isValidText => _isValidText;
-  bool _isValidEmail = false;
-  bool get isValidEmail => _isValidEmail;
-  bool _errorData = false;
-  bool get errorData => _errorData;
-  bool _optionMultiple = false;
-  bool get optionMultiple => _optionMultiple;
-  bool _isChecked1 = false;
-  bool get isChecked1 => _isChecked1;
-  bool _isChecked2 = false;
-  bool get isChecked2 => _isChecked2;
-  bool isValidForm = false;
-
-  bool _visibilityCalendar = false;
-  bool get visibilityCalendar => _visibilityCalendar;
-
-  FocusNode fieldDate = FocusNode();
-  FocusNode fieldText = FocusNode();
-  FocusNode fieldEmail = FocusNode();
-
-  String dropDownDistrict = "1";
-  String dropDownHealthCenter = "1";
-  String dropDownTypePatient = "1";
-
   final scrollController = ScrollController();
 
   DateTime datenow = DateTime.now();
+
+  String rootExcel = "";
 
   PsychologicalSurveyConnections() {
     _psychologicalSurveyPage = Get.find<PsychologicalSurveyPage>();
@@ -130,7 +109,17 @@ class PsychologicalSurveyConnections {
       dateControllers[id]?.text = formatted;
       validationStates[id] = true; // Puedes validar aquí si es obligatorio
       calendarVisibility[id] = false;
+
+      // ✅ Calcula edad en meses si hay una pregunta calculated
+      if (id == 10) {
+        _calculateAgeInMonths(selectedDate);
+      }
     }
+  }
+
+  Future<String> getCurrentCoordinatesOnce() {
+    _coordinatesFuture ??= getCurrentCoordinates();
+    return _coordinatesFuture!;
   }
 
   Future<String> getCurrentCoordinates() async {
@@ -189,6 +178,7 @@ class PsychologicalSurveyConnections {
       switch (question.typeQuestion) {
         case 'text':
         case 'number':
+        case 'calculated':
         case 'url':
           final value = textControllers[id]?.text.trim() ?? '';
           if (value.isEmpty) {
@@ -216,9 +206,9 @@ class PsychologicalSurveyConnections {
           }
           break;
 
-        case 'calculated':
+        /*case 'calculated':
           // Puedes decidir si validas o no los calculados
-          break;
+          break;*/
 
         default:
           // Otros tipos si existen
@@ -227,9 +217,11 @@ class PsychologicalSurveyConnections {
     }
   }
 
-  void goToMessageInfo() async {
+  void goToMessageInfo(BuildContext context) async {
+    _psychologicalSurveyPage.openDialogLoader(colorLoader: ColorLoader.red);
     validAnswers();
     if (isValidForm == false) {
+      _psychologicalSurveyPage.closeDialogLoader();
       Get.dialog(
         barrierDismissible: false,
         Center(
@@ -246,19 +238,47 @@ class PsychologicalSurveyConnections {
       // Construir respuestas
       final answers = buildAnswers();
       try {
-        await GeoAnemiaServices.instance.sendSurveyAnswers(
-          formId: _questionsFormModel.id ?? 1, // Usa el ID real del form
-          answers: answers,
-        );
+        _responseSurveyForm = await GeoAnemiaServices.instance
+            .sendSurveyAnswers(
+              formId: _questionsFormModel.id ?? 1, // Usa el ID real del form
+              answers: answers,
+            );
+        _psychologicalSurveyPage.closeDialogLoader();
         Get.dialog(
           barrierDismissible: false,
           Center(
             child: MessageInfo(
               text: "Encuesta de [DNI] guardada existosamente",
               button: MyImages.instance.buttonOk,
+              button2: MyImages.instance.buttonDownload,
+              typeMessage: "TwoOptions",
+              isButtonSvg: true,
               onTap: () {
                 Get.back();
                 cancelSurvey();
+              },
+              onTap2: () async {
+                rootExcel = await GeoAnemiaServices.instance.downloadExcel(
+                  _responseSurveyForm.id!,
+                );
+                if (rootExcel == "null") {
+                  Get.dialog(
+                    barrierDismissible: false,
+                    Center(
+                      child: MessageInfo(
+                        text: "Ocurrió un error al descargar el archivo",
+                        button: MyImages.instance.buttonBack,
+                        onTap: () {
+                          Get.back();
+                        },
+                      ),
+                    ),
+                  );
+                } else {
+                  Get.back();
+                  //shareDownloadedFile(rootExcel);
+                  cancelSurvey();
+                }
               },
             ),
           ),
@@ -367,89 +387,82 @@ class PsychologicalSurveyConnections {
     return answers;
   }
 
-  //Aqui lo cambio
+  void _calculateAgeInMonths(DateTime birthDate) {
+    final now = DateTime.now();
+    int months = (now.year - birthDate.year) * 12 + now.month - birthDate.month;
 
-  void onSelectionChanged(DateRangePickerSelectionChangedArgs args) async {
-    if (args.value is DateTime) {
-      _dateController.text = DateFormat('dd/MM/yy').format(args.value);
-      _visibilityCalendar = false;
+    if (now.day < birthDate.day) {
+      months -= 1;
+    }
+
+    // Busca la pregunta calculated
+    for (var question in _questionsFormModel.questions ?? []) {
+      if (question.typeQuestion == 'calculated') {
+        final id = question.id!;
+        textControllers[id]?.text = '$months';
+      }
     }
   }
 
-  void tapVisibleCalendar() {
-    _visibilityCalendar = !_visibilityCalendar;
-  }
-
-  void notVisibleCalendar() {
-    _visibilityCalendar = false;
-  }
-
-  String? validateDate(String? date) {
-    _errorData = false;
-    if (date!.isEmpty) {
-      _isValidDate = false;
-      return "";
-    } else {
-      _isValidDate = true;
-      return null;
+  /*
+  void onShareXFileFromAssets(BuildContext context) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
+    try {
+      final data = await rootBundle.load(rootExcel);
+      final buffer = data.buffer;
+      final shareResult = await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+              name: 'flutter_logo.png',
+              mimeType: 'image/png',
+            ),
+          ],
+          sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+          downloadFallbackEnabled: true,
+        ),
+      );
+      scaffoldMessenger.showSnackBar(getResultSnackBar(shareResult));
+    } catch (e) {
+      log("Error: $e");
+      scaffoldMessenger.showSnackBar(SnackBar(content: Text('Error: $e')));
     }
   }
 
-  String? validateText(String? text) {
-    _errorData = false;
-    if (text!.isEmpty) {
-      _isValidText = false;
-      return "";
-    } else {
-      _isValidText = true;
-      return null;
+  Future<void> shareDownloadedFile(String filePath) async {
+    try {
+      final file = File(filePath);
+
+      if (await file.exists()) {
+        await Share.shareXFiles([
+          XFile(
+            file.path,
+            name: 'export.xlsx',
+            mimeType:
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          ),
+        ], text: 'Aquí tienes el archivo exportado.');
+      } else {
+        print('El archivo no existe en la ruta: $filePath');
+      }
+    } catch (e) {
+      print('Error al compartir: $e');
     }
   }
 
-  String? validateEmail(String? email) {
-    _errorData = false;
-    RegExp emailRegex = RegExp(AppHelpers.instance.regexMail);
-    final isEmailValid = emailRegex.hasMatch(email ?? '');
-    if (!isEmailValid) {
-      _isValidEmail = false;
-      return null;
-    } else {
-      _isValidEmail = true;
-      return null;
-    }
-  }
-
-  void tapMultipleOption() {
-    _optionMultiple = !_optionMultiple;
-  }
-
-  void dropDownOptionDistrict(String? selectValue) async {
-    if (selectValue is String) {
-      dropDownDistrict = selectValue;
-    }
-  }
-
-  void dropDownOptionHealthCenter(String? selectValue) async {
-    if (selectValue is String) {
-      dropDownHealthCenter = selectValue;
-    }
-  }
-
-  void dropDownOptionTypePatient(String? selectValue) async {
-    if (selectValue is String) {
-      dropDownTypePatient = selectValue;
-    }
-  }
-
-  void tapCheck1() {
-    _isChecked1 = !_isChecked1;
-  }
-
-  void tapCheck2() {
-    _isChecked2 = !_isChecked2;
-  }
-
-  void validAnswersAntiguo() {
-    isValidForm = _isValidDate && _isValidText && _isValidEmail;
-  }
+  SnackBar getResultSnackBar(ShareResult result) {
+    return SnackBar(
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Share result: ${result.status}"),
+          if (result.status == ShareResultStatus.success)
+            Text("Shared to: ${result.raw}"),
+        ],
+      ),
+    );
+  }*/
 }

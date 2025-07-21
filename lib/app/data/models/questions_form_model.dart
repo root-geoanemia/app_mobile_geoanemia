@@ -123,11 +123,12 @@ class Question {
   };
 }
 
-enum Category { datosPersonales, localizacion }
+enum Category { datosPersonales, localizacion, diagnostico }
 
 final categoryValues = EnumValues({
   "Datos personales": Category.datosPersonales,
   "Localización": Category.localizacion,
+  "Diagnóstico": Category.diagnostico,
 });
 
 class Option {

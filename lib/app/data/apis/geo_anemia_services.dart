@@ -1,16 +1,18 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+
+import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:geo_anemia/app/data/models/all_information_model.dart';
 import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
+import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
-import 'package:geo_anemia/app/util/error_util.dart';
+
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geo_anemia/app/util/user_util.dart';
 
@@ -289,19 +291,18 @@ class GeoAnemiaServices {
   }
 
   //Post SendSurveyAnswers
-  Future<void> sendSurveyAnswers({
+  Future<ResponseSurveyForm> sendSurveyAnswers({
     required int formId,
     required List<Map<String, dynamic>> answers,
   }) async {
     try {
       final body = {'form': formId, 'answers': answers};
-      await _net.postJson(
+      final data = await _net.postJson(
         url: '/api/survey/form-response/',
         map: body,
         token: "Bearer ${UserUtil.getToken()}",
       );
-
-      //log('Survey submitted successfully: $data');
+      return ResponseSurveyForm.fromJson(data);
     } on DioException catch (e) {
       if (e.response != null) {
         final statusCode = e.response?.statusCode;
@@ -336,6 +337,83 @@ class GeoAnemiaServices {
       }
     } catch (e) {
       log('Error api sendSurveyAnswers $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Download excel
+  /*Future<String> downloadExcel(int formId) async {
+    final Dio _dio = Dio();
+    try {
+      final url =
+          'http://54.83.104.38/api/survey/form-response/$formId/export-excel/';
+
+      // ✅ Definir directorio según plataforma
+      Directory directory;
+      if (Platform.isAndroid) {
+        directory = Directory(
+          '/storage/emulated/0/Download',
+        ); // Carpeta Descargas
+      } else {
+        directory = await getApplicationDocumentsDirectory(); // iOS
+      }
+
+      // ✅ Descargar archivo
+      final response = await _dio.get(
+        url,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {'Authorization': 'Bearer ${UserUtil.getToken()}'},
+        ),
+      );
+
+      final Uint8List fileBytes = Uint8List.fromList(response.data);
+
+      // ✅ Abrir diálogo para que el usuario elija dónde guardar
+      final params = SaveFileDialogParams(
+        data: fileBytes,
+        mimeTypesFilter: [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ],
+        fileName: "export-$formId.xlsx", // Nombre sugerido
+      );
+
+      final filePath = await FlutterFileDialog.saveFile(params: params);
+      return filePath ?? "null";
+    } catch (e) {
+      log('Error api downloadExcel $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }*/
+
+  //Download excel
+  Future<String> downloadExcel(int formId) async {
+    try {
+      final fileBytes = await _net.downloadFile(
+        url: '/api/survey/form-response/$formId/export-excel/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+
+      final params = SaveFileDialogParams(
+        data: fileBytes,
+        mimeTypesFilter: [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ],
+        fileName: "export-$formId.xlsx",
+      );
+
+      final filePath = await FlutterFileDialog.saveFile(params: params);
+      return filePath ?? "null";
+    } catch (e) {
+      log('Error api downloadExcel $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

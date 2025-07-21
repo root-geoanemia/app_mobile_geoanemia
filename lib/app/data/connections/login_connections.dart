@@ -67,8 +67,7 @@ class LoginConnections {
   }
 
   void setLogin() async {
-    _loginPage.openDialogLoader(colorLoader: ColorLoader.blue);
-
+    _loginPage.openDialogLoader(colorLoader: ColorLoader.red);
     try {
       final setLogin = await GeoAnemiaServices.instance.setLogin(
         email: _nameController.text,

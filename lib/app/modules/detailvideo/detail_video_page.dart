@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
 import 'package:geo_anemia/app/modules/detailvideo/widgets/detail_video_appbar.dart';
 import 'package:geo_anemia/app/modules/detailvideo/widgets/detail_video_body.dart';
 import 'package:geo_anemia/app/modules/detailvideo/widgets/detail_video_bottom.dart';
@@ -14,19 +16,24 @@ class DetailVideoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<DetailVideoController>(
       builder:
-          (controller) => PopScope(
-            canPop: false,
-            child: Container(
-              color: MyColors.instance.backgroundColor,
-              child: SafeArea(
-                child: Scaffold(
-                  backgroundColor: MyColors.instance.white,
-                  appBar: const PreferredSize(
-                    preferredSize: Size.fromHeight(80),
-                    child: DetailVideoAppbar(),
+          (controller) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: CustomSystemUi.setNavigationBarColor(
+              navBarColor: MyColors.instance.orangeFE6800,
+            ),
+            child: PopScope(
+              canPop: false,
+              child: Container(
+                color: MyColors.instance.backgroundColor,
+                child: SafeArea(
+                  child: Scaffold(
+                    backgroundColor: MyColors.instance.white,
+                    appBar: const PreferredSize(
+                      preferredSize: Size.fromHeight(80),
+                      child: DetailVideoAppbar(),
+                    ),
+                    body: const DetailVideoBody(),
+                    bottomNavigationBar: DetailVideoBottom(),
                   ),
-                  body: const DetailVideoBody(),
-                  bottomNavigationBar: DetailVideoBottom(),
                 ),
               ),
             ),

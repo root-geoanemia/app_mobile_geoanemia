@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
 import 'package:geo_anemia/app/modules/welcome/widgets/welcome_appbar.dart';
 import 'package:geo_anemia/app/modules/welcome/widgets/welcome_body.dart';
 import 'package:geo_anemia/app/modules/welcome/widgets/welcome_bottom.dart';
@@ -13,19 +15,24 @@ class WelcomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<WelcomeController>(
       builder:
-          (controller) => PopScope(
-            canPop: false,
-            child: Container(
-              color: MyColors.instance.backgroundColor,
-              child: SafeArea(
-                child: Scaffold(
-                  backgroundColor: MyColors.instance.white,
-                  appBar: const PreferredSize(
-                    preferredSize: Size.fromHeight(65),
-                    child: WelcomeAppbar(),
+          (controller) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: CustomSystemUi.setNavigationBarColor(
+              navBarColor: MyColors.instance.orangeFE6800,
+            ),
+            child: PopScope(
+              canPop: false,
+              child: Container(
+                color: MyColors.instance.backgroundColor,
+                child: SafeArea(
+                  child: Scaffold(
+                    backgroundColor: MyColors.instance.white,
+                    appBar: const PreferredSize(
+                      preferredSize: Size.fromHeight(65),
+                      child: WelcomeAppbar(),
+                    ),
+                    body: WelcomeBody(),
+                    bottomNavigationBar: WelcomeBottom(),
                   ),
-                  body: WelcomeBody(),
-                  bottomNavigationBar: WelcomeBottom(),
                 ),
               ),
             ),

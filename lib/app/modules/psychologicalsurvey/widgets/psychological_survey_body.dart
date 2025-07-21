@@ -91,7 +91,7 @@ class PsychologicalSurveyBody extends StatelessWidget {
                               ),
                               InkWell(
                                 onTap: () {
-                                  controller.tapToMessageInfo();
+                                  controller.tapToMessageInfo(context);
                                 },
                                 child: SvgPicture.asset(
                                   MyImages.instance.buttonSend,

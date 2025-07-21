@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
@@ -129,6 +130,34 @@ class NetworkUtil {
       return response.data;
     } on DioException catch (e) {
       logger.d("EL ERROR Dio Exception : $e");
+      rethrow;
+    }
+  }
+
+  Future<Uint8List> downloadFile({required String url, String? token}) async {
+    if (!await _checkInternetConnection()) {
+      throw noInternet;
+    }
+
+    if (token != null) {
+      _dio.options.headers.addAll({"Authorization": token});
+    } else {
+      _dio.options.headers.remove("Authorization");
+    }
+
+    _dio.options.contentType = Headers.jsonContentType;
+
+    logger.d("URL DOWNLOAD: ${AppConfig.instance.networkUrl}$url");
+    logger.d("Headers: ${_dio.options.headers}");
+
+    try {
+      final response = await _dio.get(
+        url,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      return Uint8List.fromList(response.data);
+    } on DioException catch (e) {
+      logger.d("ERROR downloadFile: $e");
       rethrow;
     }
   }

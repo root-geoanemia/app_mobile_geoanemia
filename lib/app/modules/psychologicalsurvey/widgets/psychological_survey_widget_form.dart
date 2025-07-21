@@ -185,7 +185,6 @@ Widget psychologicalSurveyWidgetForm(
               errorStyle: MyStyles.instance.redEA132D_18W600,
             ),
           ),
-          const SizedBox(height: 10),
           Visibility(
             visible: isCalendarVisible,
             child: SfDateRangePicker(
@@ -227,7 +226,8 @@ Widget psychologicalSurveyWidgetForm(
 
       return FutureBuilder(
         future:
-            controller.psychologicalSurveyConnections.getCurrentCoordinates(),
+            controller.psychologicalSurveyConnections
+                .getCurrentCoordinatesOnce(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData) {
@@ -235,7 +235,7 @@ Widget psychologicalSurveyWidgetForm(
               if (urlController.text.isEmpty) {
                 urlController.text =
                     "https://www.google.com/maps?q=${snapshot.data!}";
-                print("Este es el mapa: ${urlController.text}");
+                //controller.psychologicalSurveyConnections.ubication = true;
               }
             }
             return TextField(
@@ -249,7 +249,8 @@ Widget psychologicalSurveyWidgetForm(
                 contentPadding: MyMargins.instance.marginHorizontal20Vertical15,
                 filled: true,
                 isDense: true,
-                fillColor: MyColors.instance.redEA132D.withValues(alpha: 0.1),
+                //fillColor: MyColors.instance.redEA132D.withValues(alpha: 0.1),
+                fillColor: MyColors.instance.greyD9D9D9,
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
                   borderSide: BorderSide(
@@ -274,6 +275,26 @@ Widget psychologicalSurveyWidgetForm(
             return const CircularProgressIndicator();
           }
         },
+      );
+    case 'calculated':
+      return FormFieldWidget(
+        text: question.questionText ?? "calculado",
+        onChanged: (value) {
+          controller.psychologicalSurveyConnections.validateField(
+            question.id!,
+            value,
+            isRequired: question.isRequired ?? false,
+          );
+        },
+        controller:
+            controller.psychologicalSurveyConnections.textControllers[question
+                .id!],
+        readOnly: true,
+        keyboardType: TextInputType.number,
+        isTextStyle: MyStyles.instance.redEA132D_14W500,
+        isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
+        isBackgroundColor: false,
+        maxLength: question.sizeNumberType,
       );
     default:
       return SizedBox.shrink(); // Tipo no manejado

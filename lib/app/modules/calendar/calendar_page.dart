@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
 import 'package:geo_anemia/app/modules/calendar/widgets/calendar_appbar.dart';
 import 'package:geo_anemia/app/modules/calendar/widgets/calendar_body.dart';
 import 'package:geo_anemia/app/modules/calendar/widgets/calendar_bottom.dart';
@@ -13,36 +15,41 @@ class CalendarPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CalendarController>(
       builder:
-          (controller) => PopScope(
-            canPop: false,
-            child: Container(
-              color: MyColors.instance.backgroundColor,
-              child: SafeArea(
-                child: Scaffold(
-                  appBar: const PreferredSize(
-                    preferredSize: Size.fromHeight(65),
-                    child: CalendarAppbar(),
-                  ),
-                  backgroundColor: MyColors.instance.white,
-                  body: ScrollbarTheme(
-                    data: ScrollbarThemeData(
-                      thumbColor: WidgetStateProperty.all(
-                        MyColors.instance.redEA132D,
-                      ),
-                      thickness: WidgetStateProperty.all(12),
-                      radius: Radius.circular(10),
-                      trackColor: WidgetStateProperty.all(
-                        MyColors.instance.redEA132D,
-                      ),
+          (controller) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: CustomSystemUi.setNavigationBarColor(
+              navBarColor: MyColors.instance.orangeFE6800,
+            ),
+            child: PopScope(
+              canPop: false,
+              child: Container(
+                color: MyColors.instance.backgroundColor,
+                child: SafeArea(
+                  child: Scaffold(
+                    appBar: const PreferredSize(
+                      preferredSize: Size.fromHeight(65),
+                      child: CalendarAppbar(),
                     ),
-                    child: const CalendarBody(),
+                    backgroundColor: MyColors.instance.white,
+                    body: ScrollbarTheme(
+                      data: ScrollbarThemeData(
+                        thumbColor: WidgetStateProperty.all(
+                          MyColors.instance.redEA132D,
+                        ),
+                        thickness: WidgetStateProperty.all(12),
+                        radius: Radius.circular(10),
+                        trackColor: WidgetStateProperty.all(
+                          MyColors.instance.redEA132D,
+                        ),
+                      ),
+                      child: const CalendarBody(),
+                    ),
+                    /*SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      controller: ScrollController(),
+                      child: const CalendarBody(),
+                    ),*/
+                    bottomNavigationBar: CalendarBottom(),
                   ),
-                  /*SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    controller: ScrollController(),
-                    child: const CalendarBody(),
-                  ),*/
-                  bottomNavigationBar: CalendarBottom(),
                 ),
               ),
             ),

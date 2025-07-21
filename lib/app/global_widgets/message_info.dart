@@ -7,13 +7,19 @@ import '../util/exports.dart';
 class MessageInfo extends StatelessWidget {
   final String? text;
   final String? button;
+  final String? button2;
   final String? typeMessage;
+  final bool? isButtonSvg;
   final void Function() onTap;
+  final void Function()? onTap2;
   const MessageInfo({
     this.text,
     this.button,
+    this.button2,
     this.typeMessage,
+    this.isButtonSvg,
     required this.onTap,
+    this.onTap2,
     super.key,
   });
 
@@ -22,7 +28,7 @@ class MessageInfo extends StatelessWidget {
     return Material(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Container(
-        height: (typeMessage == "TwoOptions") ? 260 : 200,
+        height: (typeMessage == "TwoOptions") ? 300 : 220,
         width: 330,
         padding: MyMargins.instance.marginHorizontal30Vertical20,
         decoration: BoxDecoration(
@@ -34,34 +40,60 @@ class MessageInfo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 10),
-            Text(
-              text ?? "",
-              style: MyStyles.instance.redEA132D_18W700,
-              textAlign: TextAlign.center,
-              maxLines: 4,
+            SizedBox(
+              height: 110,
+              child: SingleChildScrollView(
+                child: Text(
+                  text ?? "",
+                  style: MyStyles.instance.redEA132D_18W700,
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
             Spacer(),
             (typeMessage == "TwoOptions")
-                ? Column(
-                  children: [
-                    ButtonWidget(
-                      onTap: onTap,
-                      text: "Sí, estoy seguro de cancelar la encuesta.",
-                      isRed: true,
-                      isTextStyle: true,
-                      textStyle: MyStyles.instance.white_14W500,
-                    ),
-                    const SizedBox(height: 15),
-                    ButtonWidget(
-                      onTap: () {
-                        Get.back();
-                      },
-                      text: "No, deseo continuar con la encuesta.",
-                      isTextStyle: true,
-                      textStyle: MyStyles.instance.redEA132D_14W500,
-                    ),
-                  ],
-                )
+                ? (isButtonSvg ?? false)
+                    ? Column(
+                      children: [
+                        InkWell(
+                          onTap: onTap,
+                          child: SvgPicture.asset(
+                            button ?? MyImages.instance.buttonBack,
+                            width: 160,
+                            height: 50,
+                          ),
+                        ),
+                        const SizedBox(height: 15),
+                        InkWell(
+                          onTap: onTap2,
+                          child: SvgPicture.asset(
+                            button2 ?? MyImages.instance.buttonBack,
+                            width: 160,
+                            height: 50,
+                          ),
+                        ),
+                      ],
+                    )
+                    : Column(
+                      children: [
+                        ButtonWidget(
+                          onTap: onTap,
+                          text: "Sí, estoy seguro de cancelar la encuesta.",
+                          isRed: true,
+                          isTextStyle: true,
+                          textStyle: MyStyles.instance.white_14W500,
+                        ),
+                        const SizedBox(height: 15),
+                        ButtonWidget(
+                          onTap: () {
+                            Get.back();
+                          },
+                          text: "No, deseo continuar con la encuesta.",
+                          isTextStyle: true,
+                          textStyle: MyStyles.instance.redEA132D_14W500,
+                        ),
+                      ],
+                    )
                 : InkWell(
                   onTap: onTap,
                   child: SvgPicture.asset(

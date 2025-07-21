@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/connections/psychological_survey_connections.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -24,11 +25,6 @@ class PsychologicalSurveyController extends GetxController {
     update();
   }
 
-  void validateDate(String value) {
-    _psychologicalSurveyConnections.validateDate(value);
-    update();
-  }
-
   void toggleCalendarVisibility(int id) {
     _psychologicalSurveyConnections.toggleCalendarVisibility(id);
     update();
@@ -39,68 +35,13 @@ class PsychologicalSurveyController extends GetxController {
     update();
   }
 
-  void tapToMessageInfo() {
-    _psychologicalSurveyConnections.goToMessageInfo();
+  void tapToMessageInfo(BuildContext context) {
+    _psychologicalSurveyConnections.goToMessageInfo(context);
     update();
   }
 
   void tapToCancel() {
     _psychologicalSurveyConnections.goToCancel();
-    update();
-  }
-
-  void selectionChangedCalendar(DateRangePickerSelectionChangedArgs args) {
-    _psychologicalSurveyConnections.onSelectionChanged(args);
-    update();
-  }
-
-  void tapVisibleCalendar() {
-    _psychologicalSurveyConnections.tapVisibleCalendar();
-    update();
-  }
-
-  void tapNotVisibleCalendar() {
-    _psychologicalSurveyConnections.notVisibleCalendar();
-    update();
-  }
-
-  void validateText(String value) {
-    _psychologicalSurveyConnections.validateText(value);
-    update();
-  }
-
-  void validateEmail(String value) {
-    _psychologicalSurveyConnections.validateEmail(value);
-    update();
-  }
-
-  void tapMultipleOption() {
-    _psychologicalSurveyConnections.tapMultipleOption();
-    update();
-  }
-
-  void dropDownOptionDistrict(String selectValue) {
-    _psychologicalSurveyConnections.dropDownOptionDistrict(selectValue);
-    update();
-  }
-
-  void dropDownOptionHealthCenter(String selectValue) {
-    _psychologicalSurveyConnections.dropDownOptionHealthCenter(selectValue);
-    update();
-  }
-
-  void dropDownOptionTypePatient(String selectValue) {
-    _psychologicalSurveyConnections.dropDownOptionTypePatient(selectValue);
-    update();
-  }
-
-  void tapCheck1() {
-    _psychologicalSurveyConnections.tapCheck1();
-    update();
-  }
-
-  void tapCheck2() {
-    _psychologicalSurveyConnections.tapCheck2();
     update();
   }
 }

@@ -56,6 +56,12 @@ dependencies:
   flutter_svg: ^2.2.0
   #Geolocator https://pub.dev/packages/geolocator
   geolocator: ^14.0.2
+  #Path Provider https://pub.dev/packages/path_provider
+  path_provider: ^2.1.5
+  #Share Plus https://pub.dev/packages/share_plus
+  share_plus: ^11.0.0
+  #Flutter File Dialog https://pub.dev/packages/flutter_file_dialog
+  flutter_file_dialog: ^3.0.2
 
 dev_dependencies:
   flutter_test:
