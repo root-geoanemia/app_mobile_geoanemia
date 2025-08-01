@@ -19,7 +19,7 @@ class PreLoginBody extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "Luchemos contra\nla Anemia",
+                  "Plan de lucha contra la Anemia",
                   style: MyStyles.instance.redEA132D_55W500,
                   textAlign: TextAlign.center,
                 ),

@@ -31,7 +31,7 @@ class WelcomeBody extends StatelessWidget {
                 Text("Bienvenid@", style: MyStyles.instance.redEA132D_50W500),
                 const SizedBox(height: 20),
                 Text(
-                  "El plan de lucha contra la anemia",
+                  "Plan de lucha contra la anemia",
                   style: MyStyles.instance.black_16W700,
                   textAlign: TextAlign.justify,
                 ),
