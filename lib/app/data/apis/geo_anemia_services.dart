@@ -240,6 +240,27 @@ class GeoAnemiaServices {
     }
   }
 
+  //Get All Calendar Info
+  Future<List<CalendarInfoModel>> getSearchCalendar({
+    String? search,
+  }) async {
+    try {
+      final data = await _net.get(
+        url: '/api/event/?search=$search',
+      );
+      return List<CalendarInfoModel>.from(
+        data.map((x) => CalendarInfoModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllInfoCalendar $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
   //Get All Info Videos Home
   Future<List<AllInfoVideosModel>> getAllInfoVideos() async {
     try {

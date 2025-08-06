@@ -42,4 +42,9 @@ class CalendarController extends GetxController {
     );
     update();
   }
+
+  void getSearchCalendar(String value) {
+    _calendarConnections.getSearchCalendar(value);
+    update();
+  }
 }

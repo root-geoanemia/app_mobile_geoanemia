@@ -51,6 +51,42 @@ class CalendarBody extends StatelessWidget {
               /*(_.availabilityConnections.indexBodyView == 0)
                     ? const AvailabilityMyData()
                     : const AvailabilityHoliday(),*/
+                Padding(
+                      padding: MyMargins.instance.marginHorizontal25Vertical10,
+                      child: TextFormField(
+                                        onFieldSubmitted: (value) {
+                      controller.getSearchCalendar(value);
+                                        },
+                                        controller: controller.calendarConnections.searchCalendarController,
+                                        cursorColor: MyColors.instance.redEA132D,
+                                        style: MyStyles.instance.redEA132D_14W500,
+                                        decoration: InputDecoration(
+                      prefixIcon: Icon(Icons.search, color: MyColors.instance.redEA132D),
+                      counterText: "",
+                      contentPadding:
+                          MyMargins.instance.marginHorizontal20Vertical15,
+                      filled: true,
+                      isDense: true,
+                      fillColor: MyColors.instance.white,
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: BorderSide(
+                          color: MyColors.instance.redEA132D,
+                          width: 1.0,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: BorderSide(
+                          color: MyColors.instance.redEA132D,
+                          width: 1.0,
+                        ),
+                      ),
+                      focusColor: MyColors.instance.white,
+                      hintText: "Buscar",
+                      hintStyle: MyStyles.instance.redEA132D_14W500,
+                                        )),
+                    ),
               Padding(
                 padding: MyMargins.instance.marginHorizontal25Vertical20,
                 child: SfDateRangePicker(
@@ -107,15 +143,15 @@ class CalendarBody extends StatelessWidget {
                       ),
                     ],
                   )
-                  : Expanded(
+                  : /*Expanded(
                     child: Scrollbar(
                       thumbVisibility: false,
-                      child: Padding(
+                      child: */Padding(
                         padding: MyMargins.instance.marginHorizontal25,
                         child: ListView.builder(
                           scrollDirection: Axis.vertical,
                           shrinkWrap: true,
-                          physics: AlwaysScrollableScrollPhysics(),
+                          physics: NeverScrollableScrollPhysics(),
                           itemCount:
                               controller
                                   .calendarConnections
@@ -175,8 +211,8 @@ class CalendarBody extends StatelessWidget {
                             );
                           },
                         ),
-                      ),
-                    ),
+                      /*),
+                    ),*/
                   ),
             ],
           ),
