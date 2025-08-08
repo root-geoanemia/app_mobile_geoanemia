@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
@@ -31,26 +33,28 @@ class InfoVideosPage extends StatelessWidget {
                       preferredSize: Size.fromHeight(80),
                       child: InfoVideosAppbar(),
                     ),
-                    body: ScrollbarTheme(
-                      data: ScrollbarThemeData(
-                        thumbColor: WidgetStateProperty.all(
-                          MyColors.instance.redEA132D,
-                        ),
-                        thickness: WidgetStateProperty.all(12),
-                        radius: Radius.circular(10),
-                        trackColor: WidgetStateProperty.all(
-                          MyColors.instance.redEA132D,
-                        ),
-                      ),
-                      child: const InfoVideosBody(),
-                    ),
-                    /*SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      controller: ScrollController(),
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      child: const InfoVideosBody(),
-                    ),*/
+                    body:
+                        (Platform.isIOS)
+                            ? RawScrollbar(
+                              thumbColor: MyColors.instance.redEA132D,
+                              radius: const Radius.circular(10),
+                              thickness: 10,
+                              thumbVisibility: false,
+                              child: const InfoVideosBody(),
+                            )
+                            : ScrollbarTheme(
+                              data: ScrollbarThemeData(
+                                thumbColor: WidgetStateProperty.all(
+                                  MyColors.instance.redEA132D,
+                                ),
+                                thickness: WidgetStateProperty.all(10),
+                                radius: Radius.circular(10),
+                                trackColor: WidgetStateProperty.all(
+                                  MyColors.instance.redEA132D,
+                                ),
+                              ),
+                              child: const InfoVideosBody(),
+                            ),
                     bottomNavigationBar: InfoVideosBottom(),
                   ),
                 ),

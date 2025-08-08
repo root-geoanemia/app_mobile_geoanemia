@@ -180,7 +180,7 @@ class MyMargins {
     vertical: 15,
   );
 
-  final EdgeInsets marginHorizontal15Vertical30= const EdgeInsets.symmetric(
+  final EdgeInsets marginHorizontal15Vertical30 = const EdgeInsets.symmetric(
     horizontal: 15,
     vertical: 30,
   );
@@ -384,6 +384,8 @@ class MyMargins {
   final EdgeInsets marginOnlyBottom10 = const EdgeInsets.only(bottom: 10);
 
   final EdgeInsets marginOnlyBottom15 = const EdgeInsets.only(bottom: 15);
+
+  final EdgeInsets marginOnlyBottom20 = const EdgeInsets.only(bottom: 20);
 
   final EdgeInsets marginOnlyBottom40 = const EdgeInsets.only(bottom: 40);
 

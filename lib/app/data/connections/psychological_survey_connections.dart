@@ -156,7 +156,7 @@ class PsychologicalSurveyConnections {
       barrierDismissible: false,
       Center(
         child: MessageInfo(
-          text: "¿Estas seguro que quieres cancelar la encuesta?",
+          text: "¿Estás seguro que quieres cancelar la encuesta?",
           button: MyImages.instance.buttonBack,
           onTap: () {
             cancelSurvey();
@@ -280,7 +280,7 @@ class PsychologicalSurveyConnections {
                     "Descarga completada",
                     "El archivo se descargó exitosamente",
                     snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: MyColors.instance.orangeFE6800,
+                    backgroundColor: MyColors.instance.redEA132D,
                     colorText: MyColors.instance.white,
                     margin: const EdgeInsets.all(10),
                     duration: const Duration(seconds: 3),

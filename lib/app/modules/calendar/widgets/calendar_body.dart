@@ -51,42 +51,47 @@ class CalendarBody extends StatelessWidget {
               /*(_.availabilityConnections.indexBodyView == 0)
                     ? const AvailabilityMyData()
                     : const AvailabilityHoliday(),*/
-                Padding(
-                      padding: MyMargins.instance.marginHorizontal25Vertical10,
-                      child: TextFormField(
-                                        onFieldSubmitted: (value) {
-                      controller.getSearchCalendar(value);
-                                        },
-                                        controller: controller.calendarConnections.searchCalendarController,
-                                        cursorColor: MyColors.instance.redEA132D,
-                                        style: MyStyles.instance.redEA132D_14W500,
-                                        decoration: InputDecoration(
-                      prefixIcon: Icon(Icons.search, color: MyColors.instance.redEA132D),
-                      counterText: "",
-                      contentPadding:
-                          MyMargins.instance.marginHorizontal20Vertical15,
-                      filled: true,
-                      isDense: true,
-                      fillColor: MyColors.instance.white,
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.0),
-                        borderSide: BorderSide(
-                          color: MyColors.instance.redEA132D,
-                          width: 1.0,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.0),
-                        borderSide: BorderSide(
-                          color: MyColors.instance.redEA132D,
-                          width: 1.0,
-                        ),
-                      ),
-                      focusColor: MyColors.instance.white,
-                      hintText: "Buscar",
-                      hintStyle: MyStyles.instance.redEA132D_14W500,
-                                        )),
+              Padding(
+                padding: MyMargins.instance.marginHorizontal25Vertical10,
+                child: TextFormField(
+                  onFieldSubmitted: (value) {
+                    controller.getSearchCalendar(value);
+                  },
+                  controller:
+                      controller.calendarConnections.searchCalendarController,
+                  cursorColor: MyColors.instance.redEA132D,
+                  style: MyStyles.instance.redEA132D_14W500,
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: MyColors.instance.redEA132D,
                     ),
+                    counterText: "",
+                    contentPadding:
+                        MyMargins.instance.marginHorizontal20Vertical15,
+                    filled: true,
+                    isDense: true,
+                    fillColor: MyColors.instance.white,
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                      borderSide: BorderSide(
+                        color: MyColors.instance.redEA132D,
+                        width: 1.0,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                      borderSide: BorderSide(
+                        color: MyColors.instance.redEA132D,
+                        width: 1.0,
+                      ),
+                    ),
+                    focusColor: MyColors.instance.white,
+                    hintText: "Buscar",
+                    hintStyle: MyStyles.instance.redEA132D_14W500,
+                  ),
+                ),
+              ),
               Padding(
                 padding: MyMargins.instance.marginHorizontal25Vertical20,
                 child: SfDateRangePicker(
@@ -146,72 +151,65 @@ class CalendarBody extends StatelessWidget {
                   : /*Expanded(
                     child: Scrollbar(
                       thumbVisibility: false,
-                      child: */Padding(
-                        padding: MyMargins.instance.marginHorizontal25,
-                        child: ListView.builder(
-                          scrollDirection: Axis.vertical,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount:
-                              controller
-                                  .calendarConnections
-                                  .listCalendar
-                                  .length,
-                          itemBuilder: (context, index) {
-                            return Padding(
-                              padding: MyMargins.instance.marginOnlyBottom15,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    padding: MyMargins.instance.marginAll10,
-                                    decoration: BoxDecoration(
-                                      color: MyColors.instance.redF2E8E8,
-                                      borderRadius: BorderRadius.circular(5),
-                                    ),
-                                    child: Icon(
-                                      Icons.calendar_month,
-                                      size: 24,
-                                      color: MyColors.instance.black,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 15),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          controller
-                                                  .calendarConnections
-                                                  .listCalendar[index]
-                                                  .title ??
-                                              "",
-                                          style: MyStyles.instance.black_14W500,
-                                          textAlign: TextAlign.justify,
-                                        ),
-
-                                        Text(
-                                          controller
-                                                  .calendarConnections
-                                                  .listCalendar[index]
-                                                  .description ??
-                                              "",
-                                          style:
-                                              MyStyles
-                                                  .instance
-                                                  .red8C5C5C_14W500,
-                                          textAlign: TextAlign.justify,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                      child: */ Padding(
+                    padding: MyMargins.instance.marginHorizontal25,
+                    child: ListView.builder(
+                      scrollDirection: Axis.vertical,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount:
+                          controller.calendarConnections.listCalendar.length,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: MyMargins.instance.marginOnlyBottom20,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: MyMargins.instance.marginAll10,
+                                decoration: BoxDecoration(
+                                  color: MyColors.instance.redF2E8E8,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                child: Icon(
+                                  Icons.calendar_month,
+                                  size: 24,
+                                  color: MyColors.instance.black,
+                                ),
                               ),
-                            );
-                          },
-                        ),
-                      /*),
+                              const SizedBox(width: 15),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      controller
+                                              .calendarConnections
+                                              .listCalendar[index]
+                                              .title ??
+                                          "",
+                                      style: MyStyles.instance.black_14W500,
+                                      textAlign: TextAlign.justify,
+                                    ),
+
+                                    Text(
+                                      controller
+                                              .calendarConnections
+                                              .listCalendar[index]
+                                              .description ??
+                                          "",
+                                      style: MyStyles.instance.red8C5C5C_14W500,
+                                      textAlign: TextAlign.justify,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                    /*),
                     ),*/
                   ),
             ],

@@ -16,7 +16,7 @@ class PsychologicalSurveyAppbar extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.55,
+                  width: MediaQuery.of(context).size.width * 0.6,
                   child: Text(
                     "Seguimiento de pacientes",
                     style: MyStyles.instance.redEA132D_30W700,

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/others/dialogs_api.dart';
 import 'package:geo_anemia/app/modules/psychologicalsurvey/widgets/psychological_survey_appbar.dart';
@@ -30,32 +32,47 @@ class PsychologicalSurveyPage extends StatelessWidget with DialogApi {
                       preferredSize: Size.fromHeight(165),
                       child: PsychologicalSurveyAppbar(),
                     ),
-                    body: ScrollbarTheme(
-                      data: ScrollbarThemeData(
-                        thumbColor: WidgetStateProperty.all(
-                          MyColors.instance.redEA132D,
-                        ),
-                        thickness: WidgetStateProperty.all(12),
-                        radius: Radius.circular(10),
-                        trackColor: WidgetStateProperty.all(
-                          MyColors.instance.redEA132D,
-                        ),
-                      ),
-                      child: Scrollbar(
-                        controller:
-                            controller
-                                .psychologicalSurveyConnections
-                                .scrollController,
-                        thumbVisibility: false,
-                        child: SingleChildScrollView(
-                          controller:
-                              controller
-                                  .psychologicalSurveyConnections
-                                  .scrollController,
-                          child: const PsychologicalSurveyBody(),
-                        ),
-                      ),
-                    ),
+                    body:
+                        (Platform.isIOS)
+                            ? RawScrollbar(
+                              thumbColor: MyColors.instance.redEA132D,
+                              radius: const Radius.circular(10),
+                              thickness: 10,
+                              thumbVisibility: false,
+                              child: SingleChildScrollView(
+                                controller:
+                                    controller
+                                        .psychologicalSurveyConnections
+                                        .scrollController,
+                                child: const PsychologicalSurveyBody(),
+                              ),
+                            )
+                            : ScrollbarTheme(
+                              data: ScrollbarThemeData(
+                                thumbColor: WidgetStateProperty.all(
+                                  MyColors.instance.redEA132D,
+                                ),
+                                thickness: WidgetStateProperty.all(10),
+                                radius: Radius.circular(10),
+                                trackColor: WidgetStateProperty.all(
+                                  MyColors.instance.redEA132D,
+                                ),
+                              ),
+                              child: Scrollbar(
+                                controller:
+                                    controller
+                                        .psychologicalSurveyConnections
+                                        .scrollController,
+                                thumbVisibility: false,
+                                child: SingleChildScrollView(
+                                  controller:
+                                      controller
+                                          .psychologicalSurveyConnections
+                                          .scrollController,
+                                  child: const PsychologicalSurveyBody(),
+                                ),
+                              ),
+                            ),
 
                     bottomNavigationBar: PsychologicalSurveyBottom(),
                   ),

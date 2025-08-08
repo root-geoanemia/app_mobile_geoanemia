@@ -15,7 +15,7 @@ class CalendarAppbar extends StatelessWidget {
             padding: MyMargins.instance.marginHorizontal25,
             child: Row(
               children: [
-                Text("Calendario", style: MyStyles.instance.redEA132D_45W500),
+                Text("Calendario", style: MyStyles.instance.redEA132D_43W500),
                 Spacer(),
                 InkWell(
                   onTap: () {
