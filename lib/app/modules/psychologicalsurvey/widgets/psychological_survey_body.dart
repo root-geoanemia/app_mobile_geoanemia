@@ -3,7 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:geo_anemia/app/modules/psychologicalsurvey/widgets/psychological_survey_widget_form.dart';
 import 'package:get/get.dart';
 
-
 import '../../../util/exports.dart';
 
 class PsychologicalSurveyBody extends StatelessWidget {
@@ -44,16 +43,29 @@ class PsychologicalSurveyBody extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    controller
-                                            .psychologicalSurveyConnections
-                                            .questionsFormModel
-                                            .questions![index]
-                                            .questionText ??
-                                        "-",
-                                    style: MyStyles.instance.redEA132D_18W500,
-                                    textAlign: TextAlign.center,
-                                  ),
+                                  (controller
+                                          .psychologicalSurveyConnections
+                                          .questionsFormModel
+                                          .questions![index]
+                                          .isRequired!)
+                                      ? Text(
+                                        "${controller.psychologicalSurveyConnections.questionsFormModel.questions![index].questionText}"
+                                        " *",
+                                        style:
+                                            MyStyles.instance.redEA132D_18W500,
+                                        textAlign: TextAlign.center,
+                                      )
+                                      : Text(
+                                        controller
+                                                .psychologicalSurveyConnections
+                                                .questionsFormModel
+                                                .questions![index]
+                                                .questionText ??
+                                            "-",
+                                        style:
+                                            MyStyles.instance.redEA132D_18W500,
+                                        textAlign: TextAlign.center,
+                                      ),
                                   const SizedBox(height: 10),
                                   psychologicalSurveyWidgetForm(
                                     controller
@@ -103,8 +115,6 @@ class PsychologicalSurveyBody extends StatelessWidget {
                       ),
                     ),
                   ),
-
-      
     );
   }
 }

@@ -124,6 +124,11 @@ Widget psychologicalSurveyWidgetForm(
         padding: EdgeInsets.zero,
         child: DrowpdownWidget(
           textHint: question.questionText ?? "list",
+          /*DropdownButtonFormField<String>(
+          hint: Text(
+            question.questionText ?? "list",
+            style: MyStyles.instance.greyAEA0A2_14W700,
+          ), */
           value: selectedValue,
           items:
               options.map<DropdownMenuItem<String>>((option) {
@@ -233,9 +238,15 @@ Widget psychologicalSurveyWidgetForm(
             if (snapshot.hasData) {
               // Una sola vez asigna la coordenada
               if (urlController.text.isEmpty) {
-                urlController.text =
-                    "https://www.google.com/maps?q=${snapshot.data!}";
-                //controller.psychologicalSurveyConnections.ubication = true;
+                /*urlController.text =
+                    "https://www.google.com/maps?q=${snapshot.data!}";*/
+                if (snapshot.data! == "Permiso denegado permanentemente") {
+                  urlController.text = "https://www.google.com/maps";
+                } else {
+                  urlController.text =
+                      "https://www.google.com/maps?q=${snapshot.data!}";
+                  //controller.psychologicalSurveyConnections.ubication = true;
+                }
               }
             }
             return TextField(

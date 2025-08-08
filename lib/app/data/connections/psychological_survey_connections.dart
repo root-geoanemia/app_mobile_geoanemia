@@ -1,8 +1,4 @@
-import 'dart:developer';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
@@ -15,7 +11,6 @@ import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class PsychologicalSurveyConnections {
@@ -258,9 +253,13 @@ class PsychologicalSurveyConnections {
                 cancelSurvey();
               },
               onTap2: () async {
+                _psychologicalSurveyPage.openDialogLoader(
+                  colorLoader: ColorLoader.red,
+                );
                 rootExcel = await GeoAnemiaServices.instance.downloadExcel(
                   _responseSurveyForm.id!,
                 );
+                _psychologicalSurveyPage.closeDialogLoader();
                 if (rootExcel == "null") {
                   Get.dialog(
                     barrierDismissible: false,
@@ -303,6 +302,7 @@ class PsychologicalSurveyConnections {
                 button: MyImages.instance.buttonBack,
                 onTap: () {
                   Get.back();
+                  Get.back();
                 },
               ),
             ),
@@ -322,6 +322,7 @@ class PsychologicalSurveyConnections {
                 text: messageShow,
                 button: MyImages.instance.buttonBack,
                 onTap: () {
+                  Get.back();
                   Get.back();
                 },
               ),

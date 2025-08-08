@@ -29,13 +29,13 @@ class MainBody extends StatelessWidget {
                       controller.tapToWelcome();
                     },
                     child: Container(
-                      width: 50,
-                      height: 50,
+                      width: 40,
+                      height: 40,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(50),
                         color: MyColors.instance.redEA132D,
                       ),
-                      child: Icon(Icons.close, size: 40),
+                      child: Icon(Icons.close, size: 30),
                     ),
                   ),
                 ),

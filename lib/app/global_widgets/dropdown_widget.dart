@@ -34,7 +34,9 @@ class _InputDecorationDropdownState extends State<DrowpdownWidget> {
       dropdownColor: MyColors.instance.redFDE8EB,
       hint: Text(
         widget.textHint ?? "Seleccion una opción",
-        style: MyStyles.instance.greyAEA0A2_14W700,
+        style: MyStyles.instance.greyAEA0A2_14W700.copyWith(
+          fontFamily: "Aileron",
+        ),
       ),
       isExpanded: true,
       /*items:

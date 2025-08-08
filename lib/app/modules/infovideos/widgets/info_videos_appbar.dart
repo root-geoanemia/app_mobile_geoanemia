@@ -21,13 +21,13 @@ class InfoVideosAppbar extends StatelessWidget {
                     Get.back();
                   },
                   child: Container(
-                    width: 50,
-                    height: 50,
+                    width: 40,
+                    height: 40,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(50),
                       color: MyColors.instance.redEA132D,
                     ),
-                    child: Icon(Icons.menu, size: 35),
+                    child: Icon(Icons.menu, size: 30),
                   ),
                 ),
               ],

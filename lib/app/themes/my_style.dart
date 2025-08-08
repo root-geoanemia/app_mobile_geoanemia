@@ -257,4 +257,10 @@ class MyStyles {
     color: MyColors.instance.grey61758A,
     fontWeight: FontWeight.w500,
   );
+
+  final TextStyle prueba = TextStyle(
+    color: Colors.black54,
+    fontSize: 14,
+    fontWeight: FontWeight.normal,
+  );
 }
