@@ -54,7 +54,7 @@ class MainBody extends StatelessWidget {
                                 controller.tapToPsychologicalSurvey();
                               },
                               child: Text(
-                                "Pruebas psicológicas",
+                                "Seguimiento de pacientes",
                                 style: MyStyles.instance.redEA132D_25W700,
                               ),
                             ),

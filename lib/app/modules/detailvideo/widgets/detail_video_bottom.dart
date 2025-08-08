@@ -10,10 +10,14 @@ class DetailVideoBottom extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<DetailVideoController>(
       builder:
-          (_) => Image.asset(
-            MyImages.instance.logoCerroVerdeNaranja,
+          (_) => Container(
+            height: 110,
             width: MediaQuery.of(context).size.width,
-          ),
+            decoration: BoxDecoration(
+              color: MyColors.instance.orangeFF6900,
+              image: DecorationImage(image: AssetImage(MyImages.instance.logoCerroVerdeNaranjaNew),alignment: Alignment.topCenter)
+            ),
+          )
     );
   }
 }

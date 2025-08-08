@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:geo_anemia/app/themes/my_images.dart';
+
+
+import '../../../util/exports.dart';
 
 class CalendarBottom extends StatelessWidget {
   const CalendarBottom({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      MyImages.instance.logoCerroVerdeNaranja,
-      width: MediaQuery.of(context).size.width,
-    );
+    return Container(
+            height: 110,
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              color: MyColors.instance.orangeFF6900,
+              image: DecorationImage(image: AssetImage(MyImages.instance.logoCerroVerdeNaranjaNew),alignment: Alignment.topCenter)
+            ),
+          );
   }
 }

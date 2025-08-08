@@ -19,6 +19,7 @@ class MyImages {
   final String hero2Position = '$path/heroe-2-postura.png';
   final String logoCerroVerde = '$path/logo-cerro-verde.png';
   final String logoCerroVerdeNaranja = '$path/logo-cerro-verde-naranja.png';
+  final String logoCerroVerdeNaranjaNew = '$path/logo-cerro-verde-naranja-new.png';
   final String backgroundCerroVerde = '$path/fondo-cerro-verde.png';
   final String welcomeLogo = '$path/welcome-logo.png';
   final String userIconPng = '$path/user-icon.png';

@@ -276,7 +276,17 @@ class PsychologicalSurveyConnections {
                   );
                 } else {
                   Get.back();
+                  Get.snackbar(
+                    "Descarga completada",
+                    "El archivo se descargó exitosamente",
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: MyColors.instance.orangeFE6800,
+                    colorText: MyColors.instance.white,
+                    margin: const EdgeInsets.all(10),
+                    duration: const Duration(seconds: 3),
+                  );
                   //shareDownloadedFile(rootExcel);
+                  //Sirve para regresar al menú principal
                   cancelSurvey();
                 }
               },
