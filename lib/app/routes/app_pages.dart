@@ -1,6 +1,3 @@
-import 'package:geo_anemia/app/modules/newwelcome/new_welcome_binding.dart';
-import 'package:geo_anemia/app/modules/newwelcome/new_welcome_page.dart';
-import 'package:geo_anemia/app/modules/scheduledetail/schedule_detail_page.dart';
 import 'package:get/get.dart';
 
 import '../util/exports.dart';
@@ -142,6 +139,26 @@ class AppPages {
         return psp;
       },
       binding: PsychologicalSurveyBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.listSurveys,
+      page: () {
+        final lsp = ListSurveyPage();
+        Get.put<ListSurveyPage>(lsp);
+        return lsp;
+      },
+      binding: ListSurveyBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.instance.detailSurvey,
+      page: () {
+        final dsp = DetailSurveyPage();
+        Get.put<DetailSurveyPage>(dsp);
+        return dsp;
+      },
+      binding: DetailSurveyBinding(),
     ),
   ];
 }

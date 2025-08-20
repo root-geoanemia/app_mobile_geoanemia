@@ -1,0 +1,38 @@
+import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
+import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
+import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
+import 'package:geo_anemia/app/routes/app_routes.dart';
+import 'package:geo_anemia/app/util/error_util.dart';
+import 'package:geo_anemia/app/util/exports.dart';
+import 'package:get/get.dart';
+
+class ListSurveysConnections {
+  late final ListSurveyPage _listSurveyPage;
+  ListSurveyPage get listSurveyPage => _listSurveyPage;
+
+  bool _loading = true;
+  bool get loading => _loading;
+
+  List<AllSurveysModel> _listSurveys = [];
+  List<AllSurveysModel> get listSurveys => _listSurveys;
+
+  ListSurveysConnections() {
+    _listSurveyPage = Get.find<ListSurveyPage>();
+  }
+
+  Future<void> getAllSurveys() async {
+    _loading = true;
+
+    try {
+      final response = await GeoAnemiaServices.instance.getAllSurveys();
+      _listSurveys = response;
+      _loading = false;
+    } on GeoAnemiaException catch (e) {
+      ErrorUtilPopup.popUpError(e.toString());
+    }
+  }
+
+  void goToDetailSurvey(int idDetailSurvey) {
+    Get.toNamed(AppRoutes.instance.detailSurvey, arguments: idDetailSurvey);
+  }
+}

@@ -54,30 +54,20 @@ class MainBody extends StatelessWidget {
                                 controller.tapToPsychologicalSurvey();
                               },
                               child: Text(
-                                "Seguimiento de pacientes",
-                                style: MyStyles.instance.redEA132D_25W700,
-                              ),
-                            ),
-                            /*const SizedBox(height: 20),
-                            InkWell(
-                              onTap: () {
-                                controller.tapToAllInfoVideos();
-                              },
-                              child: Text(
-                                "Encuesta PDTM",
+                                "Registro de nuevo paciente",
                                 style: MyStyles.instance.redEA132D_25W700,
                               ),
                             ),
                             const SizedBox(height: 20),
                             InkWell(
                               onTap: () {
-                                controller.tapToCalendar();
+                                controller.tapToListSurveys();
                               },
                               child: Text(
-                                "Tratamiento y Seguimiento de casos",
+                                "Seguimiento de pacientes",
                                 style: MyStyles.instance.redEA132D_25W700,
                               ),
-                            ),*/
+                            ),
                           ],
                         )
                         : Column(

@@ -18,8 +18,8 @@ class PsychologicalSurveyAppbar extends StatelessWidget {
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.6,
                   child: Text(
-                    "Seguimiento de pacientes",
-                    style: MyStyles.instance.redEA132D_30W700,
+                    "Registro de nuevo paciente",
+                    style: MyStyles.instance.redEA132D_25W700,
                     maxLines: 2,
                   ),
                 ),
@@ -35,7 +35,7 @@ class PsychologicalSurveyAppbar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(50),
                       color: MyColors.instance.redEA132D,
                     ),
-                    child: Icon(Icons.menu, size: 30),
+                    child: Icon(Icons.arrow_back, size: 30),
                   ),
                 ),
               ],

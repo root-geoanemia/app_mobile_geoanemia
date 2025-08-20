@@ -6,7 +6,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:geo_anemia/app/data/models/all_information_model.dart';
 import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
+import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
+import 'package:geo_anemia/app/data/models/detail_survey_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
@@ -241,13 +243,9 @@ class GeoAnemiaServices {
   }
 
   //Get All Calendar Info
-  Future<List<CalendarInfoModel>> getSearchCalendar({
-    String? search,
-  }) async {
+  Future<List<CalendarInfoModel>> getSearchCalendar({String? search}) async {
     try {
-      final data = await _net.get(
-        url: '/api/event/?search=$search',
-      );
+      final data = await _net.get(url: '/api/event/?search=$search');
       return List<CalendarInfoModel>.from(
         data.map((x) => CalendarInfoModel.fromJson(x)),
       );
@@ -435,6 +433,44 @@ class GeoAnemiaServices {
       return filePath ?? "null";
     } catch (e) {
       log('Error api downloadExcel $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All List Surveys
+  Future<List<AllSurveysModel>> getAllSurveys() async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form-response/my-responses/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<AllSurveysModel>.from(
+        data.map((x) => AllSurveysModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllSurveys $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get Detail Survey
+  Future<DetailSurveyModel> getDetailSurvey({required int idSurvey}) async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form-response/$idSurvey/answers/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return DetailSurveyModel.fromJson(data);
+    } catch (e) {
+      log('Error api getDetailSurvey $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

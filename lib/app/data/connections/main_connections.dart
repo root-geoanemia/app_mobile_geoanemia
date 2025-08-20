@@ -34,6 +34,10 @@ class MainConnections {
     Get.toNamed(AppRoutes.instance.phychologicalSurvival);
   }
 
+  void goToListSurveys() {
+    Get.toNamed(AppRoutes.instance.listSurveys);
+  }
+
   void goToSignOffDialog() {
     Get.dialog(barrierDismissible: false, const Center(child: MainSignOff()));
   }

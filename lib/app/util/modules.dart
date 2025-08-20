@@ -62,3 +62,11 @@ export 'package:geo_anemia/app/modules/detailvideo/detail_video_page.dart';
 export 'package:geo_anemia/app/modules/psychologicalsurvey/psychological_survey_binding.dart';
 export 'package:geo_anemia/app/modules/psychologicalsurvey/psychological_survey_controller.dart';
 export 'package:geo_anemia/app/modules/psychologicalsurvey/psychological_survey_page.dart';
+
+export 'package:geo_anemia/app/modules/listsurvey/list_survey_binding.dart';
+export 'package:geo_anemia/app/modules/listsurvey/list_survey_controller.dart';
+export 'package:geo_anemia/app/modules/listsurvey/list_survey_page.dart';
+
+export 'package:geo_anemia/app/modules/detailsurvey/detail_survey_binding.dart';
+export 'package:geo_anemia/app/modules/detailsurvey/detail_survey_controller.dart';
+export 'package:geo_anemia/app/modules/detailsurvey/detail_survey_page.dart';

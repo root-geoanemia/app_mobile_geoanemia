@@ -41,6 +41,11 @@ class MainController extends GetxController {
     update();
   }
 
+  void tapToListSurveys() {
+    _mainConnections.goToListSurveys();
+    update();
+  }
+
   void tapSignOff() {
     _mainConnections.tapSignOff();
     update();

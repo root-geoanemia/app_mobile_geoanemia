@@ -18,4 +18,6 @@ class AppRoutes {
   final detailVideo = '/detailvideo';
   final calendar = '/calendar';
   final phychologicalSurvival = '/phychologicalsurvival';
+  final listSurveys = '/listsurvey';
+  final detailSurvey = '/detailsurvey';
 }
