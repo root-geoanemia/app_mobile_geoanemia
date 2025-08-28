@@ -46,6 +46,11 @@ class MainController extends GetxController {
     update();
   }
 
+  void tapToDownload() {
+    _mainConnections.goToDownload();
+    update();
+  }
+
   void tapSignOff() {
     _mainConnections.tapSignOff();
     update();

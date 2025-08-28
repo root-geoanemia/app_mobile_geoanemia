@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
+
 import 'package:geo_anemia/app/modules/listsurvey/widgets/list_survey_appbar.dart';
 import 'package:geo_anemia/app/modules/listsurvey/widgets/list_survey_body.dart';
 import 'package:geo_anemia/app/modules/listsurvey/widgets/list_survey_bottom.dart';
@@ -17,16 +16,15 @@ class ListSurveyPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ListSurveyController>(
       builder:
-          (controller) => AnnotatedRegion<SystemUiOverlayStyle>(
-            value: CustomSystemUi.setNavigationBarColor(
-              navBarColor: MyColors.instance.orangeFE6800,
-            ),
-            child: PopScope(
-              canPop: false,
+          (controller) => PopScope(
+            canPop: false,
+            child: GestureDetector(
+              onTap: () {
+                FocusScope.of(context).unfocus();
+              },
               child: Container(
                 color: MyColors.instance.backgroundColor,
                 child: SafeArea(
-                  bottom: false,
                   child: Scaffold(
                     backgroundColor: MyColors.instance.white,
                     appBar: const PreferredSize(

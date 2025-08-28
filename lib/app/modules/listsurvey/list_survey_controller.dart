@@ -26,4 +26,9 @@ class ListSurveyController extends GetxController {
     _listSurveysConnections.goToDetailSurvey(idDetailSurveys);
     update();
   }
+
+  void getSearchDni(String value) {
+    _listSurveysConnections.getSearchDni(value);
+    update();
+  }
 }

@@ -160,5 +160,15 @@ class AppPages {
       },
       binding: DetailSurveyBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.listDownload,
+      page: () {
+        final ldp = ListDownloadPage();
+        Get.put<ListDownloadPage>(ldp);
+        return ldp;
+      },
+      binding: ListDownloadBinding(),
+    ),
   ];
 }

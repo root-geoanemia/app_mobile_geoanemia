@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
@@ -16,6 +17,9 @@ class ListSurveysConnections {
   List<AllSurveysModel> _listSurveys = [];
   List<AllSurveysModel> get listSurveys => _listSurveys;
 
+  final TextEditingController _searchDniController = TextEditingController();
+  TextEditingController get searchDniController => _searchDniController;
+
   ListSurveysConnections() {
     _listSurveyPage = Get.find<ListSurveyPage>();
   }
@@ -27,6 +31,21 @@ class ListSurveysConnections {
       final response = await GeoAnemiaServices.instance.getAllSurveys();
       _listSurveys = response;
       _loading = false;
+    } on GeoAnemiaException catch (e) {
+      ErrorUtilPopup.popUpError(e.toString());
+    }
+  }
+
+  Future<void> getSearchDni(String search) async {
+    _loading = true;
+    try {
+      /*final response = await GeoAnemiaServices.instance.getSearchCalendar(
+        search: search,
+      );
+      _listSurveys = response;*/
+      _searchDniController.clear();
+      _loading = false;
+      Get.find<ListSurveyController>().update();
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
     }

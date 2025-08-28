@@ -68,6 +68,16 @@ class MainBody extends StatelessWidget {
                                 style: MyStyles.instance.redEA132D_25W700,
                               ),
                             ),
+                            const SizedBox(height: 20),
+                            InkWell(
+                              onTap: () {
+                                controller.tapToDownload();
+                              },
+                              child: Text(
+                                "Descargar tamizajes",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
                           ],
                         )
                         : Column(

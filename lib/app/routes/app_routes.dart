@@ -20,4 +20,5 @@ class AppRoutes {
   final phychologicalSurvival = '/phychologicalsurvival';
   final listSurveys = '/listsurvey';
   final detailSurvey = '/detailsurvey';
+  final listDownload = '/listdownload';
 }

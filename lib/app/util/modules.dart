@@ -70,3 +70,7 @@ export 'package:geo_anemia/app/modules/listsurvey/list_survey_page.dart';
 export 'package:geo_anemia/app/modules/detailsurvey/detail_survey_binding.dart';
 export 'package:geo_anemia/app/modules/detailsurvey/detail_survey_controller.dart';
 export 'package:geo_anemia/app/modules/detailsurvey/detail_survey_page.dart';
+
+export 'package:geo_anemia/app/modules/listdownload/list_download_binding.dart';
+export 'package:geo_anemia/app/modules/listdownload/list_download_controller.dart';
+export 'package:geo_anemia/app/modules/listdownload/list_download_page.dart';

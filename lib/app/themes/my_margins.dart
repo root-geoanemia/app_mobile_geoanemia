@@ -160,6 +160,11 @@ class MyMargins {
     vertical: 12,
   );
 
+  final EdgeInsets marginHorizontal10Vertical15 = const EdgeInsets.symmetric(
+    horizontal: 10,
+    vertical: 15,
+  );
+
   final EdgeInsets marginHorizontal15Vertical2 = const EdgeInsets.symmetric(
     horizontal: 15.0,
     vertical: 2,

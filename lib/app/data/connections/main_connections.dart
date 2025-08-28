@@ -38,6 +38,10 @@ class MainConnections {
     Get.toNamed(AppRoutes.instance.listSurveys);
   }
 
+  void goToDownload() {
+    Get.toNamed(AppRoutes.instance.listDownload);
+  }
+
   void goToSignOffDialog() {
     Get.dialog(barrierDismissible: false, const Center(child: MainSignOff()));
   }
