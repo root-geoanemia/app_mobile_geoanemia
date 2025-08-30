@@ -63,7 +63,7 @@ class ListDownloadBody extends StatelessWidget {
                           alignedDropdown: true,
                           padding: EdgeInsets.zero,
                           child: DrowpdownWidget(
-                            textHint: "Centro de Salud",
+                            textHint: "Distrito",
                             value: null,
                             items:
                                 controller.listDownloadConnections.listDistrict

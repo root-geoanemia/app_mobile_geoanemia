@@ -170,5 +170,15 @@ class AppPages {
       },
       binding: ListDownloadBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.updateSurvey,
+      page: () {
+        final usp = UpdateSurveyPage();
+        Get.put<UpdateSurveyPage>(usp);
+        return usp;
+      },
+      binding: UpdateSurveyBinding(),
+    ),
   ];
 }

@@ -215,7 +215,7 @@ class ListSurveyBody extends StatelessWidget {
 
                                       InkWell(
                                         onTap: () {
-                                          controller.tapToDetailSurvey(
+                                          controller.tapToUpdateSurvey(
                                             controller
                                                     .listSurveysConnections
                                                     .listSurveys[index]

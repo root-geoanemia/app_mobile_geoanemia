@@ -82,7 +82,7 @@ class ListSurveysConnections {
     }
   }
 
-  void goToDetailSurvey(int idDetailSurvey) {
-    Get.toNamed(AppRoutes.instance.detailSurvey, arguments: idDetailSurvey);
+  void goToUpdateSurvey(int idSurvey) {
+    Get.toNamed(AppRoutes.instance.updateSurvey, arguments: idSurvey);
   }
 }

@@ -53,7 +53,8 @@ class PsychologicalSurveyConnections {
     _loading = true;
 
     try {
-      final response = await GeoAnemiaServices.instance.getAllQuestionsForm();
+      final response =
+          await GeoAnemiaServices.instance.getAllQuestionsFormFirst();
       _questionsFormModel = response;
       // ⚠️ Asegúrate de que no sea null
       final questions = _questionsFormModel.questions ?? [];
@@ -243,7 +244,7 @@ class PsychologicalSurveyConnections {
           barrierDismissible: false,
           Center(
             child: MessageInfo(
-              text: "Encuesta de [DNI] guardada existosamente",
+              text: "Encuesta guardada existosamente",
               button: MyImages.instance.buttonOk,
               button2: MyImages.instance.buttonDownload,
               typeMessage: "TwoOptions",

@@ -7,6 +7,7 @@ import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:geo_anemia/app/data/models/all_information_model.dart';
 import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
+import 'package:geo_anemia/app/data/models/answers_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
 import 'package:geo_anemia/app/data/models/detail_survey_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
@@ -297,12 +298,48 @@ class GeoAnemiaServices {
   Future<QuestionsFormModel> getAllQuestionsForm() async {
     try {
       final data = await _net.get(
-        url: '/api/survey/form/1/first',
+        url: '/api/survey/form/1/',
         token: "Bearer ${UserUtil.getToken()}",
       );
       return QuestionsFormModel.fromJson(data);
     } catch (e) {
       log('Error api getAllQuestionsForm $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Question First Model
+  Future<QuestionsFormModel> getAllQuestionsFormFirst() async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form/1/first',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return QuestionsFormModel.fromJson(data);
+    } catch (e) {
+      log('Error api getAllQuestionsFormFirst $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Answers
+  Future<AnswersModel> getAnswers(int idForm) async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form-response/$idForm/answers/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return AnswersModel.fromJson(data);
+    } catch (e) {
+      log('Error api getAnswers $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {
@@ -321,6 +358,62 @@ class GeoAnemiaServices {
       final data = await _net.postJson(
         url: '/api/survey/form-response/',
         map: body,
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return ResponseSurveyForm.fromJson(data);
+    } on DioException catch (e) {
+      if (e.response != null) {
+        final statusCode = e.response?.statusCode;
+        final responseData = e.response?.data;
+
+        // Manejo específico para 400 Bad Request
+        if (statusCode == 400 && responseData is Map<String, dynamic>) {
+          final details = responseData['detail'] as List<dynamic>?;
+
+          if (details != null && details.isNotEmpty) {
+            final firstError = details.first;
+            final questionId = firstError['question_id'] ?? '';
+            final errorMsg = firstError['error_msg'] ?? 'Error desconocido';
+
+            // Lanza tu excepción personalizada con mensaje más claro
+            throw GeoAnemiaException(
+              'Error en la pregunta $questionId: $errorMsg',
+              400,
+              idQuestion: int.tryParse(questionId),
+              questionError: errorMsg,
+            );
+          }
+        }
+        // Otros códigos de error
+        throw GeoAnemiaException(
+          'Error ${statusCode ?? 'desconocido'}: ${responseData.toString()}',
+          statusCode ?? 500,
+        );
+      } else {
+        // Si no hay respuesta del servidor
+        throw GeoAnemiaException('Error sin respuesta del servidor', 500);
+      }
+    } catch (e) {
+      log('Error api sendSurveyAnswers $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Post SendSurveyAnswers
+  Future<ResponseSurveyForm> sendSurveyAnswersUpdate({
+    required int formId,
+    required List<Map<String, dynamic>> answers,
+    required idSurvey,
+  }) async {
+    try {
+      final body = {'form': formId, 'answers': answers};
+      final data = await _net.patch(
+        url: '/api/survey/form-response/$idSurvey/',
+        data: body,
         token: "Bearer ${UserUtil.getToken()}",
       );
       return ResponseSurveyForm.fromJson(data);

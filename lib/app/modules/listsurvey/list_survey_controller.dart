@@ -27,8 +27,8 @@ class ListSurveyController extends GetxController {
     update();
   }
 
-  void tapToDetailSurvey(int idDetailSurveys) {
-    _listSurveysConnections.goToDetailSurvey(idDetailSurveys);
+  void tapToUpdateSurvey(int idSurveys) {
+    _listSurveysConnections.goToUpdateSurvey(idSurveys);
     update();
   }
 
