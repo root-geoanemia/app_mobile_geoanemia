@@ -1,5 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/connections/list_surveys_connections.dart';
+import 'package:geo_anemia/app/global_widgets/message_info.dart';
+import 'package:geo_anemia/app/routes/app_routes.dart' show AppRoutes;
 import 'package:get/get.dart';
+
+import '../../util/exports.dart';
 
 class ListSurveyController extends GetxController {
   late ListSurveysConnections _listSurveysConnections;
@@ -24,6 +29,11 @@ class ListSurveyController extends GetxController {
 
   void tapToDetailSurvey(int idDetailSurveys) {
     _listSurveysConnections.goToDetailSurvey(idDetailSurveys);
+    update();
+  }
+
+  void tapDownloadSurvey(int idDetailSurveys) {
+    _listSurveysConnections.downloadSurvey(idDetailSurveys);
     update();
   }
 

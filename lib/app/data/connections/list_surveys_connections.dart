@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
+import 'package:geo_anemia/app/global_widgets/message_info.dart';
 import 'package:geo_anemia/app/routes/app_routes.dart';
 import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
@@ -19,6 +20,8 @@ class ListSurveysConnections {
 
   final TextEditingController _searchDniController = TextEditingController();
   TextEditingController get searchDniController => _searchDniController;
+
+  String rootExcel = "";
 
   ListSurveysConnections() {
     _listSurveyPage = Get.find<ListSurveyPage>();
@@ -39,15 +42,43 @@ class ListSurveysConnections {
   Future<void> getSearchDni(String search) async {
     _loading = true;
     try {
-      /*final response = await GeoAnemiaServices.instance.getSearchCalendar(
-        search: search,
-      );
-      _listSurveys = response;*/
-      _searchDniController.clear();
+      final response = await GeoAnemiaServices.instance.getSearchDni(search);
+      _listSurveys = response;
+      //_searchDniController.clear();
       _loading = false;
       Get.find<ListSurveyController>().update();
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
+    }
+  }
+
+  void downloadSurvey(int idDetailSurvey) async {
+    _listSurveyPage.openDialogLoader();
+    rootExcel = await GeoAnemiaServices.instance.downloadExcel(idDetailSurvey);
+    _listSurveyPage.closeDialogLoader();
+    if (rootExcel == "null") {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error al descargar el archivo",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } else {
+      Get.snackbar(
+        "Descarga completada",
+        "El archivo se descargó exitosamente",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(seconds: 3),
+      );
     }
   }
 

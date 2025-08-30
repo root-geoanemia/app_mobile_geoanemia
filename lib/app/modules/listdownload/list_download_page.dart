@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/data/others/dialogs_api.dart';
 import 'package:geo_anemia/app/modules/listdownload/widgets/list_download_appbar.dart';
 import 'package:geo_anemia/app/modules/listdownload/widgets/list_download_body.dart';
 import 'package:geo_anemia/app/modules/listdownload/widgets/list_download_bottom.dart';
@@ -8,7 +9,7 @@ import 'package:get/get.dart';
 
 import '../../util/exports.dart';
 
-class ListDownloadPage extends StatelessWidget {
+class ListDownloadPage extends StatelessWidget with DialogApi {
   const ListDownloadPage({super.key});
 
   @override

@@ -392,6 +392,8 @@ class MyMargins {
 
   final EdgeInsets marginOnlyBottom20 = const EdgeInsets.only(bottom: 20);
 
+  final EdgeInsets marginOnlyBottom25 = const EdgeInsets.only(bottom: 25);
+
   final EdgeInsets marginOnlyBottom40 = const EdgeInsets.only(bottom: 40);
 
   final EdgeInsets marginOnlyBottom50 = const EdgeInsets.only(bottom: 50);

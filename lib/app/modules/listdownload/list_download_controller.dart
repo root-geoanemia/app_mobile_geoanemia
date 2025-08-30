@@ -16,7 +16,13 @@ class ListDownloadController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
+    await _getPeriodDistrict();
     await _getAllDownload();
+  }
+
+  Future<void> _getPeriodDistrict() async {
+    await _listDownloadConnections.getPeriodDistrict();
+    update();
   }
 
   Future<void> _getAllDownload() async {
@@ -24,13 +30,8 @@ class ListDownloadController extends GetxController {
     update();
   }
 
-  void getSearchDate(String value) {
-    _listDownloadConnections.getSearchDate(value);
-    update();
-  }
-
-  void tapDownload(int idDownload) {
-    _listDownloadConnections.tapDownload(idDownload);
+  void tapDownload(String district, int month, int year) {
+    _listDownloadConnections.tapDownload(district, month, year);
     update();
   }
 }

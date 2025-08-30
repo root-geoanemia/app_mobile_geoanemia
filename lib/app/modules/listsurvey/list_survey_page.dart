@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/data/others/dialogs_api.dart';
 
 import 'package:geo_anemia/app/modules/listsurvey/widgets/list_survey_appbar.dart';
 import 'package:geo_anemia/app/modules/listsurvey/widgets/list_survey_body.dart';
@@ -9,7 +10,7 @@ import 'package:get/get.dart';
 
 import '../../util/exports.dart';
 
-class ListSurveyPage extends StatelessWidget {
+class ListSurveyPage extends StatelessWidget with DialogApi {
   const ListSurveyPage({super.key});
 
   @override

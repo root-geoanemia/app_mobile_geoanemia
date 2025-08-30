@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
-import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
+
+import 'package:geo_anemia/app/data/models/list_download_model.dart';
+import 'package:geo_anemia/app/data/models/month_year_district_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
+import 'package:geo_anemia/app/global_widgets/message_info.dart';
 import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
@@ -13,20 +16,87 @@ class ListDownloadConnections {
   bool _loading = true;
   bool get loading => _loading;
 
-  List<AllSurveysModel> _listDownload = [];
-  List<AllSurveysModel> get listDownload => _listDownload;
+  List<ListDownloadModel> _listDownload = [];
+  List<ListDownloadModel> get listDownload => _listDownload;
 
-  final TextEditingController _searchDateController = TextEditingController();
-  TextEditingController get searchDateController => _searchDateController;
+  MonthnYearDistrictModel _monthnYearDistrictModel = MonthnYearDistrictModel();
+  MonthnYearDistrictModel get monthnYearDistrictModel =>
+      _monthnYearDistrictModel;
+
+  List listMonth = [];
+  List listYear = [];
+  List listHealthCenter = [];
+  List listDistrict = [];
+  List<String> monthYearList = [];
+
+  String selectDistrict = "";
+  String selectMonth = "";
+  String selectYear = "";
+  String selectedPeriod = "";
+
+  String rootExcel = "";
 
   ListDownloadConnections() {
     _listDownloadPage = Get.find<ListDownloadPage>();
   }
 
+  Map<String, int>? parseMonthYear(String? value) {
+    if (value == null || value == "Periodo (mm-aa)") return null;
+
+    final parts = value.split("-");
+    if (parts.length != 2) return null;
+
+    final month = int.tryParse(parts[0]) ?? 0;
+    final year = int.tryParse(parts[1]) ?? 0;
+
+    return {"month": month, "year": year};
+  }
+
+  /// Métodos para manejar los dropdowns
+  void setPeriod(String? value) {
+    selectedPeriod = value!;
+    getAllDownloadFilter();
+  }
+
+  void setDistrict(String? value) {
+    selectDistrict = value!;
+    getAllDownloadFilter();
+  }
+
+  Future<void> getPeriodDistrict() async {
+    _loading = true;
+    try {
+      final response = await GeoAnemiaServices.instance.getPeriodDistrict();
+      _monthnYearDistrictModel = response;
+      listMonth = _monthnYearDistrictModel.months!;
+      listYear = _monthnYearDistrictModel.years!;
+      // Reiniciamos lista antes de llenarla
+      monthYearList = [];
+      // Agregamos opción por defecto
+      monthYearList.add("Periodo (mm-aa)");
+      for (var year in listYear.reversed) {
+        for (var month in listMonth) {
+          monthYearList.add("${month[0]}-$year");
+        }
+      }
+      // Para los centros de salud
+      /*listHealthCenter = [];
+      listHealthCenter = _monthnYearDistrictModel.general!["Centro de Salud"]!;
+      listHealthCenter.insert(0, "Centro de Salud");*/
+      listDistrict = [];
+      listDistrict = _monthnYearDistrictModel.general!["Distrito"]!;
+      listDistrict.insert(0, "Distrito");
+
+      _loading = false;
+    } on GeoAnemiaException catch (e) {
+      ErrorUtilPopup.popUpError(e.toString());
+    }
+  }
+
   Future<void> getAllDownload() async {
     _loading = true;
     try {
-      final response = await GeoAnemiaServices.instance.getAllSurveys();
+      final response = await GeoAnemiaServices.instance.getAllDownload();
       _listDownload = response;
       _loading = false;
     } on GeoAnemiaException catch (e) {
@@ -34,20 +104,68 @@ class ListDownloadConnections {
     }
   }
 
-  Future<void> getSearchDate(String search) async {
-    _loading = true;
+  Future<void> getAllDownloadFilter() async {
+    _listDownloadPage.openDialogLoader();
+    final selected = selectedPeriod; // ej: "03-2025"
+    final parsed = parseMonthYear(selected);
+    if (parsed != null) {
+      selectMonth = parsed["month"].toString();
+      selectYear = parsed["year"].toString();
+    }
+    if (selectedPeriod == "Periodo (mm-aa)") {
+      selectMonth = "";
+      selectYear = "";
+    }
+    if (selectDistrict == "Distrito") {
+      selectDistrict = "";
+    }
     try {
-      /*final response = await GeoAnemiaServices.instance.getSearchCalendar(
-        search: search,
+      final response = await GeoAnemiaServices.instance.getAllDownloadFilter(
+        selectMonth,
+        selectYear,
+        selectDistrict,
       );
-      _listSurveys = response;*/
-      _searchDateController.clear();
-      _loading = false;
-      Get.find<ListDownloadController>().update();
+      _listDownload = response;
+      _listDownloadPage.closeDialogLoader();
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
+    } finally {
+      Get.find<ListDownloadController>().update();
+      _listDownloadPage.closeDialogLoader();
     }
   }
 
-  void tapDownload(int idDetailSurvey) {}
+  void tapDownload(String district, int month, int year) async {
+    _listDownloadPage.openDialogLoader();
+    rootExcel = await GeoAnemiaServices.instance.downloadExcelDistrictPeriod(
+      district,
+      month,
+      year,
+    );
+    _listDownloadPage.closeDialogLoader();
+    if (rootExcel == "null") {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error al descargar el archivo",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } else {
+      Get.snackbar(
+        "Descarga completada",
+        "El archivo se descargó exitosamente",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(seconds: 3),
+      );
+    }
+  }
 }

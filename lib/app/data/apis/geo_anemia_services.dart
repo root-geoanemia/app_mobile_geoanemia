@@ -10,6 +10,8 @@ import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
 import 'package:geo_anemia/app/data/models/detail_survey_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
+import 'package:geo_anemia/app/data/models/list_download_model.dart';
+import 'package:geo_anemia/app/data/models/month_year_district_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
@@ -295,7 +297,7 @@ class GeoAnemiaServices {
   Future<QuestionsFormModel> getAllQuestionsForm() async {
     try {
       final data = await _net.get(
-        url: '/api/survey/form/1/',
+        url: '/api/survey/form/1/first',
         token: "Bearer ${UserUtil.getToken()}",
       );
       return QuestionsFormModel.fromJson(data);
@@ -365,55 +367,6 @@ class GeoAnemiaServices {
   }
 
   //Download excel
-  /*Future<String> downloadExcel(int formId) async {
-    final Dio _dio = Dio();
-    try {
-      final url =
-          'http://54.83.104.38/api/survey/form-response/$formId/export-excel/';
-
-      // ✅ Definir directorio según plataforma
-      Directory directory;
-      if (Platform.isAndroid) {
-        directory = Directory(
-          '/storage/emulated/0/Download',
-        ); // Carpeta Descargas
-      } else {
-        directory = await getApplicationDocumentsDirectory(); // iOS
-      }
-
-      // ✅ Descargar archivo
-      final response = await _dio.get(
-        url,
-        options: Options(
-          responseType: ResponseType.bytes,
-          headers: {'Authorization': 'Bearer ${UserUtil.getToken()}'},
-        ),
-      );
-
-      final Uint8List fileBytes = Uint8List.fromList(response.data);
-
-      // ✅ Abrir diálogo para que el usuario elija dónde guardar
-      final params = SaveFileDialogParams(
-        data: fileBytes,
-        mimeTypesFilter: [
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        ],
-        fileName: "export-$formId.xlsx", // Nombre sugerido
-      );
-
-      final filePath = await FlutterFileDialog.saveFile(params: params);
-      return filePath ?? "null";
-    } catch (e) {
-      log('Error api downloadExcel $e');
-      if (e is GeoAnemiaException) {
-        rethrow;
-      } else {
-        throw GeoAnemiaException(e.toString(), 500);
-      }
-    }
-  }*/
-
-  //Download excel
   Future<String> downloadExcel(int formId) async {
     try {
       final fileBytes = await _net.downloadFile(
@@ -441,6 +394,39 @@ class GeoAnemiaServices {
     }
   }
 
+  //Download excel Por Distrito y Periodo
+  Future<String> downloadExcelDistrictPeriod(
+    String district,
+    int month,
+    int year,
+  ) async {
+    try {
+      final fileBytes = await _net.downloadFile(
+        url:
+            '/api/survey/form-response/export-excel-by-location/?district=$district&month=$month&year=$year',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+
+      final params = SaveFileDialogParams(
+        data: fileBytes,
+        mimeTypesFilter: [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ],
+        fileName: "export-$district-$month-$year.xlsx",
+      );
+
+      final filePath = await FlutterFileDialog.saveFile(params: params);
+      return filePath ?? "null";
+    } catch (e) {
+      log('Error api downloadExcelDistrictPeriod $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
   //Get All List Surveys
   Future<List<AllSurveysModel>> getAllSurveys() async {
     try {
@@ -453,6 +439,89 @@ class GeoAnemiaServices {
       );
     } catch (e) {
       log('Error api getAllSurveys $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All List Surveys
+  Future<List<AllSurveysModel>> getSearchDni(String search) async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form-response/my-responses/?search=$search',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<AllSurveysModel>.from(
+        data.map((x) => AllSurveysModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllSurveys $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Download
+  Future<MonthnYearDistrictModel> getPeriodDistrict() async {
+    try {
+      final data = await _net.get(
+        url: '/api/users/base/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return MonthnYearDistrictModel.fromJson(data);
+    } catch (e) {
+      log('Error api getPeriodDistrict $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Download
+  Future<List<ListDownloadModel>> getAllDownload() async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form-response/my-responses-by-location/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<ListDownloadModel>.from(
+        data.map((x) => ListDownloadModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllDownload $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All Download
+  Future<List<ListDownloadModel>> getAllDownloadFilter(
+    String month,
+    String year,
+    String district,
+  ) async {
+    try {
+      final data = await _net.get(
+        url:
+            '/api/survey/form-response/my-responses-by-location/?month=$month&year=$year&district=$district',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<ListDownloadModel>.from(
+        data.map((x) => ListDownloadModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllDownloadFilter $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {
