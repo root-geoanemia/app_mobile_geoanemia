@@ -28,10 +28,10 @@ class WelcomePage extends StatelessWidget {
                   child: Scaffold(
                     backgroundColor: MyColors.instance.white,
                     extendBody: true,
-                    appBar: const PreferredSize(
+                    /*appBar: const PreferredSize(
                       preferredSize: Size.fromHeight(65),
                       child: WelcomeAppbar(),
-                    ),
+                    ),*/
                     body: WelcomeBody(),
                     bottomNavigationBar: WelcomeBottom(),
                   ),

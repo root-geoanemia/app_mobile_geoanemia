@@ -11,6 +11,15 @@ class WelcomeController extends GetxController {
     _welcomeConnections = WelcomeConnections();
   }
 
+  @override
+  void onReady() {
+    super.onReady();
+
+    Future.delayed(const Duration(seconds: 1), () {
+      tapToMain();
+    });
+  }
+
   void tapToNewMain() {
     _welcomeConnections.goToNewMain();
     update();
