@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:geo_anemia/app/global_widgets/dropdown_widget.dart';
 import 'package:geo_anemia/app/modules/listdownload/widgets/list_download_detail_info.dart';
 import 'package:geo_anemia/app/modules/listdownload/widgets/list_download_filters.dart';
 import 'package:get/get.dart';
