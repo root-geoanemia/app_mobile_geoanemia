@@ -16,6 +16,7 @@ import 'package:geo_anemia/app/data/models/month_year_district_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
+import 'package:geo_anemia/app/data/models/total_download_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
@@ -520,6 +521,39 @@ class GeoAnemiaServices {
     }
   }
 
+  //Download excel Por Distrito y Periodo
+  Future<String> downloadExcelTotalDistrictPeriod(
+    String district,
+    String month,
+    String year,
+  ) async {
+    try {
+      final fileBytes = await _net.downloadFile(
+        url:
+            '/api/survey/form-response/export-excel-by-location/?district=$district&month=$month&year=$year',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+
+      final params = SaveFileDialogParams(
+        data: fileBytes,
+        mimeTypesFilter: [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ],
+        fileName: "export-$district-$month-$year.xlsx",
+      );
+
+      final filePath = await FlutterFileDialog.saveFile(params: params);
+      return filePath ?? "null";
+    } catch (e) {
+      log('Error api downloadExcelDistrictPeriod $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
   //Get All List Surveys
   Future<List<AllSurveysModel>> getAllSurveys() async {
     try {
@@ -540,7 +574,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Get All List Surveys
+  //Get Search Dni
   Future<List<AllSurveysModel>> getSearchDni(String search) async {
     try {
       final data = await _net.get(
@@ -560,7 +594,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Get All Download
+  //Get Period District
   Future<MonthnYearDistrictModel> getPeriodDistrict() async {
     try {
       final data = await _net.get(
@@ -570,6 +604,51 @@ class GeoAnemiaServices {
       return MonthnYearDistrictModel.fromJson(data);
     } catch (e) {
       log('Error api getPeriodDistrict $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get Download Total
+  Future<List<TotalDownloadModel>> getDownloadTotal() async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/form-response/total-responses-by-location/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<TotalDownloadModel>.from(
+        data.map((x) => TotalDownloadModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllDownload $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get Download Total Filter
+  Future<List<TotalDownloadModel>> getDownloadTotalFilter(
+    String month,
+    String year,
+    String district,
+  ) async {
+    try {
+      final data = await _net.get(
+        url:
+            '/api/survey/form-response/total-responses-by-location/?month=$month&year=$year&district=$district',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<TotalDownloadModel>.from(
+        data.map((x) => TotalDownloadModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllDownloadFilter $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {
@@ -598,7 +677,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Get All Download
+  //Get All Download Filter
   Future<List<ListDownloadModel>> getAllDownloadFilter(
     String month,
     String year,

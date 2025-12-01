@@ -17,6 +17,7 @@ class ListDownloadController extends GetxController {
   void onReady() async {
     super.onReady();
     await _getPeriodDistrict();
+    await _getDownloadTotal();
     await _getAllDownload();
   }
 
@@ -30,8 +31,18 @@ class ListDownloadController extends GetxController {
     update();
   }
 
+  Future<void> _getDownloadTotal() async {
+    await _listDownloadConnections.getDownloadTotal();
+    update();
+  }
+
   void tapDownload(String district, int month, int year) {
     _listDownloadConnections.tapDownload(district, month, year);
+    update();
+  }
+
+  void tapTotalDownload(String district, String month, String year) {
+    _listDownloadConnections.tapTotalDownload(district, month, year);
     update();
   }
 }
