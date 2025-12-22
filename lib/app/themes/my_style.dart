@@ -114,6 +114,13 @@ class MyStyles {
     fontFamily: 'ArchivoBlack',
   );
 
+  final TextStyle redEA132D_40W500 = TextStyle(
+    fontSize: 40.0,
+    color: MyColors.instance.redEA132D,
+    fontWeight: FontWeight.w500,
+    fontFamily: 'ArchivoBlack',
+  );
+
   final TextStyle redEA132D_40W700 = TextStyle(
     fontSize: 40.0,
     color: MyColors.instance.redEA132D,
@@ -224,6 +231,34 @@ class MyStyles {
     fontSize: 22.0,
     color: MyColors.instance.black,
     fontWeight: FontWeight.w700,
+  );
+
+  final TextStyle black_22W500 = TextStyle(
+    fontSize: 22.0,
+    color: MyColors.instance.black,
+    fontWeight: FontWeight.w500,
+    fontFamily: 'ArchivoBlack',
+  );
+
+  final TextStyle black_25W500 = TextStyle(
+    fontSize: 25.0,
+    color: MyColors.instance.black,
+    fontWeight: FontWeight.w500,
+    fontFamily: 'ArchivoBlack',
+  );
+
+  final TextStyle black_25W700 = TextStyle(
+    fontSize: 25.0,
+    color: MyColors.instance.black,
+    fontWeight: FontWeight.w700,
+    fontFamily: 'ArchivoBlack',
+  );
+
+  final TextStyle black_28W500 = TextStyle(
+    fontSize: 28.0,
+    color: MyColors.instance.black,
+    fontWeight: FontWeight.w500,
+    fontFamily: 'ArchivoBlack',
   );
 
   final TextStyle black_28W700 = TextStyle(

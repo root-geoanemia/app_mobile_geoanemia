@@ -23,20 +23,30 @@ class MainBody extends StatelessWidget {
                 padding: MyMargins.instance.marginHorizontal25Vertical20,
                 child: Align(
                   alignment: Alignment.topRight,
-                  child: InkWell(
-                    onTap: () {
-                      //controller.tapToSignOffDialog();
-                      controller.tapToWelcome();
-                    },
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(50),
-                        color: MyColors.instance.redEA132D,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        "Volver al inicio",
+                        style: MyStyles.instance.black_22W500,
                       ),
-                      child: Icon(Icons.close, size: 30),
-                    ),
+                      const SizedBox(width: 15),
+                      InkWell(
+                        onTap: () {
+                          //controller.tapToSignOffDialog();
+                          controller.tapToWelcome();
+                        },
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(50),
+                            color: MyColors.instance.redEA132D,
+                          ),
+                          child: Icon(Icons.close, size: 30),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -85,7 +95,7 @@ class MainBody extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            InkWell(
+                            /*InkWell(
                               onTap: () {
                                 controller.tapToWelcome();
                               },
@@ -94,24 +104,24 @@ class MainBody extends StatelessWidget {
                                 style: MyStyles.instance.redEA132D_45W500,
                               ),
                             ),
-                            const SizedBox(height: 5),
+                            const SizedBox(height: 5),*/
                             InkWell(
                               onTap: () {
                                 controller.tapToAllInfoVideos();
                               },
                               child: Text(
-                                "Videos",
-                                style: MyStyles.instance.redEA132D_45W500,
+                                "Conoce más sobre la anemia",
+                                style: MyStyles.instance.redEA132D_40W500,
                               ),
                             ),
-                            const SizedBox(height: 5),
+                            const SizedBox(height: 50),
                             InkWell(
                               onTap: () {
                                 controller.tapToCalendar();
                               },
                               child: Text(
-                                "Calendario",
-                                style: MyStyles.instance.redEA132D_45W500,
+                                "Calendario de Actividades",
+                                style: MyStyles.instance.redEA132D_40W500,
                               ),
                             ),
                             /* const SizedBox(height: 10),

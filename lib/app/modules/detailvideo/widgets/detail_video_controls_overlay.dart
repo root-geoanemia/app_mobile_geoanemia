@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:geo_anemia/app/modules/detailvideo/widgets/detail_video_fullscreen.dart';
+import 'package:get/get.dart';
 
 import 'package:video_player/video_player.dart';
 
@@ -92,6 +94,26 @@ class _VideosHomeControlsOverlayState
                 ),
               ),
             ),
+            /*Align(
+              alignment: Alignment.bottomRight,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 8, bottom: 8),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.fullscreen,
+                    color: Colors.white,
+                    size: 26,
+                  ),
+                  onPressed: () {
+                    Get.to(
+                      () => VideoFullScreenPage(
+                        videoController: widget.videoController,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),*/
           ],
         );
       },

@@ -14,7 +14,7 @@ class InfoVideosAppbar extends StatelessWidget {
             padding: MyMargins.instance.marginHorizontal25,
             child: Row(
               children: [
-                Text("Videos", style: MyStyles.instance.redEA132D_45W500),
+                Text("La Anemia", style: MyStyles.instance.redEA132D_45W500),
                 Spacer(),
                 InkWell(
                   onTap: () {
