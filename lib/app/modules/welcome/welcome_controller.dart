@@ -15,7 +15,7 @@ class WelcomeController extends GetxController {
   void onReady() {
     super.onReady();
 
-    Future.delayed(const Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 3), () {
       tapToMain();
     });
   }

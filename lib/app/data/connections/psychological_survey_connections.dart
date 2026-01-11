@@ -45,6 +45,11 @@ class PsychologicalSurveyConnections {
 
   String rootExcel = "";
 
+  List<Option> allHealthCenters = [];
+  List<Option> filteredHealthCenters = [];
+  int districtQuestionId = 1; // ID real de Distrito
+  int healthCenterQuestionId = 2; // ID real de Centro de Salud
+
   PsychologicalSurveyConnections() {
     _psychologicalSurveyPage = Get.find<PsychologicalSurveyPage>();
   }
@@ -414,6 +419,45 @@ class PsychologicalSurveyConnections {
         textControllers[id]?.text = '$months';
       }
     }
+  }
+
+  final Map<String, List<String>> districtHealthCenterMap = {
+    "Tiabaya": ["Centro Salud Tiabaya"],
+    "Yarabamba": ["Puesto de Salud Yarabamba"],
+    "Matarani": ["Centro de Salud Matarani"],
+    "Uchumayo": [
+      "Centro de Salud Cerro Verde",
+      "Centro de Salud Uchumayo",
+      "Centro de Salud Congata",
+    ],
+  };
+
+  void filterHealthCenters(String district) {
+    dropDownValues[healthCenterQuestionId] = null;
+    validationStates[healthCenterQuestionId] = false;
+    filteredHealthCenters = [];
+
+    if (district == "La Joya") {
+      filteredHealthCenters =
+          allHealthCenters.where((c) {
+            final name = c.optionText;
+            return name != "Centro Salud Tiabaya" &&
+                name != "Puesto de Salud Yarabamba" &&
+                name != "Centro de Salud Matarani" &&
+                name != "Centro de Salud Cerro Verde" &&
+                name != "Centro de Salud Uchumayo" &&
+                name != "Centro de Salud Congata";
+          }).toList();
+    } else {
+      final allowed = districtHealthCenterMap[district] ?? [];
+
+      filteredHealthCenters =
+          allHealthCenters
+              .where((c) => allowed.contains(c.optionText))
+              .toList();
+    }
+
+    Get.find<PsychologicalSurveyController>().update();
   }
 
   /*

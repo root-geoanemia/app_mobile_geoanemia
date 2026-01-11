@@ -41,16 +41,22 @@ class DetailVideoConnections {
         idDetailVideo: idDetailVideo,
       );
       _detailVideoModel = response;
-      await initVideos();
+
       _loadingData = false;
+      Get.find<DetailVideoController>().update();
+      await initVideos();
+
       _initializingVideos = false;
     } on GeoAnemiaException catch (e) {
+      _loadingData = false;
+      Get.find<DetailVideoController>().update();
       ErrorUtilPopup.popUpError(e.toString());
     }
   }
 
   Future<void> initVideos() async {
     _initializingVideos = true;
+    Get.find<DetailVideoController>().update();
     try {
       _controllerVideo = VideoPlayerController.networkUrl(
         Uri.parse(
@@ -64,6 +70,7 @@ class DetailVideoConnections {
       ErrorUtilPopup.popUpError("Error al cargar los videos: $e");
     }
     _initializingVideos = false;
+    Get.find<DetailVideoController>().update();
   }
 
   void disposeVideos() {

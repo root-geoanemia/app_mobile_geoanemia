@@ -15,6 +15,7 @@ class LoginPage extends StatelessWidget with DialogApi {
 
   @override
   Widget build(BuildContext context) {
+    final isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     return GetBuilder<LoginController>(
       builder:
           (_) => AnnotatedRegion<SystemUiOverlayStyle>(
@@ -37,7 +38,10 @@ class LoginPage extends StatelessWidget with DialogApi {
                         child: LoginAppbar(),
                       ),*/
                       body: SingleChildScrollView(
-                        physics: const AlwaysScrollableScrollPhysics(),
+                        physics:
+                            isKeyboardOpen
+                                ? const BouncingScrollPhysics()
+                                : const NeverScrollableScrollPhysics(),
                         controller: ScrollController(),
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,

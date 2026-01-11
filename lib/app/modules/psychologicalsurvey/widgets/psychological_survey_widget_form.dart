@@ -114,7 +114,7 @@ Widget psychologicalSurveyWidgetForm(
         isBackgroundColor: true,
         maxLength: question.sizeNumberType,
       );
-    case 'list':
+    /*case 'list':
       final int id = question.id!;
       final selectedValue =
           controller.psychologicalSurveyConnections.dropDownValues[id];
@@ -143,6 +143,97 @@ Widget psychologicalSurveyWidgetForm(
           onChanged: (value) {
             controller.psychologicalSurveyConnections.dropDownValues[id] =
                 value;
+          },
+        ),
+      );*/
+    case 'list':
+      final int id = question.id!;
+      final connections = controller.psychologicalSurveyConnections;
+
+      // 🔹 Distrito
+      if (id == connections.districtQuestionId) {
+        return ButtonTheme(
+          alignedDropdown: true,
+          padding: EdgeInsets.zero,
+          child: DrowpdownWidget(
+            textHint: question.questionText ?? "Distrito",
+            value: connections.dropDownValues[id],
+            items:
+                question.options!.map<DropdownMenuItem<String>>((option) {
+                  return DropdownMenuItem<String>(
+                    value: option.optionText,
+                    child: Text(
+                      option.optionText ?? '',
+                      style: MyStyles.instance.redEA132D_14W500,
+                    ),
+                  );
+                }).toList(),
+            onChanged: (value) {
+              if (value == null) return;
+              connections.dropDownValues[id] = value;
+
+              // 🔥 FILTRA CENTROS
+              connections.filterHealthCenters(value);
+            },
+          ),
+        );
+      }
+
+      // 🔹 Centro de Salud
+      if (id == connections.healthCenterQuestionId) {
+        // Guarda lista completa una sola vez
+        if (connections.allHealthCenters.isEmpty) {
+          connections.allHealthCenters = question.options!;
+        }
+
+        return ButtonTheme(
+          alignedDropdown: true,
+          padding: EdgeInsets.zero,
+          child: DrowpdownWidget(
+            textHint: question.questionText ?? "Centro de Salud",
+            value: connections.dropDownValues[id],
+            items:
+                connections.filteredHealthCenters.isEmpty
+                    ? []
+                    : connections.filteredHealthCenters
+                        .map<DropdownMenuItem<String>>((option) {
+                          return DropdownMenuItem<String>(
+                            value: option.optionText,
+                            child: Text(
+                              option.optionText ?? '',
+                              style: MyStyles.instance.redEA132D_14W500,
+                            ),
+                          );
+                        })
+                        .toList(),
+            onChanged: (value) {
+              connections.dropDownValues[id] = value;
+              connections.validationStates[id] = true;
+              controller.update();
+            },
+          ),
+        );
+      }
+
+      // 🔹 Otros dropdowns normales
+      return ButtonTheme(
+        alignedDropdown: true,
+        padding: EdgeInsets.zero,
+        child: DrowpdownWidget(
+          textHint: question.questionText ?? "list",
+          value: connections.dropDownValues[id],
+          items:
+              question.options!.map<DropdownMenuItem<String>>((option) {
+                return DropdownMenuItem<String>(
+                  value: option.optionText,
+                  child: Text(
+                    option.optionText ?? '',
+                    style: MyStyles.instance.redEA132D_14W500,
+                  ),
+                );
+              }).toList(),
+          onChanged: (value) {
+            connections.dropDownValues[id] = value;
           },
         ),
       );
