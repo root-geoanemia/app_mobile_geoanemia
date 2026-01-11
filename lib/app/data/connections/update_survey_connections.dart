@@ -49,6 +49,11 @@ class UpdateSurveyConnections {
 
   String rootExcel = "";
 
+  int districtQuestionId = 1;
+  int healthCenterQuestionId = 2;
+  List<Option> allHealthCenters = [];
+  List<Option> filteredHealthCenters = [];
+
   UpdateSurveyConnections() {
     _updateSurveyPage = Get.find<UpdateSurveyPage>();
   }
@@ -126,6 +131,7 @@ class UpdateSurveyConnections {
           }
         }
       }
+
       _loading = false;
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
@@ -213,7 +219,7 @@ class UpdateSurveyConnections {
   }
 
   void cancelSurvey() {
-    Get.until((route) => Get.currentRoute == AppRoutes.instance.main);
+    Get.until((route) => Get.currentRoute == AppRoutes.instance.listSurveys);
   }
 
   void goToCancel() {
@@ -401,35 +407,6 @@ class UpdateSurveyConnections {
     FocusScope.of(context).unfocus();
   }
 
-  /*List<Map<String, dynamic>> buildAnswers() {
-    final answers = <Map<String, dynamic>>[];
-    for (var question in _questionsFormModel.questions ?? []) {
-      final id = question.id!;
-      String? value;
-
-      switch (question.typeQuestion) {
-        case 'text':
-        case 'number':
-        case 'url':
-          value = textControllers[id]?.text.trim();
-          break;
-        case 'list':
-          value = dropDownValues[id];
-          break;
-        case 'date':
-          value = dateControllers[id]?.text.trim();
-          break;
-        default:
-          value = null;
-          break;
-      }
-
-      if (value != null && value.isNotEmpty) {
-        answers.add({'question_id': id, 'value': value});
-      }
-    }
-    return answers;
-  }*/
   List<Map<String, dynamic>> buildAnswers() {
     final answers = <Map<String, dynamic>>[];
 
@@ -491,5 +468,52 @@ class UpdateSurveyConnections {
         textControllers[id]?.text = '$months';
       }
     }
+  }
+
+  final Map<String, List<String>> districtHealthCenterMap = {
+    "Tiabaya": ["Centro Salud Tiabaya"],
+    "Yarabamba": ["Puesto de Salud Yarabamba"],
+    "Matarani": ["Centro de Salud Matarani"],
+    "Uchumayo": [
+      "Centro de Salud Cerro Verde",
+      "Centro de Salud Uchumayo",
+      "Centro de Salud Congata",
+    ],
+  };
+
+  void filterHealthCenters(String district, {bool fromInit = false}) {
+    // Aseguramos que exista la lista base
+    if (allHealthCenters.isEmpty) return;
+
+    // 🔹 Lógica especial: LA JOYA
+    if (district == "La Joya") {
+      filteredHealthCenters =
+          allHealthCenters.where((c) {
+            final name = c.optionText;
+            return name != "Centro Salud Tiabaya" &&
+                name != "Puesto de Salud Yarabamba" &&
+                name != "Centro de Salud Matarani" &&
+                name != "Centro de Salud Cerro Verde" &&
+                name != "Centro de Salud Uchumayo" &&
+                name != "Centro de Salud Congata";
+          }).toList();
+    } else {
+      final allowed = districtHealthCenterMap[district] ?? [];
+      filteredHealthCenters =
+          allHealthCenters
+              .where((c) => allowed.contains(c.optionText))
+              .toList();
+    }
+
+    final currentValue = dropDownValues[healthCenterQuestionId];
+
+    // 🔥 Si NO es init o el valor ya no existe → limpiar
+    if (!fromInit ||
+        !filteredHealthCenters.any((e) => e.optionText == currentValue)) {
+      dropDownValues[healthCenterQuestionId] = null;
+      validationStates[healthCenterQuestionId] = false;
+    }
+
+    Get.find<UpdateSurveyController>().update();
   }
 }

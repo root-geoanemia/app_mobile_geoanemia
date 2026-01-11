@@ -110,6 +110,77 @@ Widget updateSurveyWidgetForm(
       final selectedValue =
           controller.updateSurveyConnections.dropDownValues[id];
       final options = question.options ?? [];
+
+      final connections = controller.updateSurveyConnections;
+      if (id == connections.districtQuestionId) {
+        return ButtonTheme(
+          alignedDropdown: true,
+          padding: EdgeInsets.zero,
+          child: DrowpdownWidget(
+            textHint: question.questionText ?? "Distrito",
+            value: connections.dropDownValues[id],
+            items:
+                question.options!.map<DropdownMenuItem<String>>((option) {
+                  return DropdownMenuItem<String>(
+                    value: option.optionText,
+                    child: Text(
+                      option.optionText ?? '',
+                      style: MyStyles.instance.redEA132D_14W500,
+                    ),
+                  );
+                }).toList(),
+            onChanged: (value) {
+              if (value == null) return;
+              connections.dropDownValues[id] = value;
+              connections.filterHealthCenters(value);
+              controller.update();
+            },
+          ),
+        );
+      }
+
+      if (id == connections.healthCenterQuestionId) {
+        // Guarda lista completa una sola vez
+        if (connections.allHealthCenters.isEmpty) {
+          connections.allHealthCenters = question.options!;
+
+          final district =
+              connections.dropDownValues[connections.districtQuestionId];
+
+          if (district != null) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              connections.filterHealthCenters(district, fromInit: true);
+            });
+          }
+        }
+
+        return ButtonTheme(
+          alignedDropdown: true,
+          padding: EdgeInsets.zero,
+          child: DrowpdownWidget(
+            textHint: question.questionText ?? "Centro de Salud",
+            value: connections.dropDownValues[id],
+            items:
+                connections.filteredHealthCenters.map<DropdownMenuItem<String>>(
+                  (option) {
+                    return DropdownMenuItem<String>(
+                      value: option.optionText,
+                      child: Text(
+                        option.optionText ?? '',
+                        style: MyStyles.instance.redEA132D_14W500,
+                      ),
+                    );
+                  },
+                ).toList(),
+            onChanged: (value) {
+              connections.dropDownValues[id] = value;
+              connections.validationStates[id] = true;
+              controller.update();
+            },
+          ),
+        );
+      }
+
       return ButtonTheme(
         alignedDropdown: true,
         padding: EdgeInsets.zero,
