@@ -180,5 +180,15 @@ class AppPages {
       },
       binding: UpdateSurveyBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.infoRecipes,
+      page: () {
+        final irp = InfoRecipesPage();
+        Get.put<InfoRecipesPage>(irp);
+        return irp;
+      },
+      binding: InfoRecipesBinding(),
+    ),
   ];
 }

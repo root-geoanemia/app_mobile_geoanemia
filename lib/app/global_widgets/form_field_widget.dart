@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../util/exports.dart';
 
@@ -23,6 +24,7 @@ class FormFieldWidget extends StatefulWidget {
   final TextStyle? isTextStyleHint;
   final bool? isBackgroundColor;
   final void Function(String)? onSubmitted;
+  final List<TextInputFormatter>? inputFormatters;
 
   const FormFieldWidget({
     super.key,
@@ -46,6 +48,7 @@ class FormFieldWidget extends StatefulWidget {
     this.isTextStyleHint,
     this.isBackgroundColor,
     this.onSubmitted,
+    this.inputFormatters,
   });
 
   @override
@@ -124,6 +127,7 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
               ),
             ),
           ),
+          inputFormatters: widget.inputFormatters,
         )
         : TextFormField(
           style:
@@ -192,6 +196,7 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
               ),
             ),
           ),
+          inputFormatters: widget.inputFormatters,
         );
   }
 }

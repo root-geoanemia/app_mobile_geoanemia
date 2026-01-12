@@ -111,7 +111,7 @@ class MainBody extends StatelessWidget {
                               },
                               child: Text(
                                 "Conoce más sobre la anemia",
-                                style: MyStyles.instance.redEA132D_40W500,
+                                style: MyStyles.instance.redEA132D_30W500,
                               ),
                             ),
                             const SizedBox(height: 50),
@@ -121,7 +121,17 @@ class MainBody extends StatelessWidget {
                               },
                               child: Text(
                                 "Calendario de Actividades",
-                                style: MyStyles.instance.redEA132D_40W500,
+                                style: MyStyles.instance.redEA132D_30W500,
+                              ),
+                            ),
+                            const SizedBox(height: 50),
+                            InkWell(
+                              onTap: () {
+                                controller.tapToRecipes();
+                              },
+                              child: Text(
+                                "Recetas fáciles y deliciosas para prevenir la anemia ",
+                                style: MyStyles.instance.redEA132D_30W500,
                               ),
                             ),
                             /* const SizedBox(height: 10),

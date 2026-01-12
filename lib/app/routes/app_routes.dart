@@ -22,4 +22,5 @@ class AppRoutes {
   final detailSurvey = '/detailsurvey';
   final listDownload = '/listdownload';
   final updateSurvey = '/updatesurvey';
+  final infoRecipes = '/inforecipes';
 }

@@ -26,6 +26,11 @@ class MainController extends GetxController {
     update();
   }
 
+  void tapToRecipes() {
+    _mainConnections.goToRecipes();
+    update();
+  }
+
   void tapToProfile() {
     _mainConnections.goToProfile();
     update();

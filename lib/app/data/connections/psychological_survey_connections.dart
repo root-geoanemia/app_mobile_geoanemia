@@ -92,10 +92,20 @@ class PsychologicalSurveyConnections {
   }
 
   void validateField(int id, String value, {bool isRequired = true}) {
+    // IDs que requieren mínimo 2 letras
+    const minTwoLettersIds = [5, 6, 7];
+
     if (!isRequired) {
       validationStates[id] = true;
       return;
     }
+
+    // 🔹 Validación especial
+    if (minTwoLettersIds.contains(id)) {
+      validationStates[id] = value.trim().length >= 2;
+      return;
+    }
+
     validationStates[id] = value.trim().isNotEmpty;
   }
 
@@ -178,6 +188,27 @@ class PsychologicalSurveyConnections {
 
       switch (question.typeQuestion) {
         case 'text':
+          final value = textControllers[id]?.text.trim() ?? '';
+
+          // 🔹 Validación especial: mínimo 2 letras
+          if ([5, 6, 7].contains(id)) {
+            if (value.length < 2) {
+              isValidForm = false;
+              validationStates[id] = false;
+            } else {
+              validationStates[id] = true;
+            }
+            break;
+          }
+
+          // 🔹 Validación normal
+          if (value.isEmpty) {
+            isValidForm = false;
+            validationStates[id] = false;
+          } else {
+            validationStates[id] = true;
+          }
+          break;
         case 'number':
         case 'calculated':
         case 'url':

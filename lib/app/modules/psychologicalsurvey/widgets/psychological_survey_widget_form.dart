@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/global_widgets/dropdown_widget.dart';
 import 'package:geo_anemia/app/util/exports.dart';
@@ -13,6 +14,7 @@ Widget psychologicalSurveyWidgetForm(
 ) {
   switch (typeForm) {
     case 'text':
+      final bool onlyLetters = [5, 6, 7, 8, 9].contains(question.id);
       return (question.isShortText == false)
           ? FormFieldWidget(
             text: question.questionText ?? "text",
@@ -48,6 +50,14 @@ Widget psychologicalSurveyWidgetForm(
             isTextStyle: MyStyles.instance.redEA132D_14W500,
             isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
             isBackgroundColor: true,
+            inputFormatters:
+                onlyLetters
+                    ? [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]'),
+                      ),
+                    ]
+                    : null,
           )
           : FormFieldWidget(
             text: question.questionText ?? "text",
@@ -81,6 +91,14 @@ Widget psychologicalSurveyWidgetForm(
             isTextStyle: MyStyles.instance.redEA132D_14W500,
             isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
             isBackgroundColor: true,
+            inputFormatters:
+                onlyLetters
+                    ? [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]'),
+                      ),
+                    ]
+                    : null,
           );
     case 'number':
       return FormFieldWidget(

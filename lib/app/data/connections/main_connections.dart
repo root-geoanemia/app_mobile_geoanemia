@@ -26,6 +26,10 @@ class MainConnections {
     Get.toNamed(AppRoutes.instance.calendar);
   }
 
+  void goToRecipes() {
+    Get.toNamed(AppRoutes.instance.infoRecipes);
+  }
+
   void goToProfile() {
     Get.toNamed(AppRoutes.instance.profile);
   }
