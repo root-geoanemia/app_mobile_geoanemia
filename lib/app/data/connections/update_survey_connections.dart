@@ -162,10 +162,29 @@ class UpdateSurveyConnections {
   }
 
   void validateField(int id, String value, {bool isRequired = true}) {
+    const minTwoLettersIds = [5, 6, 7];
+
+    // ID que requiere mínimo 8 y máximo 9 dígitos
+    const phoneId = 4;
+
     if (!isRequired) {
       validationStates[id] = true;
       return;
     }
+
+    // 🔹 Validación especial
+    if (minTwoLettersIds.contains(id)) {
+      validationStates[id] = value.trim().length >= 2;
+      return;
+    }
+
+    // 🔹 Validación especial número (id 4)
+    if (id == phoneId) {
+      final length = value.trim().length;
+      validationStates[id] = length >= 8 && length <= 9;
+      return;
+    }
+
     validationStates[id] = value.trim().isNotEmpty;
   }
 
@@ -248,7 +267,49 @@ class UpdateSurveyConnections {
 
       switch (question.typeQuestion) {
         case 'text':
+          final value = textControllers[id]?.text.trim() ?? '';
+
+          // 🔹 Validación especial: mínimo 2 letras
+          if ([5, 6, 7].contains(id)) {
+            if (value.length < 2) {
+              isValidForm = false;
+              validationStates[id] = false;
+            } else {
+              validationStates[id] = true;
+            }
+            break;
+          }
+
+          // 🔹 Validación normal
+          if (value.isEmpty) {
+            isValidForm = false;
+            validationStates[id] = false;
+          } else {
+            validationStates[id] = true;
+          }
+          break;
         case 'number':
+          final value = textControllers[id]?.text.trim() ?? '';
+
+          // 🔹 Validación especial id 4
+          if (id == 4) {
+            if (value.length < 8 || value.length > 9) {
+              isValidForm = false;
+              validationStates[id] = false;
+            } else {
+              validationStates[id] = true;
+            }
+            break;
+          }
+
+          // 🔹 Validación normal
+          if (value.isEmpty) {
+            isValidForm = false;
+            validationStates[id] = false;
+          } else {
+            validationStates[id] = true;
+          }
+          break;
         case 'calculated':
         case 'url':
           final value = textControllers[id]?.text.trim() ?? '';

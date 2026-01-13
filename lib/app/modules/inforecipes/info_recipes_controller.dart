@@ -15,16 +15,15 @@ class InfoRecipesController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
-    //await _getAllInfoVideos();
   }
 
-  /*Future<void> _getAllInfoVideos() async {
-    await _infoVideosConnections.getAllInfoVideos();
+  void downloadPdf(int idPdf) {
+    _infoRecipesConnections.goToDownloadPdf(idPdf);
     update();
-  }*/
+  }
 
-  void tapToDetailVideo(int idDetailVideo) {
-    _infoRecipesConnections.goToDetailVideo(idDetailVideo);
+  void popImage(int idImage) {
+    _infoRecipesConnections.goToPopImage(idImage);
     update();
   }
 }

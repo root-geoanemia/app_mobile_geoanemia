@@ -5,6 +5,7 @@ class MyImages {
 
   static const String path = 'assets/images';
   static const String pathMenu = '$path/tabmenu';
+  static const String pathExtra = '$path/extra';
 
   //General
   final String logoGeoAnemia = '$path/logo-anemia.jpg';
@@ -49,4 +50,10 @@ class MyImages {
 
   // Menu
   final String profesorIcon = '$pathMenu/profesor.png';
+
+  //Extra
+  final String alimentos = '$path/alimentos.png';
+  final String porciones = '$path/porciones_anemia.png';
+  final String queAnemia = '$path/que_anemia.png';
+  final String trataAnemia = '$path/trata_anemia.png';
 }

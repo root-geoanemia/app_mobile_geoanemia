@@ -95,6 +95,9 @@ class PsychologicalSurveyConnections {
     // IDs que requieren mínimo 2 letras
     const minTwoLettersIds = [5, 6, 7];
 
+    // ID que requiere mínimo 8 y máximo 9 dígitos
+    const phoneId = 4;
+
     if (!isRequired) {
       validationStates[id] = true;
       return;
@@ -103,6 +106,13 @@ class PsychologicalSurveyConnections {
     // 🔹 Validación especial
     if (minTwoLettersIds.contains(id)) {
       validationStates[id] = value.trim().length >= 2;
+      return;
+    }
+
+    // 🔹 Validación especial número (id 4)
+    if (id == phoneId) {
+      final length = value.trim().length;
+      validationStates[id] = length >= 8 && length <= 9;
       return;
     }
 
@@ -210,6 +220,27 @@ class PsychologicalSurveyConnections {
           }
           break;
         case 'number':
+          final value = textControllers[id]?.text.trim() ?? '';
+
+          // 🔹 Validación especial id 4
+          if (id == 4) {
+            if (value.length < 8 || value.length > 9) {
+              isValidForm = false;
+              validationStates[id] = false;
+            } else {
+              validationStates[id] = true;
+            }
+            break;
+          }
+
+          // 🔹 Validación normal
+          if (value.isEmpty) {
+            isValidForm = false;
+            validationStates[id] = false;
+          } else {
+            validationStates[id] = true;
+          }
+          break;
         case 'calculated':
         case 'url':
           final value = textControllers[id]?.text.trim() ?? '';

@@ -130,7 +130,8 @@ Widget psychologicalSurveyWidgetForm(
         isTextStyle: MyStyles.instance.redEA132D_14W500,
         isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
         isBackgroundColor: true,
-        maxLength: question.sizeNumberType,
+        //maxLength: question.sizeNumberType,
+        maxLength: question.id == 4 ? 9 : question.sizeNumberType,
       );
     /*case 'list':
       final int id = question.id!;
