@@ -84,8 +84,8 @@ class DetailVideoBody extends StatelessWidget {
               Text(
                 controller.detailVideoConnections.detailVideoModel.title ?? "",
                 style: MyStyles.instance.black_18W700,
-                textAlign: TextAlign.start,
-                maxLines: 2,
+                textAlign: TextAlign.center,
+                maxLines: 3,
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 15),

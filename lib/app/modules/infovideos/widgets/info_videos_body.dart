@@ -133,8 +133,8 @@ class InfoVideosBody extends StatelessWidget {
                                           .title ??
                                       "",
                                   style: MyStyles.instance.black_18W700,
-                                  textAlign: TextAlign.start,
-                                  maxLines: 2,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ],
