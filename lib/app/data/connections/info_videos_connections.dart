@@ -27,6 +27,8 @@ class InfoVideosConnections {
     try {
       final response = await GeoAnemiaServices.instance.getAllInfoVideos();
       _listVideos = response;
+      _listVideos.sort((a, b) => a.created!.compareTo(b.created!));
+
       _loading = false;
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
