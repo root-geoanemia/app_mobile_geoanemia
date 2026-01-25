@@ -15,9 +15,14 @@ Widget psychologicalSurveyWidgetForm(
   switch (typeForm) {
     case 'text':
       final bool onlyLetters = [5, 6, 7, 8, 9].contains(question.id);
+      final bool isEnabled =
+          controller.psychologicalSurveyConnections.enabledStates[question
+              .id!] ??
+          true;
       return (question.isShortText == false)
           ? FormFieldWidget(
             text: question.questionText ?? "text",
+            readOnly: !isEnabled,
             onChanged: (value) {
               controller.psychologicalSurveyConnections.validateField(
                 question.id!,
@@ -46,7 +51,8 @@ Widget psychologicalSurveyWidgetForm(
             keyboardType: TextInputType.multiline,
             minLines: 1,
             maxLines: 5,
-            maxLength: question.sizeTextType,
+
+            maxLength: question.maxLength,
             isTextStyle: MyStyles.instance.redEA132D_14W500,
             isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
             isBackgroundColor: true,
@@ -61,6 +67,7 @@ Widget psychologicalSurveyWidgetForm(
           )
           : FormFieldWidget(
             text: question.questionText ?? "text",
+            readOnly: !isEnabled,
             onChanged: (value) {
               controller.psychologicalSurveyConnections.validateField(
                 question.id!,
@@ -87,7 +94,7 @@ Widget psychologicalSurveyWidgetForm(
                         .validationStates[question.id!] ??
                     true),
             keyboardType: TextInputType.text,
-            maxLength: question.sizeTextType,
+            maxLength: question.maxLength,
             isTextStyle: MyStyles.instance.redEA132D_14W500,
             isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
             isBackgroundColor: true,
@@ -101,8 +108,14 @@ Widget psychologicalSurveyWidgetForm(
                     : null,
           );
     case 'number':
+      final bool isEnabled =
+          controller.psychologicalSurveyConnections.enabledStates[question
+              .id!] ??
+          true;
+
       return FormFieldWidget(
         text: question.questionText ?? "number",
+        readOnly: !isEnabled,
         onChanged: (value) {
           controller.psychologicalSurveyConnections.validateField(
             question.id!,
@@ -131,40 +144,14 @@ Widget psychologicalSurveyWidgetForm(
         isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
         isBackgroundColor: true,
         //maxLength: question.sizeNumberType,
-        maxLength: question.id == 4 ? 9 : question.sizeNumberType,
+        maxLength:
+            question.id == 4
+                ? 9
+                : question.maxValue != null
+                ? question.maxValue!.length
+                : null,
       );
-    /*case 'list':
-      final int id = question.id!;
-      final selectedValue =
-          controller.psychologicalSurveyConnections.dropDownValues[id];
-      final options = question.options ?? [];
-      return ButtonTheme(
-        alignedDropdown: true,
-        padding: EdgeInsets.zero,
-        child: DrowpdownWidget(
-          textHint: question.questionText ?? "list",
-          /*DropdownButtonFormField<String>(
-          hint: Text(
-            question.questionText ?? "list",
-            style: MyStyles.instance.greyAEA0A2_14W700,
-          ), */
-          value: selectedValue,
-          items:
-              options.map<DropdownMenuItem<String>>((option) {
-                return DropdownMenuItem<String>(
-                  value: option.optionText,
-                  child: Text(
-                    option.optionText ?? '',
-                    style: MyStyles.instance.redEA132D_14W500,
-                  ),
-                );
-              }).toList(),
-          onChanged: (value) {
-            controller.psychologicalSurveyConnections.dropDownValues[id] =
-                value;
-          },
-        ),
-      );*/
+
     case 'list':
       final int id = question.id!;
       final connections = controller.psychologicalSurveyConnections;
@@ -228,6 +215,65 @@ Widget psychologicalSurveyWidgetForm(
             onChanged: (value) {
               connections.dropDownValues[id] = value;
               connections.validationStates[id] = true;
+              controller.update();
+            },
+          ),
+        );
+      }
+      if (id == connections.typeDocument) {
+        return ButtonTheme(
+          alignedDropdown: true,
+          padding: EdgeInsets.zero,
+          child: DrowpdownWidget(
+            textHint: question.questionText ?? "Tipo de documento",
+            value: connections.dropDownValues[id],
+            items:
+                question.options!.map<DropdownMenuItem<String>>((option) {
+                  return DropdownMenuItem<String>(
+                    value: option.optionText,
+                    child: Text(
+                      option.optionText ?? '',
+                      style: MyStyles.instance.redEA132D_14W500,
+                    ),
+                  );
+                }).toList(),
+            onChanged: (value) {
+              /*connections.dropDownValues[id] = value;
+              connections.enabledStates[4] = true;
+              if (connections.dropDownValues[id] == "DNI") {
+                connections.questionsFormModel.questions![4].maxLength = 8;
+              } else if (connections.dropDownValues[id] == "CE") {
+                connections.questionsFormModel.questions![4].maxLength = 9;
+              } else {
+                connections.questionsFormModel.questions![4].maxLength = 50;
+              }
+              controller.update();*/
+              if (value == null) return;
+              connections.dropDownValues[id] = value;
+              for (final q in connections.questionsFormModel.questions ?? []) {
+                if (q.dependsOnQuestion == id) {
+                  connections.enabledStates[q.id!] = value.isNotEmpty;
+
+                  if (value.isEmpty) {
+                    connections.textControllers[q.id!]?.clear();
+                    connections.validationStates[q.id!] = false;
+                  }
+                }
+              }
+              if (value == "DNI") {
+                final dependent = connections.questionsFormModel.questions!
+                    .firstWhere((q) => q.dependsOnQuestion == id);
+                dependent.maxLength = 8;
+              } else if (value == "CE") {
+                final dependent = connections.questionsFormModel.questions!
+                    .firstWhere((q) => q.dependsOnQuestion == id);
+                dependent.maxLength = 9;
+              } else {
+                final dependent = connections.questionsFormModel.questions!
+                    .firstWhere((q) => q.dependsOnQuestion == id);
+                dependent.maxLength = 50;
+              }
+
               controller.update();
             },
           ),
@@ -415,7 +461,7 @@ Widget psychologicalSurveyWidgetForm(
         isTextStyle: MyStyles.instance.redEA132D_14W500,
         isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
         isBackgroundColor: false,
-        maxLength: question.sizeNumberType,
+        maxLength: question.maxLength,
       );
     default:
       return SizedBox.shrink(); // Tipo no manejado

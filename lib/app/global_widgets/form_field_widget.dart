@@ -73,6 +73,7 @@ class _FormFieldWidgetState extends State<FormFieldWidget> {
           cursorColor: MyColors.instance.redEA132D,
           focusNode: widget.focusNode,
           keyboardType: widget.keyboardType,
+
           onFieldSubmitted: widget.onSubmitted,
           decoration: InputDecoration(
             contentPadding: MyMargins.instance.marginHorizontal20Vertical15,

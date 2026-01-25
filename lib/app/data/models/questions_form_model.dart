@@ -57,8 +57,16 @@ class Question {
   bool? isRequired;
   Category? category;
   String? typeQuestion;
-  int? sizeNumberType;
-  int? sizeTextType;
+  //int? sizeNumberType;
+  //int? sizeTextType;
+  int? minLength;
+  int? maxLength;
+  String? minValue;
+  String? maxValue;
+  dynamic regexValidation;
+  dynamic regexErrorMessage;
+  int? dependsOnQuestion;
+  dynamic visibleIfOption;
   bool? isShortText;
   bool? isInteger;
   dynamic isDecimal;
@@ -72,8 +80,14 @@ class Question {
     this.isRequired,
     this.category,
     this.typeQuestion,
-    this.sizeNumberType,
-    this.sizeTextType,
+    this.minLength,
+    this.maxLength,
+    this.minValue,
+    this.maxValue,
+    this.regexValidation,
+    this.regexErrorMessage,
+    this.dependsOnQuestion,
+    this.visibleIfOption,
     this.isShortText,
     this.isInteger,
     this.isDecimal,
@@ -88,8 +102,14 @@ class Question {
     isRequired: json["is_required"],
     category: categoryValues.map[json["category"]]!,
     typeQuestion: json["type_question"],
-    sizeNumberType: json["size_number_type"],
-    sizeTextType: json["size_text_type"],
+    minLength: json["min_length"],
+    maxLength: json["max_length"],
+    minValue: json["min_value"],
+    maxValue: json["max_value"],
+    regexValidation: json["regex_validation"],
+    regexErrorMessage: json["regex_error_message"],
+    dependsOnQuestion: json["depends_on_question"],
+    visibleIfOption: json["visible_if_option"],
     isShortText: json["is_short_text"],
     isInteger: json["is_integer"],
     isDecimal: json["is_decimal"],
@@ -109,8 +129,14 @@ class Question {
     "is_required": isRequired,
     "category": categoryValues.reverse[category],
     "type_question": typeQuestion,
-    "size_number_type": sizeNumberType,
-    "size_text_type": sizeTextType,
+    "min_length": minLength,
+    "max_length": maxLength,
+    "min_value": minValue,
+    "max_value": maxValue,
+    "regex_validation": regexValidation,
+    "regex_error_message": regexErrorMessage,
+    "depends_on_question": dependsOnQuestion,
+    "visible_if_option": visibleIfOption,
     "is_short_text": isShortText,
     "is_integer": isInteger,
     "is_decimal": isDecimal,

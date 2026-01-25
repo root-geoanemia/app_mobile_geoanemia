@@ -40,6 +40,7 @@ class UpdateSurveyConnections {
   final Map<int, bool> validationStates = {};
   final Map<int, TextEditingController> dateControllers = {};
   final Map<int, bool> calendarVisibility = {};
+  final Map<int, bool> enabledStates = {};
 
   final scrollController = ScrollController();
 
@@ -51,6 +52,7 @@ class UpdateSurveyConnections {
 
   int districtQuestionId = 1;
   int healthCenterQuestionId = 2;
+  int typeDocument = 50;
   List<Option> allHealthCenters = [];
   List<Option> filteredHealthCenters = [];
 
@@ -158,10 +160,12 @@ class UpdateSurveyConnections {
       if (!calendarVisibility.containsKey(id)) {
         calendarVisibility[id] = false;
       }
+
+      enabledStates[id] = question.dependsOnQuestion == null;
     }
   }
 
-  void validateField(int id, String value, {bool isRequired = true}) {
+  /*void validateField(int id, String value, {bool isRequired = true}) {
     const minTwoLettersIds = [5, 6, 7];
 
     // ID que requiere mínimo 8 y máximo 9 dígitos
@@ -186,6 +190,37 @@ class UpdateSurveyConnections {
     }
 
     validationStates[id] = value.trim().isNotEmpty;
+  }*/
+
+  void validateField(int id, String value, {bool isRequired = true}) {
+    // 🔹 Buscar la pregunta
+    final question = _questionsFormModel.questions!.firstWhere(
+      (q) => q.id == id,
+    );
+
+    // 🔹 Si no es obligatorio → válido
+    if (!isRequired) {
+      validationStates[id] = true;
+      Get.find<UpdateSurveyController>().update();
+      return;
+    }
+
+    // 🔹 Validación dinámica backend
+    if (question.minLength != null || question.maxLength != null) {
+      final len = value.trim().length;
+      final min = question.minLength ?? 0;
+      final max = question.maxLength ?? 9999;
+
+      validationStates[id] = len >= min && len <= max;
+
+      Get.find<UpdateSurveyController>().update();
+      return;
+    }
+
+    // 🔹 Validación por defecto
+    validationStates[id] = value.trim().isNotEmpty;
+
+    Get.find<UpdateSurveyController>().update();
   }
 
   void toggleCalendarVisibility(int id) {
@@ -257,7 +292,7 @@ class UpdateSurveyConnections {
     );
   }
 
-  void validAnswers() {
+  /*void validAnswers() {
     isValidForm = true; // Comenzamos asumiendo que todo está bien
     for (var question in _questionsFormModel.questions ?? []) {
       final id = question.id!;
@@ -345,6 +380,58 @@ class UpdateSurveyConnections {
         default:
           // Otros tipos si existen
           break;
+      }
+    }
+  }*/
+  void validAnswers() {
+    isValidForm = true;
+
+    for (var question in _questionsFormModel.questions ?? []) {
+      final id = question.id!;
+      final required = question.isRequired ?? false;
+
+      // 🔹 Si está deshabilitada por dependencia → inválida
+      if (enabledStates[id] == false) {
+        isValidForm = false;
+        validationStates[id] = false;
+        continue;
+      }
+
+      String value = '';
+
+      switch (question.typeQuestion) {
+        case 'text':
+        case 'number':
+        case 'url':
+          value = textControllers[id]?.text.trim() ?? '';
+          break;
+
+        case 'date':
+          value = dateControllers[id]?.text.trim() ?? '';
+          break;
+
+        case 'list':
+          value = dropDownValues[id] ?? '';
+          break;
+
+        case 'calculated':
+          value = textControllers[id]?.text.trim() ?? '';
+          break;
+      }
+
+      // ✅ VALIDACIÓN EXCLUSIVA PARA LIST
+      if (question.typeQuestion == 'list') {
+        validationStates[id] = !required || value.isNotEmpty;
+        if (!validationStates[id]!) {
+          isValidForm = false;
+        }
+        continue; // ⛔ no pasa a validateField
+      }
+      // 👇 UNA sola validación
+      validateField(id, value, isRequired: required);
+
+      if (validationStates[id] == false) {
+        isValidForm = false;
       }
     }
   }
