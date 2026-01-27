@@ -88,7 +88,7 @@ class UpdateSurveyConnections {
       final answers = _answersModel.answers ?? [];
       // Recorremos todas las respuestas y las asignamos
       for (var answer in answers) {
-        final id = answer.question;
+        final id = answer.questionId;
         final value = answer.value;
 
         if (id == null || value == null) continue;
@@ -144,6 +144,7 @@ class UpdateSurveyConnections {
 
   void initDynamicControllers(List<Question> questions) {
     for (var question in questions) {
+      if (question.id == null) continue;
       final id = question.id!;
       if (!textControllers.containsKey(id)) {
         textControllers[id] = TextEditingController();
@@ -480,6 +481,8 @@ class UpdateSurveyConnections {
           ),
         );
       } on GeoAnemiaException catch (e) {
+        debugPrint("Entró al catch");
+        debugPrint("Código error: ${e.code}");
         if (e.code != 400) {
           Get.dialog(
             barrierDismissible: false,
@@ -516,6 +519,21 @@ class UpdateSurveyConnections {
             ),
           );
         }
+      } catch (e) {
+        _updateSurveyPage.closeDialogLoader();
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "Ocurrió un error al enviar la encuesta",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+                Get.back();
+              },
+            ),
+          ),
+        );
       }
     }
   }
@@ -584,8 +602,8 @@ class UpdateSurveyConnections {
       final originalAnswer =
           _answersModel.answers
               ?.firstWhere(
-                (a) => a.question == id,
-                orElse: () => Answer(question: id, value: null),
+                (a) => a.questionId == id,
+                orElse: () => Answer(questionId: id, value: null),
               )
               .value;
 

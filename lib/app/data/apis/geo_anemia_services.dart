@@ -436,7 +436,9 @@ class GeoAnemiaServices {
             throw GeoAnemiaException(
               'Error en la pregunta $questionId: $errorMsg',
               400,
-              idQuestion: int.tryParse(questionId),
+              //idQuestion: int.tryParse(questionId),
+              idQuestion:
+                  questionId is int ? questionId : int.tryParse('$questionId'),
               questionError: errorMsg,
             );
           }

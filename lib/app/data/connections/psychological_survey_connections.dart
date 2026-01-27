@@ -142,7 +142,7 @@ class PsychologicalSurveyConnections {
     // 🔹 Si no es obligatorio → válido
     if (!isRequired) {
       validationStates[id] = true;
-      Get.find<UpdateSurveyController>().update();
+      Get.find<PsychologicalSurveyController>().update();
       return;
     }
 
@@ -154,7 +154,7 @@ class PsychologicalSurveyConnections {
 
       validationStates[id] = len >= min && len <= max;
 
-      Get.find<UpdateSurveyController>().update();
+      Get.find<PsychologicalSurveyController>().update();
       return;
     }
 
@@ -495,6 +495,20 @@ class PsychologicalSurveyConnections {
             ),
           );
         }
+      } catch (e) {
+        _psychologicalSurveyPage.closeDialogLoader();
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "Ocurrió un error al enviar la encuesta",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
       }
     }
   }

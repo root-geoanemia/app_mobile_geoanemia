@@ -130,7 +130,7 @@ Widget updateSurveyWidgetForm(
         isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
         isBackgroundColor: true,
         //maxLength: question.sizeNumberType,
-        maxLength: question.maxLength,
+        maxLength: question.maxValue,
       );
     case 'list':
       final int id = question.id!;
@@ -251,15 +251,15 @@ Widget updateSurveyWidgetForm(
               if (value == "DNI") {
                 final dependent = connections.questionsFormModel.questions!
                     .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxLength = 8;
+                dependent.maxValue = 8;
               } else if (value == "CE") {
                 final dependent = connections.questionsFormModel.questions!
                     .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxLength = 9;
+                dependent.maxValue = 9;
               } else {
                 final dependent = connections.questionsFormModel.questions!
                     .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxLength = 50;
+                dependent.maxValue = 50;
               }
 
               controller.update();

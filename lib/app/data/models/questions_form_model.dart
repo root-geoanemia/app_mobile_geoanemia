@@ -61,8 +61,8 @@ class Question {
   //int? sizeTextType;
   int? minLength;
   int? maxLength;
-  String? minValue;
-  String? maxValue;
+  int? minValue;
+  int? maxValue;
   dynamic regexValidation;
   dynamic regexErrorMessage;
   int? dependsOnQuestion;

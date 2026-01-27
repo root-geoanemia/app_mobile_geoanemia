@@ -68,7 +68,7 @@ class AnswersModel {
 
 class Answer {
   int? id;
-  int? question;
+  int? questionId;
   String? questionText;
   String? questionType;
   String? value;
@@ -77,7 +77,7 @@ class Answer {
 
   Answer({
     this.id,
-    this.question,
+    this.questionId,
     this.questionText,
     this.questionType,
     this.value,
@@ -87,7 +87,7 @@ class Answer {
 
   factory Answer.fromJson(Map<String, dynamic> json) => Answer(
     id: json["id"],
-    question: json["question"],
+    questionId: json["question_id"],
     questionText: json["question_text"],
     questionType: json["question_type"],
     value: json["value"],
@@ -98,7 +98,7 @@ class Answer {
 
   Map<String, dynamic> toJson() => {
     "id": id,
-    "question": question,
+    "question_id": questionId,
     "question_text": questionText,
     "question_type": questionType,
     "value": value,
