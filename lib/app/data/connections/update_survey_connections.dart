@@ -124,13 +124,23 @@ class UpdateSurveyConnections {
 
         // CALCULATED
 
-        if (answer.questionType == "date" &&
+        /*if (answer.questionType == "date" &&
             answer.questionText == "Fecha de Nacimiento") {
           for (int i = 0; i < _answersModel.answers!.length; i++) {
             if (_questionsFormModel.questions![i].id == 11) {
               _calculateAgeInMonths(DateTime.parse(answer.value!));
             }
           }
+        }*/
+        // DATE → Fecha de nacimiento
+        if (answer.questionType == "date" && answer.questionId == 10) {
+          final birthDate = DateTime.parse(answer.value!);
+
+          // llenar el campo fecha
+          dateControllers[10]?.text = answer.value!;
+
+          // ✅ calcular edad automáticamente
+          _calculateAgeInMonths(birthDate);
         }
       }
 
@@ -392,10 +402,14 @@ class UpdateSurveyConnections {
       final required = question.isRequired ?? false;
 
       // 🔹 Si está deshabilitada por dependencia → inválida
-      if (enabledStates[id] == false) {
+      /*if (enabledStates[id] == false) {
         isValidForm = false;
         validationStates[id] = false;
         continue;
+      }*/
+      if (enabledStates[id] == false) {
+        validationStates[id] = true; // se considera válida
+        continue; // se ignora completamente
       }
 
       String value = '';

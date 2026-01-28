@@ -333,10 +333,14 @@ class PsychologicalSurveyConnections {
       final required = question.isRequired ?? false;
 
       // 🔹 Si está deshabilitada por dependencia → inválida
-      if (enabledStates[id] == false) {
+      /*if (enabledStates[id] == false) {
         isValidForm = false;
         validationStates[id] = false;
         continue;
+      }*/
+      if (enabledStates[id] == false) {
+        validationStates[id] = true; // se considera válida
+        continue; // se ignora completamente
       }
 
       String value = '';
