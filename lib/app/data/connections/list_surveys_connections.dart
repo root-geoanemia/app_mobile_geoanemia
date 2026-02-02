@@ -83,6 +83,10 @@ class ListSurveysConnections {
   }
 
   void goToUpdateSurvey(int idSurvey) {
-    Get.toNamed(AppRoutes.instance.updateSurvey, arguments: idSurvey);
+    Get.toNamed(AppRoutes.instance.updateSurvey, arguments: idSurvey)?.then((
+      value,
+    ) {
+      Get.find<ListSurveyController>().onReady();
+    });
   }
 }

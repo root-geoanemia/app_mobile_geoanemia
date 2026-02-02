@@ -108,6 +108,7 @@ class ListDownloadConnections {
       _loading = false;
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
+      //Get.back();
     }
   }
 
