@@ -380,7 +380,15 @@ Widget psychologicalSurveyWidgetForm(
       final urlController =
           controller.psychologicalSurveyConnections.textControllers[id]!;
 
-      return FutureBuilder(
+      // Disparamos la lógica de ubicación si el campo de texto está vacío.
+      // El controlador se actualizará solo y la vista reflejará el cambio al instante.
+      if (urlController.text.isEmpty) {
+        controller.psychologicalSurveyConnections.fetchLocationAndUpdate(
+          urlController,
+        );
+      }
+
+      /*return FutureBuilder(
         future:
             controller.psychologicalSurveyConnections
                 .getCurrentCoordinatesOnce(),
@@ -437,6 +445,39 @@ Widget psychologicalSurveyWidgetForm(
             return const CircularProgressIndicator();
           }
         },
+      );*/
+      return TextField(
+        style: MyStyles.instance.redEA132D_14W500,
+        controller: urlController,
+        readOnly:
+            true, // Lo mantienes en solo lectura para que no lo editen manualmente
+        textAlign: TextAlign.start,
+        cursorColor: MyColors.instance.redEA132D,
+        decoration: InputDecoration(
+          counterText: "",
+          contentPadding: MyMargins.instance.marginHorizontal20Vertical15,
+          filled: true,
+          isDense: true,
+          fillColor: MyColors.instance.greyD9D9D9,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8.0),
+            borderSide: BorderSide(
+              color: MyColors.instance.redEA132D,
+              width: 1.0,
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8.0),
+            borderSide: BorderSide(
+              color: MyColors.instance.redEA132D,
+              width: 1.0,
+            ),
+          ),
+          focusColor: MyColors.instance.redEA132D,
+          hintText: question.questionText ?? "Ubicación",
+          hintStyle: MyStyles.instance.greyAEA0A2_14W700,
+          errorStyle: MyStyles.instance.redEA132D_18W600,
+        ),
       );
     case 'calculated':
       return FormFieldWidget(

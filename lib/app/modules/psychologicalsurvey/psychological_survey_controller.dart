@@ -18,6 +18,13 @@ class PsychologicalSurveyController extends GetxController {
   void onReady() async {
     super.onReady();
     await _getAllQuestionsForm();
+    //dialogTurnOnLocation();
+  }
+
+  @override
+  void onClose() {
+    _psychologicalSurveyConnections.disposeConnections();
+    super.onClose();
   }
 
   Future<void> _getAllQuestionsForm() async {
@@ -42,6 +49,11 @@ class PsychologicalSurveyController extends GetxController {
 
   void tapToCancel() {
     _psychologicalSurveyConnections.goToCancel();
+    update();
+  }
+
+  void dialogTurnOnLocation() {
+    _psychologicalSurveyConnections.dialogTurnOnLocation();
     update();
   }
 }

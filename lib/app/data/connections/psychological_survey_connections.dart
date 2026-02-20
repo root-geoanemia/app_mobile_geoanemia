@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
@@ -51,6 +53,8 @@ class PsychologicalSurveyConnections {
   int districtQuestionId = 1; // ID real de Distrito
   int healthCenterQuestionId = 2; // ID real de Centro de Salud
   int typeDocument = 50;
+
+  StreamSubscription<ServiceStatus>? _gpsStreamSubscription;
 
   PsychologicalSurveyConnections() {
     _psychologicalSurveyPage = Get.find<PsychologicalSurveyPage>();
@@ -183,7 +187,7 @@ class PsychologicalSurveyConnections {
     }
   }
 
-  Future<String> getCurrentCoordinatesOnce() {
+  /*Future<String> getCurrentCoordinatesOnce() {
     _coordinatesFuture ??= getCurrentCoordinates();
     return _coordinatesFuture!;
   }
@@ -211,6 +215,61 @@ class PsychologicalSurveyConnections {
     );
 
     return '${position.latitude},${position.longitude}';
+  }*/
+  Future<void> fetchLocationAndUpdate(
+    TextEditingController urlController,
+  ) async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+    if (!serviceEnabled) {
+      dialogTurnOnLocation();
+      urlController.text = 'Esperando a que actives el GPS...';
+
+      // Escucha si el usuario prende el GPS
+      _gpsStreamSubscription ??= Geolocator.getServiceStatusStream().listen((
+        ServiceStatus status,
+      ) {
+        if (status == ServiceStatus.enabled) {
+          _gpsStreamSubscription?.cancel();
+          _gpsStreamSubscription = null;
+          fetchLocationAndUpdate(urlController);
+        }
+      });
+      return;
+    }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        urlController.text = 'Permiso denegado';
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      urlController.text = 'https://www.google.com/maps';
+      return;
+    }
+
+    urlController.text = 'Obteniendo coordenadas...';
+
+    Position position = await Geolocator.getCurrentPosition(
+      locationSettings: LocationSettings(accuracy: LocationAccuracy.best),
+    );
+
+    urlController.text =
+        'https://www.google.com/maps?q=${position.latitude},${position.longitude}';
+  }
+
+  void disposeConnections() {
+    // 1. Apagamos el escuchador del GPS
+    _gpsStreamSubscription?.cancel();
+
+    // 2. Liberamos la memoria de todos los controladores de texto y focos
+    textControllers.forEach((key, controller) => controller.dispose());
+    dateControllers.forEach((key, controller) => controller.dispose());
+    focusNodes.forEach((key, node) => node.dispose());
   }
 
   void cancelSurvey() {
@@ -638,65 +697,19 @@ class PsychologicalSurveyConnections {
     Get.find<PsychologicalSurveyController>().update();
   }
 
-  /*
-  void onShareXFileFromAssets(BuildContext context) async {
-    final box = context.findRenderObject() as RenderBox?;
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
-    try {
-      final data = await rootBundle.load(rootExcel);
-      final buffer = data.buffer;
-      final shareResult = await SharePlus.instance.share(
-        ShareParams(
-          files: [
-            XFile.fromData(
-              buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-              name: 'flutter_logo.png',
-              mimeType: 'image/png',
-            ),
-          ],
-          sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
-          downloadFallbackEnabled: true,
+  void dialogTurnOnLocation() {
+    Get.dialog(
+      barrierDismissible: false,
+      Center(
+        child: MessageInfo(
+          text:
+              "No te olvides de encender tu GPS para que podamos registrar tu ubicación en la encuesta.",
+          button: MyImages.instance.buttonOk,
+          onTap: () {
+            Get.back();
+          },
         ),
-      );
-      scaffoldMessenger.showSnackBar(getResultSnackBar(shareResult));
-    } catch (e) {
-      log("Error: $e");
-      scaffoldMessenger.showSnackBar(SnackBar(content: Text('Error: $e')));
-    }
-  }
-
-  Future<void> shareDownloadedFile(String filePath) async {
-    try {
-      final file = File(filePath);
-
-      if (await file.exists()) {
-        await Share.shareXFiles([
-          XFile(
-            file.path,
-            name: 'export.xlsx',
-            mimeType:
-                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-          ),
-        ], text: 'Aquí tienes el archivo exportado.');
-      } else {
-        print('El archivo no existe en la ruta: $filePath');
-      }
-    } catch (e) {
-      print('Error al compartir: $e');
-    }
-  }
-
-  SnackBar getResultSnackBar(ShareResult result) {
-    return SnackBar(
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text("Share result: ${result.status}"),
-          if (result.status == ShareResultStatus.success)
-            Text("Shared to: ${result.raw}"),
-        ],
       ),
     );
-  }*/
+  }
 }
