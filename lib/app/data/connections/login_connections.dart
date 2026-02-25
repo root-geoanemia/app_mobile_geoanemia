@@ -75,7 +75,8 @@ class LoginConnections {
       );
       refresh = setLogin.refresh!;
       token = setLogin.access!;
-      typeAccess = setLogin.userType!;
+      //typeAccess = setLogin.userType!;
+      typeAccess = "ADMIN";
       await Prefs.setString(AppHelpers.instance.tokenKeyPrefs, token);
       _nameController.text = "";
       _passwordController.text = "";

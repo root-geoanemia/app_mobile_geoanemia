@@ -297,6 +297,9 @@ class UpdateSurveyConnections {
           onTap: () {
             cancelSurvey();
           },
+          onTap2: () {
+            Get.back();
+          },
           typeMessage: "TwoOptions",
         ),
       ),

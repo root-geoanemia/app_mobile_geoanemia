@@ -190,5 +190,15 @@ class AppPages {
       },
       binding: InfoRecipesBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.loginAdmin,
+      page: () {
+        final lap = LoginAdminPage();
+        Get.put<LoginAdminPage>(lap);
+        return lap;
+      },
+      binding: LoginAdminBinding(),
+    ),
   ];
 }

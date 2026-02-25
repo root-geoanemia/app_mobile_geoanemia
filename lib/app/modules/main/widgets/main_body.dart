@@ -90,21 +90,48 @@ class MainBody extends StatelessWidget {
                             ),
                           ],
                         )
+                        : (controller.mainConnections.typeAccess == "ADMIN")
+                        ? Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                controller.tapToUploadFiles();
+                              },
+                              child: Text(
+                                "Subir archivos",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            InkWell(
+                              onTap: () {
+                                controller.tapEraseAllAnswers();
+                              },
+                              child: Text(
+                                "Borrar todas las respuestas",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            InkWell(
+                              onTap: () {
+                                controller.tapDownloadTemplate();
+                              },
+                              child: Text(
+                                "Descargar plantilla de archivos",
+                                style: MyStyles.instance.redEA132D_25W700,
+                              ),
+                            ),
+                          ],
+                        )
                         : Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            /*InkWell(
-                              onTap: () {
-                                controller.tapToWelcome();
-                              },
-                              child: Text(
-                                "Inicio",
-                                style: MyStyles.instance.redEA132D_45W500,
-                              ),
-                            ),
-                            const SizedBox(height: 5),*/
                             InkWell(
                               onTap: () {
                                 controller.tapToAllInfoVideos();
@@ -134,16 +161,6 @@ class MainBody extends StatelessWidget {
                                 style: MyStyles.instance.redEA132D_30W500,
                               ),
                             ),
-                            /* const SizedBox(height: 10),
-                    InkWell(
-                      onTap: () {
-                        controller.tapToSignOffDialog();
-                      },
-                      child: Text(
-                        "Cerrar Sesión",
-                        style: MyStyles.instance.redEA132D_45W500,
-                      ),
-                    ),*/
                           ],
                         ),
               ),

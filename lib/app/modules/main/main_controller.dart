@@ -60,4 +60,19 @@ class MainController extends GetxController {
     _mainConnections.tapSignOff();
     update();
   }
+
+  void tapToUploadFiles() {
+    _mainConnections.goToUploadFiles();
+    update();
+  }
+
+  void tapEraseAllAnswers() {
+    _mainConnections.tapEraseAllAnswers();
+    update();
+  }
+
+  void tapDownloadTemplate() {
+    _mainConnections.tapDownloadTemplate();
+    update();
+  }
 }

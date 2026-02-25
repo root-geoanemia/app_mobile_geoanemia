@@ -12,6 +12,8 @@ class MessageInfo extends StatelessWidget {
   final bool? isButtonSvg;
   final void Function() onTap;
   final void Function()? onTap2;
+  final String? messageOne;
+  final String? messageTwo;
   const MessageInfo({
     this.text,
     this.button,
@@ -20,6 +22,8 @@ class MessageInfo extends StatelessWidget {
     this.isButtonSvg,
     required this.onTap,
     this.onTap2,
+    this.messageOne = "Sí, estoy seguro de cancelar la encuesta.",
+    this.messageTwo = "No, deseo continuar con la encuesta.",
     super.key,
   });
 
@@ -78,17 +82,19 @@ class MessageInfo extends StatelessWidget {
                       children: [
                         ButtonWidget(
                           onTap: onTap,
-                          text: "Sí, estoy seguro de cancelar la encuesta.",
+                          text: messageOne,
                           isRed: true,
                           isTextStyle: true,
                           textStyle: MyStyles.instance.white_14W500,
                         ),
                         const SizedBox(height: 15),
                         ButtonWidget(
-                          onTap: () {
-                            Get.back();
-                          },
-                          text: "No, deseo continuar con la encuesta.",
+                          onTap:
+                              onTap2 ??
+                              () {
+                                Get.back();
+                              },
+                          text: messageTwo,
                           isTextStyle: true,
                           textStyle: MyStyles.instance.redEA132D_14W500,
                         ),

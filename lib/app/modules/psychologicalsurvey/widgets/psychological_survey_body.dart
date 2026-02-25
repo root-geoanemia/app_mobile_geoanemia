@@ -39,34 +39,48 @@ class PsychologicalSurveyBody extends StatelessWidget {
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
+                              final question =
+                                  controller
+                                      .psychologicalSurveyConnections
+                                      .questionsFormModel
+                                      .questions![index];
+                              final bool isUrl = question.typeQuestion == 'url';
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  (controller
-                                          .psychologicalSurveyConnections
-                                          .questionsFormModel
-                                          .questions![index]
-                                          .isRequired!)
-                                      ? Text(
-                                        "${controller.psychologicalSurveyConnections.questionsFormModel.questions![index].questionText}"
-                                        " *",
-                                        style:
-                                            MyStyles.instance.redEA132D_18W500,
-                                        textAlign: TextAlign.center,
-                                      )
-                                      : Text(
-                                        controller
+                                  Visibility(
+                                    visible: !isUrl,
+                                    child:
+                                        (controller
                                                 .psychologicalSurveyConnections
                                                 .questionsFormModel
                                                 .questions![index]
-                                                .questionText ??
-                                            "-",
-                                        style:
-                                            MyStyles.instance.redEA132D_18W500,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                  const SizedBox(height: 10),
+                                                .isRequired!)
+                                            ? Text(
+                                              "${controller.psychologicalSurveyConnections.questionsFormModel.questions![index].questionText}"
+                                              " *",
+                                              style:
+                                                  MyStyles
+                                                      .instance
+                                                      .redEA132D_18W500,
+                                              textAlign: TextAlign.center,
+                                            )
+                                            : Text(
+                                              controller
+                                                      .psychologicalSurveyConnections
+                                                      .questionsFormModel
+                                                      .questions![index]
+                                                      .questionText ??
+                                                  "-",
+                                              style:
+                                                  MyStyles
+                                                      .instance
+                                                      .redEA132D_18W500,
+                                              textAlign: TextAlign.center,
+                                            ),
+                                  ),
+                                  if (!isUrl) const SizedBox(height: 10),
                                   psychologicalSurveyWidgetForm(
                                     controller
                                         .psychologicalSurveyConnections
@@ -80,7 +94,7 @@ class PsychologicalSurveyBody extends StatelessWidget {
                                         .questionsFormModel
                                         .questions![index],
                                   ),
-                                  const SizedBox(height: 10),
+                                  if (!isUrl) const SizedBox(height: 10),
                                 ],
                               );
                             },
