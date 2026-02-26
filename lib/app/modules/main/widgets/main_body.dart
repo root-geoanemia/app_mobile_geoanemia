@@ -121,7 +121,7 @@ class MainBody extends StatelessWidget {
                                 controller.tapDownloadTemplate();
                               },
                               child: Text(
-                                "Descargar plantilla de archivos",
+                                "Descargar plantilla de formulario",
                                 style: MyStyles.instance.redEA132D_25W700,
                               ),
                             ),

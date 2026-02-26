@@ -223,7 +223,8 @@ class PsychologicalSurveyConnections {
 
     if (!serviceEnabled) {
       dialogTurnOnLocation();
-      urlController.text = 'Esperando a que actives el GPS...';
+      //urlController.text = 'Esperando a que actives el GPS...';
+      urlController.text = '';
 
       // Escucha si el usuario prende el GPS
       _gpsStreamSubscription ??= Geolocator.getServiceStatusStream().listen((
