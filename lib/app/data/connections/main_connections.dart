@@ -57,7 +57,7 @@ class MainConnections {
   //Metodos Admin
 
   void goToUploadFiles() {
-    Get.toNamed(AppRoutes.instance.phychologicalSurvival);
+    Get.toNamed(AppRoutes.instance.uploadFiles);
   }
 
   void tapEraseAllAnswers() {
@@ -95,7 +95,7 @@ class MainConnections {
       //Future backendCall = GeoAnemiaServices.instance.getAllInfoVideos();
       Future backendCall = Future.delayed(
         const Duration(seconds: 3),
-        () => throw Exception("Simulated backend error"),
+        //() => throw Exception("Simulated backend error"),
       );
       while (progress.value < 0.9) {
         await Future.delayed(const Duration(milliseconds: 200));

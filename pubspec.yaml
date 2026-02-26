@@ -64,6 +64,10 @@ dependencies:
   flutter_file_dialog: ^3.0.2
   #Url Launcher https://pub.dev/packages/url_launcher
   url_launcher: ^6.3.2
+  #Data Table 2 https://pub.dev/packages/data_table_2
+  data_table_2: ^2.7.2
+  #https://pub.dev/packages/file_picker
+  file_picker: ^10.3.10
 
 dev_dependencies:
   flutter_test:

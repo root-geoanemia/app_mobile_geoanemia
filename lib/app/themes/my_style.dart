@@ -26,6 +26,12 @@ class MyStyles {
     fontWeight: FontWeight.w500,
   );
 
+  final TextStyle redEA132D_14W700 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.redEA132D,
+    fontWeight: FontWeight.w700,
+  );
+
   final TextStyle red8C5C5C_14W500 = TextStyle(
     fontSize: 14.0,
     color: MyColors.instance.red8C5C5C,
@@ -335,5 +341,22 @@ class MyStyles {
     color: Colors.black54,
     fontSize: 14,
     fontWeight: FontWeight.normal,
+  );
+
+  //Blue
+  final TextStyle blueLink_14W500 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.blueLink,
+    fontWeight: FontWeight.w500,
+    decoration: TextDecoration.underline,
+    decorationColor: MyColors.instance.blueLink,
+    decorationThickness: 1.5,
+  );
+
+  // Green
+  final TextStyle greenSuccess_14W700 = TextStyle(
+    fontSize: 14.0,
+    color: MyColors.instance.greenSuccess,
+    fontWeight: FontWeight.w700,
   );
 }

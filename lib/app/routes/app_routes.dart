@@ -24,4 +24,5 @@ class AppRoutes {
   final updateSurvey = '/updatesurvey';
   final infoRecipes = '/inforecipes';
   final loginAdmin = '/loginadmin';
+  final uploadFiles = '/uploadfiles';
 }

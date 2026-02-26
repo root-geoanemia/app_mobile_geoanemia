@@ -200,5 +200,15 @@ class AppPages {
       },
       binding: LoginAdminBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.uploadFiles,
+      page: () {
+        final ufp = UploadFilesPage();
+        Get.put<UploadFilesPage>(ufp);
+        return ufp;
+      },
+      binding: UploadFilesBinding(),
+    ),
   ];
 }

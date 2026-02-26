@@ -721,4 +721,9 @@ class GeoAnemiaServices {
       }
     }
   }
+
+  //Upload File
+  Future<String> uploadFile(int idFile) async {
+    return "success";
+  }
 }

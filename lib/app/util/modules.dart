@@ -86,3 +86,7 @@ export 'package:geo_anemia/app/modules/inforecipes/info_recipes_page.dart';
 export 'package:geo_anemia/app/modules/loginadmin/login_admin_binding.dart';
 export 'package:geo_anemia/app/modules/loginadmin/login_admin_controller.dart';
 export 'package:geo_anemia/app/modules/loginadmin/login_admin_page.dart';
+
+export 'package:geo_anemia/app/modules/uploadfiles/upload_files_binding.dart';
+export 'package:geo_anemia/app/modules/uploadfiles/upload_files_controller.dart';
+export 'package:geo_anemia/app/modules/uploadfiles/upload_files_page.dart';
