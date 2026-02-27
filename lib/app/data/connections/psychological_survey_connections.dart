@@ -54,6 +54,8 @@ class PsychologicalSurveyConnections {
   int healthCenterQuestionId = 2; // ID real de Centro de Salud
   int typeDocument = 50;
 
+  bool _hasShownLocationDialog = false;
+
   StreamSubscription<ServiceStatus>? _gpsStreamSubscription;
 
   PsychologicalSurveyConnections() {
@@ -222,7 +224,11 @@ class PsychologicalSurveyConnections {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
     if (!serviceEnabled) {
-      dialogTurnOnLocation();
+      if (!_hasShownLocationDialog) {
+        dialogTurnOnLocation();
+        _hasShownLocationDialog = true;
+      }
+
       //urlController.text = 'Esperando a que actives el GPS...';
       urlController.text = '';
 
