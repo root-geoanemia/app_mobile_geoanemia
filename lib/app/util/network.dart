@@ -98,6 +98,130 @@ class NetworkUtil {
     }
   }
 
+  Future<dynamic> postWithDocument({
+    String url = '',
+    dynamic map,
+    String? token,
+    Encoding? encoding,
+    bool showPrint = true,
+  }) async {
+    if (!await _checkInternetConnection()) {
+      throw Exception(['NOT_INTERNET_EXCEPTION']);
+    }
+
+    // 1. Blindaje del Token (Asegurarnos de que tenga "Bearer")
+    String validToken = token ?? '';
+    if (validToken.isNotEmpty &&
+        !validToken.toLowerCase().startsWith('bearer') &&
+        !validToken.toLowerCase().startsWith('jwt')) {
+      validToken = 'Bearer $validToken';
+    }
+
+    final data = map is FormData ? map : FormData.fromMap(map ?? {});
+
+    if (showPrint) {
+      logger.d("URL POST: ${AppConfig.instance.networkUrl}$url");
+      final buffer = StringBuffer();
+      buffer.writeln("🧾 BODY (FormData):");
+      for (var field in data.fields) {
+        buffer.writeln("  ${field.key}: ${field.value}");
+      }
+      for (var fileEntry in data.files) {
+        final fileName = fileEntry.value.filename;
+        buffer.writeln("  ${fileEntry.key}: [FILE: $fileName]");
+      }
+      logger.d(buffer.toString());
+    }
+
+    // 2. Instanciamos un Dio limpio SOLO para esta petición,
+    // heredando tu URL base pero sin los interceptores problemáticos.
+    final cleanDio = Dio(BaseOptions(baseUrl: AppConfig.instance.networkUrl));
+
+    try {
+      final response = await cleanDio.post(
+        url,
+        data: data,
+        options: Options(
+          headers: {
+            if (validToken.isNotEmpty) "Authorization": validToken,
+            // Dejamos que Dio arme el Content-Type y el Boundary automáticamente
+          },
+        ),
+      );
+
+      logger.d("Response [${response.statusCode}]: ${response.data}");
+      return response.data;
+    } on DioException catch (e) {
+      logger.d("🔥 Estatus del servidor: ${e.response?.statusCode}");
+      logger.d("🔥 Mensaje del backend: ${e.response?.data}");
+      rethrow;
+    }
+  }
+
+  /*Future<dynamic> postWithDocument({
+    String url = '',
+    dynamic map, // <-- cambia el tipo a dynamic, no Map<String, dynamic>
+    String? token,
+    Encoding? encoding,
+    bool showPrint = true,
+  }) async {
+    if (!await _checkInternetConnection()) {
+      throw Exception(['NOT_INTERNET_EXCEPTION']);
+    }
+
+    if (token != null) {
+      _dio.options.headers.addAll({"Authorization": token});
+    } else {
+      _dio.options.headers.remove("Authorization");
+    }
+
+    // ⚠️ No fuerces el contentType a JSON, deja que Dio lo decida
+    // _dio.options.contentType = Headers.jsonContentType;
+
+    logger.d("URL POST: ${AppConfig.instance.networkUrl}$url");
+    logger.d("Headers: ${_dio.options.headers}");
+    final data = map is FormData ? map : FormData.fromMap(map ?? {});
+    if (showPrint) {
+      final buffer = StringBuffer();
+      buffer.writeln("🧾 BODY (FormData):");
+
+      // Campos simples
+      for (var field in data.fields) {
+        buffer.writeln("  ${field.key}: ${field.value}");
+      }
+
+      // Archivos
+      for (var fileEntry in data.files) {
+        final fileName = fileEntry.value.filename;
+        buffer.writeln("  ${fileEntry.key}: [FILE: $fileName]");
+      }
+
+      logger.d(buffer.toString());
+    }
+
+    try {
+      // Si ya te llega un FormData (para archivos), lo usas directamente.
+      // Si es un mapa normal, lo conviertes en FormData.
+      final data = map is FormData ? map : FormData.fromMap(map ?? {});
+
+      final response = await _dio.post(
+        url,
+        data: data,
+        options: Options(
+          method: 'POST',
+          responseType: ResponseType.json,
+          // Dio detectará automáticamente el content-type correcto
+        ),
+      );
+
+      logger.d("Response [${response.statusCode}]: ${response.data}");
+      return response.data;
+    } on DioException catch (e) {
+      logger.d("EL ERROR Dio Exception : $e");
+      rethrow;
+    }
+  }*/
+
   Future<dynamic> get({
     String url = '',
     Map<String, String>? parameters,

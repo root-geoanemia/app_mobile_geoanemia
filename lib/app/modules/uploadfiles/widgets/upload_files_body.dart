@@ -151,7 +151,7 @@ class UploadFilesBody extends StatelessWidget {
                                     const SizedBox(width: 8),
                                     Flexible(
                                       child: Text(
-                                        'archivo_correcto${index}.csv',
+                                        'archivo_correcto$index.csv',
                                         style:
                                             MyStyles.instance.blueLink_14W500,
                                         softWrap: true,
@@ -245,7 +245,7 @@ class UploadFilesBody extends StatelessWidget {
                                             const SizedBox(width: 8),
                                             Flexible(
                                               child: Text(
-                                                'archivo_erroneo${index}.csv',
+                                                'archivo_erroneo$index.csv',
                                                 style:
                                                     MyStyles
                                                         .instance

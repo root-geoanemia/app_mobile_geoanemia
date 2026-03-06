@@ -136,14 +136,15 @@ class MainConnections {
 
   void tapDownloadTemplate() async {
     _mainPage.openDialogLoader();
-    rootExcel = await GeoAnemiaServices.instance.downloadExcel(218);
+    rootExcel = await GeoAnemiaServices.instance.downloadTemplateExcel();
     _mainPage.closeDialogLoader();
     if (rootExcel == "null") {
       Get.dialog(
         barrierDismissible: false,
         Center(
           child: MessageInfo(
-            text: "Ocurrió un error al descargar el archivo",
+            text:
+                "Ocurrió un error al descargar la plantilla, inténtelo de nuevo",
             button: MyImages.instance.buttonBack,
             onTap: () {
               Get.back();

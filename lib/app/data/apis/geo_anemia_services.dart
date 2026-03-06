@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' as dio;
 
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:geo_anemia/app/data/models/all_information_model.dart';
@@ -17,7 +18,9 @@ import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
 import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
 import 'package:geo_anemia/app/data/models/total_download_model.dart';
+import 'package:geo_anemia/app/data/models/upload_file_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
+import 'package:http_parser/http_parser.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geo_anemia/app/util/user_util.dart';
@@ -722,8 +725,56 @@ class GeoAnemiaServices {
     }
   }
 
-  //Upload File
-  Future<String> uploadFile(int idFile) async {
-    return "success";
+  //UploadFile
+  Future<UploadFileModel> uploadFile({required File file}) async {
+    // 1. Obtenemos el nombre exacto del archivo con su extensión original (.csv, .xlsx, .pdf, etc.)
+    String fileName = file.path.split("/").last;
+
+    // ELIMINAMOS LA REGLA QUE FORZABA EL .xlsx
+
+    // 2. Leemos los bytes físicos para evitar el error de archivo vacío de Android
+    final fileBytes = await file.readAsBytes();
+
+    // 3. Armamos el FormData
+    final formData = dio.FormData.fromMap({
+      "file": dio.MultipartFile.fromBytes(fileBytes, filename: fileName),
+    });
+
+    // 4. Se lo pasamos a tu NetworkUtil (que ya tiene el Dio limpio y el Bearer Token)
+    final res = await _net.postWithDocument(
+      url: '/api/survey/form/1/import/',
+      token: UserUtil.getToken(),
+      map: formData,
+    );
+
+    return UploadFileModel.fromJson(res);
+  }
+
+  //Download excel
+  Future<String> downloadTemplateExcel() async {
+    try {
+      final fileBytes = await _net.downloadFile(
+        url: '/api/survey/form/1/export-template/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+
+      final params = SaveFileDialogParams(
+        data: fileBytes,
+        mimeTypesFilter: [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ],
+        fileName: "template-excel.xlsx",
+      );
+
+      final filePath = await FlutterFileDialog.saveFile(params: params);
+      return filePath ?? "null";
+    } catch (e) {
+      log('Error api downloadTemplateExcel $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
   }
 }
