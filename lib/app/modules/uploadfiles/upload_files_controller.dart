@@ -15,6 +15,12 @@ class UploadFilesController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
+    await _listFilesDownloads();
+  }
+
+  Future<void> _listFilesDownloads() async {
+    await uploadFilesConnections.listFilesDownloads();
+    update();
   }
 
   void uploadFiles() {
@@ -22,8 +28,8 @@ class UploadFilesController extends GetxController {
     update();
   }
 
-  void downloadFile() {
-    uploadFilesConnections.downloadFile();
+  void downloadFile(String urlFile) {
+    uploadFilesConnections.downloadFile(urlFile);
     update();
   }
 }

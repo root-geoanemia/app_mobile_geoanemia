@@ -13,6 +13,7 @@ import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
 import 'package:geo_anemia/app/data/models/detail_survey_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
 import 'package:geo_anemia/app/data/models/list_download_model.dart';
+import 'package:geo_anemia/app/data/models/list_files_download_model.dart';
 import 'package:geo_anemia/app/data/models/month_year_district_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
@@ -770,6 +771,26 @@ class GeoAnemiaServices {
       return filePath ?? "null";
     } catch (e) {
       log('Error api downloadTemplateExcel $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get List Files Downloads
+  Future<List<ListFilesDownloadsModel>> getListFilesDownloads() async {
+    try {
+      final data = await _net.get(
+        url: '/api/survey/imports/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<ListFilesDownloadsModel>.from(
+        data.map((x) => ListFilesDownloadsModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getListFilesDownloads $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

@@ -1,13 +1,19 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
+import 'package:geo_anemia/app/data/models/list_files_download_model.dart';
 import 'package:geo_anemia/app/data/models/upload_file_model.dart';
+import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
+import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 
 class UploadFilesConnections {
   late final UploadFilesPage _uploadFilesPage;
@@ -27,15 +33,30 @@ class UploadFilesConnections {
   bool _isFile = false;
   bool get isFile => _isFile;
 
+  List<ListFilesDownloadsModel> listFilesDownloadsModel =
+      <ListFilesDownloadsModel>[];
+
   UploadFileModel uploadFileModel = UploadFileModel();
 
   UploadFilesConnections() {
     _uploadFilesPage = Get.find<UploadFilesPage>();
   }
 
-  void downloadFile() async {
+  Future<void> listFilesDownloads() async {
     _uploadFilesPage.openDialogLoader();
-    rootExcel = await GeoAnemiaServices.instance.downloadExcel(218);
+    try {
+      final response = await GeoAnemiaServices.instance.getListFilesDownloads();
+      listFilesDownloadsModel = response;
+    } on GeoAnemiaException catch (e) {
+      ErrorUtilPopup.popUpError(e.toString());
+    } finally {
+      _uploadFilesPage.closeDialogLoader();
+    }
+  }
+
+  /*void downloadFile(String urlFile) async {
+    _uploadFilesPage.openDialogLoader();
+    //rootExcel = await GeoAnemiaServices.instance.downloadExcel(idFile);
     _uploadFilesPage.closeDialogLoader();
     if (rootExcel == "null") {
       Get.dialog(
@@ -59,6 +80,87 @@ class UploadFilesConnections {
         colorText: MyColors.instance.white,
         margin: const EdgeInsets.all(10),
         duration: const Duration(seconds: 3),
+      );
+    }
+  }*/
+
+  void downloadFile(String urlFile) async {
+    _uploadFilesPage.openDialogLoader();
+
+    try {
+      // 1. Extraemos el nombre y extensión desde la URL
+      String fileName = urlFile.split('/').last;
+      bool isCsv = fileName.toLowerCase().endsWith('.csv');
+
+      // 2. Descargamos los bytes del archivo (usando Dio directo ya que es una URL absoluta de media)
+      final response = await Dio().get(
+        urlFile,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      final Uint8List fileBytes = response.data;
+
+      // 3. Preparamos los parámetros del diálogo de guardado
+      final params = SaveFileDialogParams(
+        data: fileBytes,
+        // Filtramos el MIME type dinámicamente según sea CSV o Excel
+        mimeTypesFilter: [
+          isCsv
+              ? "text/csv"
+              : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ],
+        fileName: fileName,
+      );
+
+      // 4. Abrimos el diálogo nativo para guardar
+      final filePath = await FlutterFileDialog.saveFile(params: params);
+
+      // Cerramos el loader en cuanto el usuario termine (o cancele) el diálogo
+      _uploadFilesPage.closeDialogLoader();
+
+      // 5. Validamos el resultado
+      if (filePath == null || filePath == "null") {
+        // El usuario canceló el cuadro de diálogo
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "Descarga cancelada o no se guardó el archivo",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
+      } else {
+        // Guardado exitoso
+        Get.snackbar(
+          "Descarga completada",
+          "El archivo se descargó exitosamente",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor:
+              MyColors.instance.redEA132D, // O puedes usar un color verde aquí
+          colorText: MyColors.instance.white,
+          margin: const EdgeInsets.all(10),
+          duration: const Duration(seconds: 3),
+        );
+      }
+    } catch (e) {
+      // Manejo de errores (red, lectura de bytes, etc.)
+      _uploadFilesPage.closeDialogLoader();
+      print("Error al descargar el archivo: $e");
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error al descargar el archivo",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
       );
     }
   }
