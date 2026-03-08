@@ -15,11 +15,15 @@ class UploadFilesController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
-    await _listFilesDownloads();
+    _listFilesDownloads(showLoader: true);
   }
 
-  Future<void> _listFilesDownloads() async {
-    await uploadFilesConnections.listFilesDownloads();
+  Future<void> refreshData() async {
+    await _listFilesDownloads(showLoader: false);
+  }
+
+  Future<void> _listFilesDownloads({bool showLoader = true}) async {
+    await uploadFilesConnections.listFilesDownloads(showLoader: showLoader);
     update();
   }
 

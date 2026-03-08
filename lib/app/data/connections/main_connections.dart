@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
+import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
 import 'package:geo_anemia/app/global_widgets/message_info_loading.dart';
 import 'package:geo_anemia/app/modules/main/widgets/main_sign_off.dart';
@@ -92,24 +93,20 @@ class MainConnections {
 
     try {
       // Simular progreso mientras backend responde
-      //Future backendCall = GeoAnemiaServices.instance.getAllInfoVideos();
-      Future backendCall = Future.delayed(
+
+      Future backendCall = GeoAnemiaServices.instance.deleteAllResponseForms();
+      /*Future backendCall = Future.delayed(
         const Duration(seconds: 3),
         //() => throw Exception("Simulated backend error"),
-      );
+      );*/
       while (progress.value < 0.9) {
         await Future.delayed(const Duration(milliseconds: 200));
         progress.value += 0.08;
       }
-
       await backendCall;
-
       progress.value = 1.0;
-
       await Future.delayed(const Duration(milliseconds: 500));
-
       Get.back();
-
       Get.snackbar(
         "Éxito",
         "Todas las respuestas fueron eliminadas correctamente",
@@ -121,7 +118,6 @@ class MainConnections {
       );
     } catch (e) {
       Get.back();
-
       Get.snackbar(
         "Error",
         "Ocurrió un problema al borrar las respuestas, inténtelo de nuevo",
@@ -134,7 +130,7 @@ class MainConnections {
     }
   }
 
-  void tapDownloadTemplate() async {
+  /*void tapDownloadTemplate() async {
     _mainPage.openDialogLoader();
     rootExcel = await GeoAnemiaServices.instance.downloadTemplateExcel();
     _mainPage.closeDialogLoader();
@@ -161,6 +157,76 @@ class MainConnections {
         colorText: MyColors.instance.white,
         margin: const EdgeInsets.all(10),
         duration: const Duration(seconds: 3),
+      );
+    }
+  }*/
+  void tapDownloadTemplate() async {
+    _mainPage.openDialogLoader();
+
+    try {
+      rootExcel = await GeoAnemiaServices.instance.downloadTemplateExcel();
+
+      // 3. ¡La petición terminó! Cerramos el loader inmediatamente.
+      _mainPage.closeDialogLoader();
+
+      // 4. Evaluamos si se guardó el archivo o si el usuario canceló
+      if (rootExcel == "null") {
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              // Sugerencia: Actualicé un poco el texto porque el "null"
+              // suele significar que el usuario canceló la ventana de guardado.
+              text: "No se seleccionó ninguna ruta o se canceló la descarga",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
+      } else {
+        Get.snackbar(
+          "Descarga completada",
+          "La plantilla se descargó exitosamente",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: MyColors.instance.redEA132D,
+          colorText: MyColors.instance.white,
+          margin: const EdgeInsets.all(10),
+          duration: const Duration(seconds: 3),
+        );
+      }
+    } on GeoAnemiaException catch (e) {
+      // 5. Error controlado (falla en red, backend, etc): Cerramos el loader primero
+      _mainPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: e.toString(), // Muestra el mensaje de error real
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } catch (e) {
+      // 6. Paracaídas de emergencia: Cerramos loader para errores no previstos
+      _mainPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error inesperado al descargar la plantilla.",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
       );
     }
   }

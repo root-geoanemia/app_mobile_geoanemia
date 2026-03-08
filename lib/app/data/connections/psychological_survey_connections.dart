@@ -491,7 +491,7 @@ class PsychologicalSurveyConnections {
                 Get.back();
                 cancelSurvey();
               },
-              onTap2: () async {
+              /*onTap2: () async {
                 _psychologicalSurveyPage.openDialogLoader(
                   colorLoader: ColorLoader.red,
                 );
@@ -527,11 +527,65 @@ class PsychologicalSurveyConnections {
                   //Sirve para regresar al menú principal
                   cancelSurvey();
                 }
+              },*/
+              onTap2: () async {
+                try {
+                  _psychologicalSurveyPage.openDialogLoader(
+                    colorLoader: ColorLoader.red,
+                  );
+                  rootExcel = await GeoAnemiaServices.instance.downloadExcel(
+                    _responseSurveyForm.id!,
+                  );
+
+                  _psychologicalSurveyPage.closeDialogLoader();
+
+                  if (rootExcel == "null") {
+                    Get.dialog(
+                      barrierDismissible: false,
+                      Center(
+                        child: MessageInfo(
+                          text: "Ocurrió un error al descargar el archivo",
+                          button: MyImages.instance.buttonBack,
+                          onTap: () {
+                            Get.back();
+                          },
+                        ),
+                      ),
+                    );
+                  } else {
+                    Get.back();
+                    Get.snackbar(
+                      "Descarga completada",
+                      "El archivo se descargó exitosamente",
+                      snackPosition: SnackPosition.BOTTOM,
+                      backgroundColor: MyColors.instance.redEA132D,
+                      colorText: MyColors.instance.white,
+                      margin: const EdgeInsets.all(10),
+                      duration: const Duration(seconds: 3),
+                    );
+                    cancelSurvey();
+                  }
+                } on GeoAnemiaException catch (e) {
+                  _psychologicalSurveyPage.closeDialogLoader();
+                  Get.dialog(
+                    barrierDismissible: false,
+                    Center(
+                      child: MessageInfo(
+                        text: e.toString(),
+                        button: MyImages.instance.buttonBack,
+                        onTap: () {
+                          Get.back();
+                        },
+                      ),
+                    ),
+                  );
+                }
               },
             ),
           ),
         );
       } on GeoAnemiaException catch (e) {
+        _psychologicalSurveyPage.closeDialogLoader();
         if (e.code != 400) {
           Get.dialog(
             barrierDismissible: false,
@@ -541,7 +595,7 @@ class PsychologicalSurveyConnections {
                 button: MyImages.instance.buttonBack,
                 onTap: () {
                   Get.back();
-                  Get.back();
+                  //Get.back();
                 },
               ),
             ),
@@ -562,7 +616,7 @@ class PsychologicalSurveyConnections {
                 button: MyImages.instance.buttonBack,
                 onTap: () {
                   Get.back();
-                  Get.back();
+                  //Get.back();
                 },
               ),
             ),
@@ -721,5 +775,37 @@ class PsychologicalSurveyConnections {
         ),
       ),
     );
+  }
+
+  void evaluateDocumentTypeDependency(String value) {
+    for (final q in _questionsFormModel.questions ?? []) {
+      if (q.dependsOnQuestion == typeDocument) {
+        // 1. Habilita o deshabilita el input
+        enabledStates[q.id!] = value.isNotEmpty;
+
+        // 2. Si se vació, limpiamos el campo
+        if (value.isEmpty) {
+          textControllers[q.id!]?.clear();
+          validationStates[q.id!] = false;
+        }
+      }
+    }
+
+    // 3. Configuramos el tamaño máximo (8 para DNI, 9 para CE)
+    try {
+      final dependent = _questionsFormModel.questions!.firstWhere(
+        (q) => q.dependsOnQuestion == typeDocument,
+      );
+
+      if (value == "DNI") {
+        dependent.maxValue = 8;
+      } else if (value == "CE") {
+        dependent.maxValue = 9;
+      } else {
+        dependent.maxValue = 50;
+      }
+    } catch (e) {
+      // Ignorar si no encuentra la pregunta dependiente
+    }
   }
 }

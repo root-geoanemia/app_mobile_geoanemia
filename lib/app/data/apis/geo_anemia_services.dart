@@ -17,6 +17,7 @@ import 'package:geo_anemia/app/data/models/list_files_download_model.dart';
 import 'package:geo_anemia/app/data/models/month_year_district_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
+import 'package:geo_anemia/app/data/models/response_message_model.dart';
 import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
 import 'package:geo_anemia/app/data/models/total_download_model.dart';
 import 'package:geo_anemia/app/data/models/upload_file_model.dart';
@@ -33,7 +34,7 @@ class GeoAnemiaServices {
 
   final NetworkUtil _net = NetworkUtil();
 
-  //Me
+  //Me No se utilza ahora
   Future<String> getMe() async {
     try {
       final data = await _net.get(url: '/api/users/me/');
@@ -88,7 +89,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Register
+  //Register No se utilza ahora
   Future<LoginModel> setSignUp({
     required String name,
     required String email,
@@ -110,7 +111,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Get 1 Information
+  //Get 1 Information No se utilza ahora
   Future<String> getInformation({required String idInformation}) async {
     try {
       final data = await _net.get(url: '/api/information/$idInformation/');
@@ -126,7 +127,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Get All Information
+  //Get All Information No se utilza ahora
   Future<List<AllInformationModel>> getAllInformation() async {
     try {
       final data = await _net.get(
@@ -147,7 +148,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Create Information
+  //Create Information No se utilza ahora
   Future<LoginModel> setCreateInfo({
     required String title,
     required String description,
@@ -178,7 +179,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Actualizar Information
+  //Actualizar Information No se utilza ahora
   Future<LoginModel> updateInfo({
     String? title,
     String? description,
@@ -212,7 +213,7 @@ class GeoAnemiaServices {
     }
   }
 
-  //Delete Information
+  //Delete Information No se utilza ahora
   Future<LoginModel> deleteInfo() async {
     try {
       final data = await _net.delete(url: '/api/information/2/');
@@ -551,7 +552,7 @@ class GeoAnemiaServices {
       final filePath = await FlutterFileDialog.saveFile(params: params);
       return filePath ?? "null";
     } catch (e) {
-      log('Error api downloadExcelDistrictPeriod $e');
+      log('Error api downloadExcelTotalDistrictPeriod $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {
@@ -727,7 +728,7 @@ class GeoAnemiaServices {
   }
 
   //UploadFile
-  Future<UploadFileModel> uploadFile({required File file}) async {
+  /*Future<UploadFileModel> uploadFile({required File file}) async {
     // 1. Obtenemos el nombre exacto del archivo con su extensión original (.csv, .xlsx, .pdf, etc.)
     String fileName = file.path.split("/").last;
 
@@ -749,6 +750,35 @@ class GeoAnemiaServices {
     );
 
     return UploadFileModel.fromJson(res);
+  }*/
+  Future<UploadFileModel> uploadFile({required File file}) async {
+    try {
+      // 1. Obtenemos el nombre y los bytes
+      String fileName = file.path.split("/").last;
+      final fileBytes = await file.readAsBytes();
+
+      // 2. Armamos el FormData
+      final formData = dio.FormData.fromMap({
+        "file": dio.MultipartFile.fromBytes(fileBytes, filename: fileName),
+      });
+
+      // 3. Petición a red
+      final res = await _net.postWithDocument(
+        url: '/api/survey/form/1/import/',
+        token: UserUtil.getToken(),
+        map: formData,
+      );
+
+      return UploadFileModel.fromJson(res);
+    } catch (e) {
+      log('Error api uploadFile $e');
+      // 4. Mantenemos el estándar de tu arquitectura
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
   }
 
   //Download excel
@@ -791,6 +821,38 @@ class GeoAnemiaServices {
       );
     } catch (e) {
       log('Error api getListFilesDownloads $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Delete Response Form
+  Future<ResponseMessageModel> deleteResponseForm({required int idForm}) async {
+    try {
+      final data = await _net.delete(url: '/api/survey/form-response/$idForm/');
+      return ResponseMessageModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteResponseForm $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Delete All Response Forms
+  Future<ResponseMessageModel> deleteAllResponseForms() async {
+    try {
+      final data = await _net.delete(
+        url: '/api/survey/form-response/delete-all-mine/',
+      );
+      return ResponseMessageModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteAllResponseForms $e');
       if (e is GeoAnemiaException) {
         rethrow;
       } else {

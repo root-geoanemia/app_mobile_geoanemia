@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -25,7 +26,7 @@ class UploadFilesConnections {
   String rootExcel = "";
 
   double _sizeKbs = 0;
-  final int maxSizeKbs = 1048576;
+  final int maxSizeKbs = 20240;
   File? fileDocument;
 
   bool _isValidDocument = false;
@@ -42,47 +43,17 @@ class UploadFilesConnections {
     _uploadFilesPage = Get.find<UploadFilesPage>();
   }
 
-  Future<void> listFilesDownloads() async {
-    _uploadFilesPage.openDialogLoader();
+  Future<void> listFilesDownloads({bool showLoader = true}) async {
+    if (showLoader) _uploadFilesPage.openDialogLoader();
     try {
       final response = await GeoAnemiaServices.instance.getListFilesDownloads();
       listFilesDownloadsModel = response;
     } on GeoAnemiaException catch (e) {
       ErrorUtilPopup.popUpError(e.toString());
     } finally {
-      _uploadFilesPage.closeDialogLoader();
+      if (showLoader) _uploadFilesPage.closeDialogLoader();
     }
   }
-
-  /*void downloadFile(String urlFile) async {
-    _uploadFilesPage.openDialogLoader();
-    //rootExcel = await GeoAnemiaServices.instance.downloadExcel(idFile);
-    _uploadFilesPage.closeDialogLoader();
-    if (rootExcel == "null") {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Ocurrió un error al descargar el archivo",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),
-        ),
-      );
-    } else {
-      Get.snackbar(
-        "Descarga completada",
-        "El archivo se descargó exitosamente",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );
-    }
-  }*/
 
   void downloadFile(String urlFile) async {
     _uploadFilesPage.openDialogLoader();
@@ -148,7 +119,7 @@ class UploadFilesConnections {
     } catch (e) {
       // Manejo de errores (red, lectura de bytes, etc.)
       _uploadFilesPage.closeDialogLoader();
-      print("Error al descargar el archivo: $e");
+      log("Error al descargar el archivo: $e");
 
       Get.dialog(
         barrierDismissible: false,
@@ -166,26 +137,26 @@ class UploadFilesConnections {
   }
 
   void uploadFile() async {
-    _uploadFilesPage.openDialogLoader();
+    //_uploadFilesPage.openDialogLoader();
 
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['csv', 'xlsx'],
     );
 
-    _uploadFilesPage.closeDialogLoader();
+    //_uploadFilesPage.closeDialogLoader();
 
     if (result != null && result.files.single.path != null) {
       final size = result.files.first.size;
       _sizeKbs = size / 1024;
       if (_sizeKbs > maxSizeKbs) {
-        Get.back();
+        //Get.back();
         Get.dialog(
           barrierDismissible: false,
           Center(
             child: MessageInfo(
               text:
-                  "Tu archivo pesa mas de 5mb, por favor selecciona un archivo más ligero.",
+                  "Tu archivo pesa mas de 20mb, por favor selecciona un archivo más ligero.",
               button: MyImages.instance.buttonBack,
               onTap: () {
                 Get.back();
@@ -195,7 +166,7 @@ class UploadFilesConnections {
         );
       } else {
         fileDocument = File(result.files.single.path!);
-        PlatformFile file = result.files.first;
+        //PlatformFile file = result.files.first;
         _isValidDocument = true;
         _isFile = true;
         sendUploadedFile(fileDocument!);
@@ -203,22 +174,11 @@ class UploadFilesConnections {
     } else {
       _isValidDocument = false;
       _isFile = false;
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Ocurrió un error al subir el archivo",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),
-        ),
-      );
+      log("El usuario canceló el FilePicker");
     }
   }
 
-  void sendUploadedFile(File file) async {
+  /*void sendUploadedFile(File file) async {
     if (fileDocument == null) {
       Get.dialog(
         barrierDismissible: false,
@@ -263,16 +223,104 @@ class UploadFilesConnections {
       }
     } on DioException catch (e) {
       // 🕵️‍♂️ AQUÍ ATRAPAMOS EL ERROR 500
-      print("🔥 DioException atrapada en UI: ${e.response?.statusCode}");
-      print("🔥 Mensaje del backend: ${e.response?.data}");
-
+      log("🔥 DioException atrapada en UI: ${e.response?.statusCode}");
+      log("🔥 Mensaje del backend: ${e.response?.data}");
       /*_mostrarDialogoError(
         "Error del servidor (${e.response?.statusCode}). Revisa que el archivo tenga el formato correcto.",
       );*/
     } catch (e) {
       // 🛡️ AQUÍ ATRAPAMOS CUALQUIER OTRO ERROR (ej. no hay internet, error de mapeo, etc)
-      print("🔥 Otro error atrapado: $e");
+      log("🔥 Otro error atrapado: $e");
       //_mostrarDialogoError("Ocurrió un error inesperado al subir el archivo");
+    }
+  }*/
+
+  void sendUploadedFile(File file) async {
+    // Validamos que exista el archivo en memoria
+    if (fileDocument == null) {
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Debe seleccionar un archivo para subir",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+      return;
+    }
+
+    _uploadFilesPage.openDialogLoader();
+
+    try {
+      // 2. Intentamos la subida
+      uploadFileModel = await GeoAnemiaServices.instance.uploadFile(file: file);
+
+      // 3. ¡Terminó la petición de red! Cerramos loader.
+      _uploadFilesPage.closeDialogLoader();
+
+      if (uploadFileModel.message != "FAILED") {
+        Get.snackbar(
+          "Subida completada",
+          "Archivo recibido. La importación ha comenzado.",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: MyColors.instance.redEA132D,
+          colorText: MyColors.instance.white,
+          margin: const EdgeInsets.all(10),
+          duration: const Duration(seconds: 3),
+        );
+        await Future.delayed(const Duration(seconds: 2));
+        Get.find<UploadFilesController>().refreshData();
+      } else {
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "Ocurrió un error al procesar el archivo en el servidor",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
+      }
+    } on GeoAnemiaException catch (e) {
+      // 4. Error traducido por tu servicio (ej. error de red, token, 500)
+      _uploadFilesPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: e.toString(),
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } catch (e) {
+      // 5. Error inesperado de la aplicación
+      _uploadFilesPage.closeDialogLoader();
+      log("Otro error atrapado en subida: $e");
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error inesperado al subir el archivo.",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
     }
   }
 }

@@ -199,7 +199,7 @@ class ListDownloadConnections {
     }
   }
 
-  void tapDownload(String district, int month, int year) async {
+  /*void tapDownload(String district, int month, int year) async {
     _listDownloadPage.openDialogLoader();
     rootExcel = await GeoAnemiaServices.instance.downloadExcelDistrictPeriod(
       district,
@@ -231,9 +231,82 @@ class ListDownloadConnections {
         duration: const Duration(seconds: 3),
       );
     }
+  }*/
+  void tapDownload(String district, int month, int year) async {
+    _listDownloadPage.openDialogLoader();
+
+    try {
+      // 1. Intentamos hacer la descarga
+      rootExcel = await GeoAnemiaServices.instance.downloadExcelDistrictPeriod(
+        district,
+        month,
+        year,
+      );
+
+      // 2. ¡La petición terminó bien! Cerramos el loader AQUÍ.
+      _listDownloadPage.closeDialogLoader();
+
+      // 3. Evaluamos si el usuario canceló al elegir la ruta
+      if (rootExcel == "null") {
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "No se seleccionó ninguna ruta o se canceló la descarga",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
+      } else {
+        Get.snackbar(
+          "Descarga completada",
+          "El archivo se descargó exitosamente",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: MyColors.instance.redEA132D,
+          colorText: MyColors.instance.white,
+          margin: const EdgeInsets.all(10),
+          duration: const Duration(seconds: 3),
+        );
+      }
+    } on GeoAnemiaException catch (e) {
+      // 4. Hubo un error de API/Red. ¡Cerramos el loader primero!
+      _listDownloadPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: e.toString(), // Mensaje de error traducido
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } catch (e) {
+      // 5. Cierre de seguridad por si ocurre un error raro no controlado
+      _listDownloadPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error inesperado al descargar el archivo.",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    }
   }
 
-  void tapTotalDownload(String district, String month, String year) async {
+  /*void tapTotalDownload(String district, String month, String year) async {
     if (month == "Todos") {
       month = "all";
     }
@@ -266,6 +339,85 @@ class ListDownloadConnections {
         colorText: MyColors.instance.white,
         margin: const EdgeInsets.all(10),
         duration: const Duration(seconds: 3),
+      );
+    }
+  }*/
+  void tapTotalDownload(String district, String month, String year) async {
+    // 1. Transformación de datos (Está perfecto que vaya antes del try-catch)
+    if (month == "Todos") {
+      month = "all";
+    }
+    if (year == "Todos") {
+      year = "all";
+    }
+
+    // 2. Abrimos el loader
+    _listDownloadPage.openDialogLoader();
+
+    try {
+      // 3. Intentamos descargar
+      rootExcel = await GeoAnemiaServices.instance
+          .downloadExcelTotalDistrictPeriod(district, month, year);
+
+      // 4. ¡Éxito en la red! Cerramos el loader inmediatamente.
+      _listDownloadPage.closeDialogLoader();
+
+      // 5. Evaluamos cancelación o éxito
+      if (rootExcel == "null") {
+        Get.dialog(
+          barrierDismissible: false,
+          Center(
+            child: MessageInfo(
+              text: "No se seleccionó ninguna ruta o se canceló la descarga",
+              button: MyImages.instance.buttonBack,
+              onTap: () {
+                Get.back();
+              },
+            ),
+          ),
+        );
+      } else {
+        Get.snackbar(
+          "Descarga completada",
+          "El archivo se descargó exitosamente",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: MyColors.instance.redEA132D,
+          colorText: MyColors.instance.white,
+          margin: const EdgeInsets.all(10),
+          duration: const Duration(seconds: 3),
+        );
+      }
+    } on GeoAnemiaException catch (e) {
+      // 6. Error controlado: Cerramos el loader y mostramos el mensaje
+      _listDownloadPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: e.toString(), // Mensaje que viene del backend/servicio
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
+      );
+    } catch (e) {
+      // 7. Paracaídas de emergencia: Cerramos el loader ante errores raros
+      _listDownloadPage.closeDialogLoader();
+
+      Get.dialog(
+        barrierDismissible: false,
+        Center(
+          child: MessageInfo(
+            text: "Ocurrió un error inesperado al descargar el archivo.",
+            button: MyImages.instance.buttonBack,
+            onTap: () {
+              Get.back();
+            },
+          ),
+        ),
       );
     }
   }

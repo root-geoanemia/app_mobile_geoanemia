@@ -113,6 +113,12 @@ Widget psychologicalSurveyWidgetForm(
               .id!] ??
           true;
 
+      // 🔥 Identificamos si esta pregunta es la que depende del dropdown de Documento
+      final bool isDocumentField =
+          question.dependsOnQuestion != null &&
+          question.dependsOnQuestion ==
+              controller.psychologicalSurveyConnections.typeDocument;
+
       return FormFieldWidget(
         text: question.questionText ?? "number",
         readOnly: !isEnabled,
@@ -145,6 +151,8 @@ Widget psychologicalSurveyWidgetForm(
         isBackgroundColor: true,
         //maxLength: question.sizeNumberType,
         maxLength: question.maxValue,
+        inputFormatters:
+            isDocumentField ? [FilteringTextInputFormatter.digitsOnly] : null,
       );
 
     case 'list':
@@ -173,7 +181,6 @@ Widget psychologicalSurveyWidgetForm(
               if (value == null) return;
               connections.dropDownValues[id] = value;
 
-              // 🔥 FILTRA CENTROS
               connections.filterHealthCenters(value);
             },
           ),
@@ -233,19 +240,9 @@ Widget psychologicalSurveyWidgetForm(
                   );
                 }).toList(),
             onChanged: (value) {
-              /*connections.dropDownValues[id] = value;
-              connections.enabledStates[4] = true;
-              if (connections.dropDownValues[id] == "DNI") {
-                connections.questionsFormModel.questions![4].maxLength = 8;
-              } else if (connections.dropDownValues[id] == "CE") {
-                connections.questionsFormModel.questions![4].maxLength = 9;
-              } else {
-                connections.questionsFormModel.questions![4].maxLength = 50;
-              }
-              controller.update();*/
               if (value == null) return;
               connections.dropDownValues[id] = value;
-              for (final q in connections.questionsFormModel.questions ?? []) {
+              /*for (final q in connections.questionsFormModel.questions ?? []) {
                 if (q.dependsOnQuestion == id) {
                   connections.enabledStates[q.id!] = value.isNotEmpty;
 
@@ -267,8 +264,8 @@ Widget psychologicalSurveyWidgetForm(
                 final dependent = connections.questionsFormModel.questions!
                     .firstWhere((q) => q.dependsOnQuestion == id);
                 dependent.maxValue = 50;
-              }
-
+              }*/
+              connections.evaluateDocumentTypeDependency(value);
               controller.update();
             },
           ),

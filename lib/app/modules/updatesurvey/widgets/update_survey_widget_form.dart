@@ -102,6 +102,11 @@ Widget updateSurveyWidgetForm(
       final bool isEnabled =
           controller.updateSurveyConnections.enabledStates[question.id!] ??
           true;
+      // 🔥 Identificamos si esta pregunta es la que depende del dropdown de Documento
+      final bool isDocumentField =
+          question.dependsOnQuestion != null &&
+          question.dependsOnQuestion ==
+              controller.updateSurveyConnections.typeDocument;
       return FormFieldWidget(
         text: question.questionText ?? "number",
         readOnly: !isEnabled,
@@ -131,6 +136,8 @@ Widget updateSurveyWidgetForm(
         isBackgroundColor: true,
         //maxLength: question.sizeNumberType,
         maxLength: question.maxValue,
+        inputFormatters:
+            isDocumentField ? [FilteringTextInputFormatter.digitsOnly] : null,
       );
     case 'list':
       final int id = question.id!;
@@ -238,7 +245,7 @@ Widget updateSurveyWidgetForm(
               controller.update();*/
               if (value == null) return;
               connections.dropDownValues[id] = value;
-              for (final q in connections.questionsFormModel.questions ?? []) {
+              /*for (final q in connections.questionsFormModel.questions ?? []) {
                 if (q.dependsOnQuestion == id) {
                   connections.enabledStates[q.id!] = value.isNotEmpty;
 
@@ -260,8 +267,8 @@ Widget updateSurveyWidgetForm(
                 final dependent = connections.questionsFormModel.questions!
                     .firstWhere((q) => q.dependsOnQuestion == id);
                 dependent.maxValue = 50;
-              }
-
+              }*/
+              connections.evaluateDocumentTypeDependency(value);
               controller.update();
             },
           ),

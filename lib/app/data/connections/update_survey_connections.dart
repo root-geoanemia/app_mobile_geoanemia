@@ -112,6 +112,10 @@ class UpdateSurveyConnections {
         if (answer.questionType == "list") {
           // Si hay valor guardado lo usamos, sino tomamos la primera opción
           dropDownValues[id] = answer.value;
+          // 🔥 NUEVO: Si la respuesta que cargamos es el Tipo de Documento, ejecutamos la lógica para habilitar su campo de texto
+          if (id == typeDocument && answer.value != null) {
+            evaluateDocumentTypeDependency(answer.value!);
+          }
         }
 
         // URL
@@ -698,5 +702,37 @@ class UpdateSurveyConnections {
     }
 
     Get.find<UpdateSurveyController>().update();
+  }
+
+  void evaluateDocumentTypeDependency(String value) {
+    for (final q in _questionsFormModel.questions ?? []) {
+      if (q.dependsOnQuestion == typeDocument) {
+        // 1. Habilita o deshabilita el input
+        enabledStates[q.id!] = value.isNotEmpty;
+
+        // 2. Si se vació, limpiamos el campo
+        if (value.isEmpty) {
+          textControllers[q.id!]?.clear();
+          validationStates[q.id!] = false;
+        }
+      }
+    }
+
+    // 3. Configuramos el tamaño máximo (8 para DNI, 9 para CE)
+    try {
+      final dependent = _questionsFormModel.questions!.firstWhere(
+        (q) => q.dependsOnQuestion == typeDocument,
+      );
+
+      if (value == "DNI") {
+        dependent.maxValue = 8;
+      } else if (value == "CE") {
+        dependent.maxValue = 9;
+      } else {
+        dependent.maxValue = 50;
+      }
+    } catch (e) {
+      // Ignorar si por alguna razón no existe la pregunta dependiente
+    }
   }
 }
