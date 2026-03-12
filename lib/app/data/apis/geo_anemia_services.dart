@@ -10,10 +10,12 @@ import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
 import 'package:geo_anemia/app/data/models/answers_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
+import 'package:geo_anemia/app/data/models/delete_response_nurse_model.dart';
 import 'package:geo_anemia/app/data/models/detail_survey_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
 import 'package:geo_anemia/app/data/models/list_download_model.dart';
 import 'package:geo_anemia/app/data/models/list_files_download_model.dart';
+import 'package:geo_anemia/app/data/models/list_nurses_model.dart';
 import 'package:geo_anemia/app/data/models/month_year_district_model.dart';
 import 'package:geo_anemia/app/data/models/profile_model.dart';
 import 'package:geo_anemia/app/data/models/questions_form_model.dart';
@@ -855,6 +857,108 @@ class GeoAnemiaServices {
       log('Error api deleteAllResponseForms $e');
       if (e is GeoAnemiaException) {
         rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Get All List Nurse
+  Future<List<ListNursesModel>> getAllListNurse() async {
+    try {
+      final data = await _net.get(
+        url: '/api/nurses/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return List<ListNursesModel>.from(
+        data.map((x) => ListNursesModel.fromJson(x)),
+      );
+    } catch (e) {
+      log('Error api getAllListNurse $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Delete Responde Nurse
+  Future<DeleteResponseNurseModel> deleteResponseNurse({
+    required int idNurse,
+  }) async {
+    try {
+      final data = await _net.delete(
+        url: '/api/survey/form-response/delete-by-nurse/?nurse_id=$idNurse',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return DeleteResponseNurseModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteResponseNurse $e');
+
+      if (e is GeoAnemiaException) {
+        rethrow;
+      }
+      // ✅ NUEVO: Verificamos si el error viene de Dio (de la red)
+      else if (e is DioException) {
+        String backendMessage =
+            "Ocurrió un error en el servidor"; // Mensaje de rescate
+
+        // Extraemos el JSON que envió el backend
+        if (e.response != null && e.response?.data != null) {
+          final responseData = e.response!.data;
+
+          // OJO AQUÍ: 'message' es la llave más común.
+          // Si tu backend usa otra (ej. 'error', 'detail'), cámbiala aquí.
+          if (responseData is Map && responseData.containsKey('message')) {
+            backendMessage = responseData['message'];
+          } else if (responseData is String) {
+            backendMessage = responseData;
+          }
+        }
+
+        // Lanzamos tu excepción con el mensaje REAL y el código REAL (ej. 403)
+        throw GeoAnemiaException(backendMessage, e.response?.statusCode ?? 500);
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Delete All Responde Nurse
+  Future<DeleteResponseNurseModel> deleteAllResponseNurse() async {
+    try {
+      final data = await _net.delete(
+        url: '/api/survey/form-response/delete-by-nurse/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return DeleteResponseNurseModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteResponseNurse $e');
+
+      if (e is GeoAnemiaException) {
+        rethrow;
+      }
+      // ✅ NUEVO: Verificamos si el error viene de Dio (de la red)
+      else if (e is DioException) {
+        String backendMessage =
+            "Ocurrió un error en el servidor"; // Mensaje de rescate
+
+        // Extraemos el JSON que envió el backend
+        if (e.response != null && e.response?.data != null) {
+          final responseData = e.response!.data;
+
+          // OJO AQUÍ: 'message' es la llave más común.
+          // Si tu backend usa otra (ej. 'error', 'detail'), cámbiala aquí.
+          if (responseData is Map && responseData.containsKey('message')) {
+            backendMessage = responseData['message'];
+          } else if (responseData is String) {
+            backendMessage = responseData;
+          }
+        }
+
+        // Lanzamos tu excepción con el mensaje REAL y el código REAL (ej. 403)
+        throw GeoAnemiaException(backendMessage, e.response?.statusCode ?? 500);
       } else {
         throw GeoAnemiaException(e.toString(), 500);
       }

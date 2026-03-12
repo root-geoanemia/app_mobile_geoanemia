@@ -108,10 +108,10 @@ class MainBody extends StatelessWidget {
                             const SizedBox(height: 20),
                             InkWell(
                               onTap: () {
-                                controller.tapEraseAllAnswers();
+                                controller.tapToEraseResponseNurses();
                               },
                               child: Text(
-                                "Borrar todas las respuestas",
+                                "Borrar respuestas por enfermera",
                                 style: MyStyles.instance.redEA132D_25W700,
                               ),
                             ),

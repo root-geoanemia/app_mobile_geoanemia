@@ -26,6 +26,7 @@ class MyImages {
   final String welcomeLogo = '$path/welcome-logo.png';
   final String userIconPng = '$path/user-icon.png';
   final String logoBloodPrincipalPng = '$path/logo-blood-principal.png';
+  final String iconNurse = '$path/enfermera.png';
 
   //SVG
   final String welcomeLogoAnemia = '$path/gotita_bienvenida.svg';

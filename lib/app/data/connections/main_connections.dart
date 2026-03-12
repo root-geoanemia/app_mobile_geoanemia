@@ -61,6 +61,10 @@ class MainConnections {
     Get.toNamed(AppRoutes.instance.uploadFiles);
   }
 
+  void tapToEraseResponseNurses() {
+    Get.toNamed(AppRoutes.instance.listResponseNurse);
+  }
+
   void tapEraseAllAnswers() {
     Get.dialog(
       barrierDismissible: false,

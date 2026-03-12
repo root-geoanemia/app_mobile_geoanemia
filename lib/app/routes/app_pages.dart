@@ -210,5 +210,15 @@ class AppPages {
       },
       binding: UploadFilesBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.listResponseNurse,
+      page: () {
+        final lrnp = ListResponseNursePage();
+        Get.put<ListResponseNursePage>(lrnp);
+        return lrnp;
+      },
+      binding: ListResponseNurseBinding(),
+    ),
   ];
 }

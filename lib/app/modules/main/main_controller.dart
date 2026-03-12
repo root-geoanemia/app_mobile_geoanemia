@@ -66,6 +66,11 @@ class MainController extends GetxController {
     update();
   }
 
+  void tapToEraseResponseNurses() {
+    _mainConnections.tapToEraseResponseNurses();
+    update();
+  }
+
   void tapEraseAllAnswers() {
     _mainConnections.tapEraseAllAnswers();
     update();

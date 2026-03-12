@@ -13,7 +13,7 @@ class GeoAnemiaException implements Exception {
 
   @override
   String toString() {
-    return 'GeoAnemia Exception -> $msg - $code';
+    return '$msg - $code';
   }
 
   bool get offline => msg == 'NO INTERNET';

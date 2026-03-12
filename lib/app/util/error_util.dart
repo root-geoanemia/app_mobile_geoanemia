@@ -14,14 +14,19 @@ class ErrorUtilPopup {
     bool dismissible = true,
     bool payment = false,
     bool isOnlyTap = false,
+    bool showRawMessage = false,
   }) {
     Get.dialog(
       DialogOneButton(
-        title:
+        /*title:
             title == null
                 ? ErrorUtilPopup.getErrorTitle(message)
-                : ErrorUtilPopup.getErrorTitle(title),
-        subtitle: payment ? message : ErrorUtilPopup.getErrorMessage(message),
+                : ErrorUtilPopup.getErrorTitle(title),*/
+        title: title ?? ErrorUtilPopup.getErrorTitle(message),
+        subtitle:
+            (payment || showRawMessage)
+                ? message
+                : ErrorUtilPopup.getErrorMessage(message),
         hasX: !message.contains('NOT_INTERNET_EXCEPTION') && hasX,
         buttonText:
             message.contains('NOT_INTERNET_EXCEPTION')
@@ -67,7 +72,10 @@ class ErrorUtilPopup {
         value = "Ingresaste tu correo o contraseña incorrecta.";
         break;
       default:
-        value = "Ocurrió un error. Intenta nuevamente.";
+        value =
+            msg.trim().isNotEmpty
+                ? msg
+                : "Ocurrió un error. Intenta nuevamente.";
         break;
     }
 
