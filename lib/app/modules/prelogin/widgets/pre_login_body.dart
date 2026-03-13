@@ -20,7 +20,7 @@ class PreLoginBody extends StatelessWidget {
               children: [
                 Text(
                   "Plan de lucha contra la Anemia",
-                  style: MyStyles.instance.redEA132D_50W500,
+                  style: MyStyles.instance.redEA132D_43W700,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),

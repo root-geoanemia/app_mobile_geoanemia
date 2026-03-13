@@ -14,7 +14,7 @@ class PreLoginBottom extends StatelessWidget {
             children: [
               Image.asset(
                 MyImages.instance.groupHeros,
-                height: MediaQuery.of(context).size.height * 0.20,
+                height: MediaQuery.of(context).size.height * 0.16,
               ),
               Spacer(),
               Image.asset(MyImages.instance.logoCerroVerde, width: 200),

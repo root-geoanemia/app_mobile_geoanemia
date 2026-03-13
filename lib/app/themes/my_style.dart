@@ -148,6 +148,13 @@ class MyStyles {
     fontFamily: 'ArchivoBlack',
   );
 
+  final TextStyle redEA132D_43W700 = TextStyle(
+    fontSize: 43.0,
+    color: MyColors.instance.redEA132D,
+    fontWeight: FontWeight.w700,
+    fontFamily: 'ArchivoBlack',
+  );
+
   final TextStyle redEA132D_45W500 = TextStyle(
     fontSize: 45.0,
     color: MyColors.instance.redEA132D,
