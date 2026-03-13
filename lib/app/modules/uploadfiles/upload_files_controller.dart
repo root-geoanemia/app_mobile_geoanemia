@@ -36,4 +36,14 @@ class UploadFilesController extends GetxController {
     uploadFilesConnections.downloadFile(urlFile);
     update();
   }
+
+  void deleteAllFiles() {
+    uploadFilesConnections.deleteAllFiles();
+    update();
+  }
+
+  void deleteFile(int idFiles) {
+    uploadFilesConnections.deleteFile(idFiles);
+    update();
+  }
 }

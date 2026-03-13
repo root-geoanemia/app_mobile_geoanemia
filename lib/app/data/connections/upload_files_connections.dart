@@ -11,6 +11,7 @@ import 'package:geo_anemia/app/data/models/list_files_download_model.dart';
 import 'package:geo_anemia/app/data/models/upload_file_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
+import 'package:geo_anemia/app/global_widgets/message_info_loading.dart';
 import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:get/get.dart';
@@ -178,62 +179,146 @@ class UploadFilesConnections {
     }
   }
 
-  /*void sendUploadedFile(File file) async {
-    if (fileDocument == null) {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Debe seleccionar un archivo para subir",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),
+  void deleteAllFiles() {
+    Get.dialog(
+      barrierDismissible: false,
+      Center(
+        child: MessageInfo(
+          typeMessage: "TwoOptions",
+          text: "¿Estás seguro de que deseas borrar todo el historial?",
+          messageOne: "Sí, deseo borrar todo el historial.",
+          messageTwo: "No, deseo conservar el historial.",
+          onTap: () {
+            Get.back();
+            _eraseAllUploadFiles();
+          },
+          onTap2: () {
+            Get.back();
+          },
         ),
-      );
-      return;
-    }
+      ),
+    );
+  }
+
+  void _eraseAllUploadFiles() async {
+    RxDouble progress = 0.0.obs;
+    Get.dialog(
+      barrierDismissible: false,
+      Center(child: MessageInfoLoading(progress: progress)),
+    );
+
     try {
-      uploadFileModel = await GeoAnemiaServices.instance.uploadFile(file: file);
-      if (uploadFileModel.message != "FAILED") {
+      Future backendCall = GeoAnemiaServices.instance.deleteAllUploadFiles();
+
+      while (progress.value < 0.9) {
+        await Future.delayed(const Duration(milliseconds: 200));
+        progress.value += 0.08;
+      }
+      await backendCall;
+      progress.value = 1.0;
+      await Future.delayed(const Duration(milliseconds: 500));
+      Get.back();
+      Get.snackbar(
+        "Éxito",
+        "Todo el historial fue eliminado correctamente",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(seconds: 3),
+      );
+      await Future.delayed(const Duration(seconds: 1));
+      Get.find<UploadFilesController>().refreshData();
+    } on GeoAnemiaException catch (e) {
+      if (e.msg ==
+          "No se encontraron registros para la enfermera con ID None.") {
+        Get.back();
         Get.snackbar(
-          "Subida completada",
-          "Archivo recibido. La importación ha comenzado.",
+          "Historial no encontrados",
+          "No existen historiales para eliminar",
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: MyColors.instance.redEA132D,
           colorText: MyColors.instance.white,
           margin: const EdgeInsets.all(10),
           duration: const Duration(seconds: 3),
         );
-      } else {
-        Get.back();
-        Get.dialog(
-          barrierDismissible: false,
-          Center(
-            child: MessageInfo(
-              text: "Ocurrió un error al subir el archivo",
-              button: MyImages.instance.buttonBack,
-              onTap: () {
-                Get.back();
-              },
-            ),
-          ),
-        );
+        return;
       }
-    } on DioException catch (e) {
-      // 🕵️‍♂️ AQUÍ ATRAPAMOS EL ERROR 500
-      log("🔥 DioException atrapada en UI: ${e.response?.statusCode}");
-      log("🔥 Mensaje del backend: ${e.response?.data}");
-      /*_mostrarDialogoError(
-        "Error del servidor (${e.response?.statusCode}). Revisa que el archivo tenga el formato correcto.",
-      );*/
+
+      Get.back();
+      Get.snackbar(
+        "Error",
+        "Ocurrió un problema al borrar el historial, inténtelo de nuevo",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(seconds: 3),
+      );
     } catch (e) {
-      // 🛡️ AQUÍ ATRAPAMOS CUALQUIER OTRO ERROR (ej. no hay internet, error de mapeo, etc)
-      log("🔥 Otro error atrapado: $e");
-      //_mostrarDialogoError("Ocurrió un error inesperado al subir el archivo");
+      // ✅ Este catch genérico atrapa cualquier OTRO error (ej. se cayó el internet, error de formato, etc.)
+      Get.back();
+      Get.snackbar(
+        "Error",
+        "Ocurrió un error inesperado.",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(seconds: 3),
+      );
     }
-  }*/
+  }
+
+  void deleteFile(int id) {
+    Get.dialog(
+      barrierDismissible: false,
+      Center(
+        child: MessageInfo(
+          typeMessage: "TwoOptions",
+          text: "¿Estás seguro de que deseas borrar este historial?",
+          messageOne: "Sí, deseo borrar este historial.",
+          messageTwo: "No, deseo conservar el historial.",
+          onTap: () async {
+            Get.back();
+            await deleteUploadFile(id);
+          },
+          onTap2: () {
+            Get.back();
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> deleteUploadFile(int id) async {
+    _uploadFilesPage.openDialogLoader(colorLoader: ColorLoader.red);
+    try {
+      await GeoAnemiaServices.instance.deleteUploadFile(idFile: id);
+      _uploadFilesPage.closeDialogLoader();
+      Get.snackbar(
+        "Éxito",
+        "Se elimino correctamente este historial",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(seconds: 3),
+      );
+      await Future.delayed(const Duration(seconds: 1));
+      Get.find<UploadFilesController>().refreshData();
+    } on GeoAnemiaException catch (e) {
+      _uploadFilesPage.closeDialogLoader();
+      ErrorUtilPopup.popUpError(
+        e.msg,
+        showRawMessage: false,
+        //title: "No existen registros",
+      );
+    } catch (e) {
+      _uploadFilesPage.closeDialogLoader();
+      ErrorUtilPopup.popUpError("Error inesperado", showRawMessage: false);
+    }
+  }
 
   void sendUploadedFile(File file) async {
     // Validamos que exista el archivo en memoria

@@ -964,4 +964,71 @@ class GeoAnemiaServices {
       }
     }
   }
+
+  //Delete All Upload Files
+  Future<DeleteResponseNurseModel> deleteAllUploadFiles() async {
+    try {
+      final data = await _net.delete(
+        url: '/api/survey/imports/delete-all/?confirm_delete_all=true',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return DeleteResponseNurseModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteAllUploadFiles $e');
+
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else if (e is DioException) {
+        String backendMessage = "Ocurrió un error en el servidor";
+
+        if (e.response != null && e.response?.data != null) {
+          final responseData = e.response!.data;
+
+          if (responseData is Map && responseData.containsKey('message')) {
+            backendMessage = responseData['message'];
+          } else if (responseData is String) {
+            backendMessage = responseData;
+          }
+        }
+
+        throw GeoAnemiaException(backendMessage, e.response?.statusCode ?? 500);
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Delete Upload File
+  Future<DeleteResponseNurseModel> deleteUploadFile({
+    required int idFile,
+  }) async {
+    try {
+      final data = await _net.delete(
+        url: '/api/survey/imports/$idFile/',
+        token: "Bearer ${UserUtil.getToken()}",
+      );
+      return DeleteResponseNurseModel.fromJson(data);
+    } catch (e) {
+      log('Error api deleteUploadFile $e');
+
+      if (e is GeoAnemiaException) {
+        rethrow;
+      } else if (e is DioException) {
+        String backendMessage = "Ocurrió un error en el servidor";
+        if (e.response != null && e.response?.data != null) {
+          final responseData = e.response!.data;
+
+          if (responseData is Map && responseData.containsKey('message')) {
+            backendMessage = responseData['message'];
+          } else if (responseData is String) {
+            backendMessage = responseData;
+          }
+        }
+
+        throw GeoAnemiaException(backendMessage, e.response?.statusCode ?? 500);
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
 }
