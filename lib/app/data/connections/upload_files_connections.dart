@@ -40,6 +40,8 @@ class UploadFilesConnections {
 
   UploadFileModel uploadFileModel = UploadFileModel();
 
+  bool isProcessingUpload = false;
+
   UploadFilesConnections() {
     _uploadFilesPage = Get.find<UploadFilesPage>();
   }
@@ -227,7 +229,7 @@ class UploadFilesConnections {
         margin: const EdgeInsets.all(10),
         duration: const Duration(seconds: 3),
       );
-      await Future.delayed(const Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 3));
       Get.find<UploadFilesController>().refreshData();
     } on GeoAnemiaException catch (e) {
       if (e.msg ==
@@ -305,7 +307,7 @@ class UploadFilesConnections {
         margin: const EdgeInsets.all(10),
         duration: const Duration(seconds: 3),
       );
-      await Future.delayed(const Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 3));
       Get.find<UploadFilesController>().refreshData();
     } on GeoAnemiaException catch (e) {
       _uploadFilesPage.closeDialogLoader();
@@ -337,7 +339,7 @@ class UploadFilesConnections {
       );
       return;
     }
-
+    isProcessingUpload = true;
     _uploadFilesPage.openDialogLoader();
 
     try {
@@ -357,8 +359,8 @@ class UploadFilesConnections {
           margin: const EdgeInsets.all(10),
           duration: const Duration(seconds: 3),
         );
-        await Future.delayed(const Duration(seconds: 2));
-        Get.find<UploadFilesController>().refreshData();
+        await Future.delayed(const Duration(seconds: 5));
+        //Get.find<UploadFilesController>().refreshData();
       } else {
         Get.dialog(
           barrierDismissible: false,
@@ -406,6 +408,8 @@ class UploadFilesConnections {
           ),
         ),
       );
+    } finally {
+      isProcessingUpload = false;
     }
   }
 }

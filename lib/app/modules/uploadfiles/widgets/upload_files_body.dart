@@ -19,6 +19,20 @@ class UploadFilesBody extends StatelessWidget {
         return RefreshIndicator(
           color: MyColors.instance.redEA132D,
           onRefresh: () async {
+            if (controller.uploadFilesConnections.isProcessingUpload) {
+              Get.snackbar(
+                "Procesando...",
+                "El archivo se está procesando en el servidor. Por favor, espera un momento.",
+                snackPosition: SnackPosition.BOTTOM,
+                backgroundColor: Colors.orange, // Un color de advertencia
+                colorText: Colors.white,
+                margin: const EdgeInsets.all(10),
+                duration: const Duration(seconds: 2),
+              );
+              return; // Cancelamos la ejecución del refresh
+            }
+
+            // Si no está procesando, refrescamos normal
             await controller.refreshData();
           },
           child: Padding(
