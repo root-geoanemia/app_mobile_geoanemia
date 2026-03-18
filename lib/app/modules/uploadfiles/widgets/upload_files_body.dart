@@ -19,7 +19,7 @@ class UploadFilesBody extends StatelessWidget {
         return RefreshIndicator(
           color: MyColors.instance.redEA132D,
           onRefresh: () async {
-            if (controller.uploadFilesConnections.isProcessingUpload) {
+            /*if (controller.uploadFilesConnections.isProcessingUpload) {
               Get.snackbar(
                 "Procesando...",
                 "El archivo se está procesando en el servidor. Por favor, espera un momento.",
@@ -33,22 +33,60 @@ class UploadFilesBody extends StatelessWidget {
             }
 
             // Si no está procesando, refrescamos normal
-            await controller.refreshData();
+            await controller.refreshData();*/
+            await controller.handleSafeRefresh();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
             child: Column(
               children: [
                 const SizedBox(height: 5),
-                ButtonWidget(
+                /*ButtonWidget(
                   onTap: () {
                     controller.uploadFiles();
                   },
                   text: "Subir archivo",
                   isRed: true,
                   isRectangular: true,
+                ),*/
+                Row(
+                  children: [
+                    // El botón original de Subir archivo (le ponemos Expanded para que tome el espacio disponible)
+                    Expanded(
+                      child: ButtonWidget(
+                        onTap: () {
+                          controller.uploadFiles();
+                        },
+                        text: "Subir archivo",
+                        isRed: true,
+                        isRectangular: true,
+                      ),
+                    ),
+                    const SizedBox(width: 10), // Separación
+                    // EL NUEVO BOTÓN DE ACTUALIZAR
+                    InkWell(
+                      onTap: () async {
+                        await controller.handleSafeRefresh();
+                      },
+                      child: Container(
+                        height:
+                            58, // Ajusta esta altura para que cuadre con tu ButtonWidget
+                        width: 58,
+                        decoration: BoxDecoration(
+                          color: MyColors.instance.redEA132D, // Tu color rojo
+                          borderRadius: BorderRadius.circular(
+                            5,
+                          ), // Bordes redondeados
+                        ),
+                        child: Icon(
+                          Icons.refresh,
+                          color: MyColors.instance.white,
+                          size: 28,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-
                 const SizedBox(height: 30),
                 Expanded(
                   child:

@@ -230,7 +230,7 @@ class UploadFilesConnections {
         duration: const Duration(seconds: 3),
       );
       await Future.delayed(const Duration(seconds: 3));
-      Get.find<UploadFilesController>().refreshData();
+      Get.find<UploadFilesController>().refreshData(showLoader: true);
     } on GeoAnemiaException catch (e) {
       if (e.msg ==
           "No se encontraron registros para la enfermera con ID None.") {
@@ -308,7 +308,7 @@ class UploadFilesConnections {
         duration: const Duration(seconds: 3),
       );
       await Future.delayed(const Duration(seconds: 3));
-      Get.find<UploadFilesController>().refreshData();
+      Get.find<UploadFilesController>().refreshData(showLoader: true);
     } on GeoAnemiaException catch (e) {
       _uploadFilesPage.closeDialogLoader();
       ErrorUtilPopup.popUpError(
