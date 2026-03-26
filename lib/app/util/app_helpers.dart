@@ -4,7 +4,8 @@ class AppHelpers {
   static AppHelpers get instance => _instance;
 
   String envUrlDebug = "http://localhost:8000";
-  String envUrlProd = "http://54.90.138.78";
+  String envUrlPreProd = "http://54.90.138.78";
+  String envUrlProd = "https://service.back.geoanemia.com";
   final String tokenKeyPrefs = "token";
   int currentTabIndex = 0;
 
