@@ -134,36 +134,6 @@ class MainConnections {
     }
   }
 
-  /*void tapDownloadTemplate() async {
-    _mainPage.openDialogLoader();
-    rootExcel = await GeoAnemiaServices.instance.downloadTemplateExcel();
-    _mainPage.closeDialogLoader();
-    if (rootExcel == "null") {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text:
-                "Ocurrió un error al descargar la plantilla, inténtelo de nuevo",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),
-        ),
-      );
-    } else {
-      Get.snackbar(
-        "Descarga completada",
-        "La plantilla se descargó exitosamente",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );
-    }
-  }*/
   void tapDownloadTemplate() async {
     _mainPage.openDialogLoader();
 
@@ -243,5 +213,9 @@ class MainConnections {
   void tapSignOff() async {
     //Prefs.remove(AppHelpers.instance.rememberMe);
     Get.offAllNamed(AppRoutes.instance.splash);
+  }
+
+  void goToDeleteForm() {
+    Get.toNamed(AppRoutes.instance.listFormId);
   }
 }

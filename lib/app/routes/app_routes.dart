@@ -26,4 +26,5 @@ class AppRoutes {
   final loginAdmin = '/loginadmin';
   final uploadFiles = '/uploadfiles';
   final listResponseNurse = '/listresponsenurse';
+  final listFormId = '/listformid';
 }

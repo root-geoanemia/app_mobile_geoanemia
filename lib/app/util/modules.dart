@@ -94,3 +94,7 @@ export 'package:geo_anemia/app/modules/uploadfiles/upload_files_page.dart';
 export 'package:geo_anemia/app/modules/listresponsenurse/list_response_nurse_binding.dart';
 export 'package:geo_anemia/app/modules/listresponsenurse/list_response_nurse_controller.dart';
 export 'package:geo_anemia/app/modules/listresponsenurse/list_response_nurse_page.dart';
+
+export 'package:geo_anemia/app/modules/listformid/list_form_id_binding.dart';
+export 'package:geo_anemia/app/modules/listformid/list_form_id_controller.dart';
+export 'package:geo_anemia/app/modules/listformid/list_form_id_page.dart';

@@ -220,5 +220,15 @@ class AppPages {
       },
       binding: ListResponseNurseBinding(),
     ),
+
+    GetPage(
+      name: AppRoutes.instance.listFormId,
+      page: () {
+        final lfp = ListFormIdPage();
+        Get.put<ListFormIdPage>(lfp);
+        return lfp;
+      },
+      binding: ListFormIdBinding(),
+    ),
   ];
 }

@@ -80,4 +80,9 @@ class MainController extends GetxController {
     _mainConnections.tapDownloadTemplate();
     update();
   }
+
+  void goToDeleteForm() {
+    _mainConnections.goToDeleteForm();
+    update();
+  }
 }
