@@ -18,7 +18,7 @@ class ListFormIdAppbar extends StatelessWidget {
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.6,
                   child: Text(
-                    "Lista de Formularios",
+                    "Eliminar formularios",
                     style: MyStyles.instance.redEA132D_25W700,
                     maxLines: 2,
                   ),

@@ -19,10 +19,10 @@ class ListFormIdBody extends StatelessWidget {
               children: [
                 const SizedBox(height: 20),
                 Text(
-                  "Introduce los ID de los formularios que deseas eliminar",
+                  "Introduce los ID de los formularios que deseas eliminar:",
                   style: MyStyles.instance.black_16W700,
                 ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
                 TextFormField(
                   controller:
                       controller.listFormIdConnections.idDeleteController,

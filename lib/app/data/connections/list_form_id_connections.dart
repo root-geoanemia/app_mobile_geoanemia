@@ -33,9 +33,9 @@ class ListFormIdConnections {
       Center(
         child: MessageInfo(
           typeMessage: "TwoOptions",
-          text: "¿Estás seguro de que deseas borrar los formularios?",
-          messageOne: "Sí, deseo borrar los formularios.",
-          messageTwo: "No, deseo conservar los formularios.",
+          text: "¿Estás seguro de que deseas borrar el(los) formulario(s)?",
+          messageOne: "Sí, deseo borrar el(los) formulario(s).",
+          messageTwo: "No, deseo conservar el(los) formulario(s).",
           onTap: () async {
             Get.back();
             await deleteIds(idsString);
