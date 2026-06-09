@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:geo_anemia/app/data/apis/geo_anemia_services.dart';
 
-import 'package:geo_anemia/app/data/models/list_nurses_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
 import 'package:geo_anemia/app/global_widgets/message_info.dart';
-import 'package:geo_anemia/app/global_widgets/message_info_loading.dart';
 
 import 'package:geo_anemia/app/util/error_util.dart';
 import 'package:geo_anemia/app/util/exports.dart';
@@ -17,136 +15,30 @@ class ListFormIdConnections {
   bool _loading = true;
   bool get loading => _loading;
 
-  List<ListNursesModel> _listNurses = [];
-  List<ListNursesModel> get listNurses => _listNurses;
-
-  final TextEditingController _searchIdController = TextEditingController();
-  TextEditingController get searchIdController => _searchIdController;
+  final TextEditingController _idDeleteController = TextEditingController();
+  TextEditingController get idDeleteController => _idDeleteController;
 
   ListFormIdConnections() {
     _listFormIdPage = Get.find<ListFormIdPage>();
   }
 
-  Future<void> getAllListNurse() async {
-    _loading = true;
-
-    try {
-      final response = await GeoAnemiaServices.instance.getAllListNurse();
-      _listNurses = response;
-      _loading = false;
-    } on GeoAnemiaException catch (e) {
-      ErrorUtilPopup.popUpError(e.toString());
+  void deleteIdForms(String idsString) {
+    if (idsString.trim().isEmpty) {
+      ErrorUtilPopup.popUpError("Por favor ingresa al menos un ID.");
+      return;
     }
-  }
 
-  void deleteAllResponseNurse() {
-    Get.dialog(
-      barrierDismissible: false,
-      Center(
-        child: MessageInfo(
-          typeMessage: "TwoOptions",
-          text: "¿Estás seguro de que deseas borrar todos los formularios?",
-          messageOne: "Sí, deseo borrar todos los formularios.",
-          messageTwo: "No, deseo conservar los formularios.",
-          onTap: () {
-            Get.back();
-            _eraseAllAnswers();
-          },
-          onTap2: () {
-            Get.back();
-          },
-        ),
-      ),
-    );
-  }
-
-  void _eraseAllAnswers() async {
-    RxDouble progress = 0.0.obs;
-
-    // Mostrar dialog con barra de progreso
-    Get.dialog(
-      barrierDismissible: false,
-      Center(child: MessageInfoLoading(progress: progress)),
-    );
-
-    try {
-      // Simular progreso mientras backend responde
-
-      Future backendCall = GeoAnemiaServices.instance.deleteAllResponseNurse();
-      /*Future backendCall = Future.delayed(
-        const Duration(seconds: 3),
-        //() => throw Exception("Simulated backend error"),
-      );*/
-      while (progress.value < 0.9) {
-        await Future.delayed(const Duration(milliseconds: 200));
-        progress.value += 0.08;
-      }
-      await backendCall;
-      progress.value = 1.0;
-      await Future.delayed(const Duration(milliseconds: 500));
-      Get.back();
-      Get.snackbar(
-        "Éxito",
-        "Todas las respuestas fueron eliminadas correctamente",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );
-    } on GeoAnemiaException catch (e) {
-      if (e.msg ==
-          "No se encontraron registros para la enfermera con ID None.") {
-        Get.back();
-        Get.snackbar(
-          "Registros no encontrados",
-          "No existen registros para eliminar",
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: MyColors.instance.redEA132D,
-          colorText: MyColors.instance.white,
-          margin: const EdgeInsets.all(10),
-          duration: const Duration(seconds: 3),
-        );
-        return;
-      }
-
-      Get.back();
-      Get.snackbar(
-        "Error",
-        "Ocurrió un problema al borrar las respuestas, inténtelo de nuevo",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );
-    } catch (e) {
-      // ✅ Este catch genérico atrapa cualquier OTRO error (ej. se cayó el internet, error de formato, etc.)
-      Get.back();
-      Get.snackbar(
-        "Error",
-        "Ocurrió un error inesperado.",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );
-    }
-  }
-
-  void deleteResponseNurse(int id) {
     Get.dialog(
       barrierDismissible: false,
       Center(
         child: MessageInfo(
           typeMessage: "TwoOptions",
           text: "¿Estás seguro de que deseas borrar los formularios?",
-          messageOne: "Sí, deseo borrar todos los formularios.",
+          messageOne: "Sí, deseo borrar los formularios.",
           messageTwo: "No, deseo conservar los formularios.",
           onTap: () async {
             Get.back();
-            await deleteResponse(id);
+            await deleteIds(idsString);
           },
           onTap2: () {
             Get.back();
@@ -156,42 +48,90 @@ class ListFormIdConnections {
     );
   }
 
-  Future<void> deleteResponse(int id) async {
+  Future<void> deleteIds(String idsString) async {
+    List<int> idsList = [];
+    try {
+      idsList =
+          idsString
+              .split(',')
+              .where(
+                (e) => e.trim().isNotEmpty,
+              ) // Filtra si hay comas seguidas (ej: "16,,17")
+              .map((e) => int.parse(e.trim()))
+              .toList();
+    } catch (e) {
+      ErrorUtilPopup.popUpError("Formato de IDs inválido.");
+      return;
+    }
+
+    // Si después de limpiar quedó vacío, detenemos la ejecución
+    if (idsList.isEmpty) return;
+
     _listFormIdPage.openDialogLoader(colorLoader: ColorLoader.red);
     try {
-      await GeoAnemiaServices.instance.deleteResponseNurse(idNurse: id);
+      final response = await GeoAnemiaServices.instance.postAdminDelete(
+        idsToDelete: idsList,
+      );
       _listFormIdPage.closeDialogLoader();
-      Get.snackbar(
+      /*Get.snackbar(
         "Éxito",
-        "Todas las respuestas de esta enfermera fueron eliminadas correctamente",
+        "${response.detail} con los id ${response.deletedFormResponses}",
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: MyColors.instance.redEA132D,
         colorText: MyColors.instance.white,
         margin: const EdgeInsets.all(10),
         duration: const Duration(seconds: 3),
+      );*/
+      // 2. Evaluamos qué nos respondió el backend
+      final bool hasDeleted =
+          response.deletedFormResponses != null &&
+          response.deletedFormResponses!.isNotEmpty;
+      final bool hasNotFound =
+          response.notFound != null && response.notFound!.isNotEmpty;
+
+      // Caso A: No borró NADA porque los IDs no existen
+      if (!hasDeleted && hasNotFound) {
+        ErrorUtilPopup.popUpError(
+          "No se encontró ningún formulario para borrar con los IDs: ${response.notFound!.join(', ')}.",
+          showRawMessage: true,
+          title: "Formularios no encontrados",
+        );
+        return; // Terminamos la ejecución aquí
+      }
+
+      // Caso B: Borró todo o al menos borró una parte (éxito parcial)
+      String mensajeResultado = "";
+      if (hasDeleted) {
+        mensajeResultado +=
+            "Borrados: ${response.deletedFormResponses!.join(', ')}.\n";
+      }
+      if (hasNotFound) {
+        mensajeResultado += "No encontrados: ${response.notFound!.join(', ')}.";
+      }
+
+      // 3. Mostramos el resultado
+      Get.snackbar(
+        hasNotFound ? "Éxito Parcial" : "Éxito",
+        mensajeResultado.trim(),
+        snackPosition: SnackPosition.BOTTOM,
+        // Si hubo no encontrados, podríamos cambiar el color a uno de advertencia (opcional)
+        backgroundColor: MyColors.instance.redEA132D,
+        colorText: MyColors.instance.white,
+        margin: const EdgeInsets.all(10),
+        duration: const Duration(
+          seconds: 4,
+        ), // Le damos 1 segundo más para leer si el texto es largo
       );
     } on GeoAnemiaException catch (e) {
       _listFormIdPage.closeDialogLoader();
       ErrorUtilPopup.popUpError(
         e.msg,
         showRawMessage: true,
-        title: "No existen registros",
+        title: "Error al borrar formularios.",
       );
     } catch (e) {
       _listFormIdPage.closeDialogLoader();
       ErrorUtilPopup.popUpError("Error inesperado", showRawMessage: true);
-    }
-  }
-
-  Future<void> getSearchId(String search) async {
-    _loading = true;
-    try {
-      /*final response = await GeoAnemiaServices.instance.getSearchId(search);
-      _listNurses = response;
-      _loading = false;*/
-      Get.find<ListFormIdController>().update();
-    } on GeoAnemiaException catch (e) {
-      ErrorUtilPopup.popUpError(e.toString());
     }
   }
 }

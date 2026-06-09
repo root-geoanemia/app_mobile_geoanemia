@@ -33,22 +33,7 @@ class ListFormIdPage extends StatelessWidget with DialogApi {
                       preferredSize: Size.fromHeight(80),
                       child: ListFormIdAppbar(),
                     ),
-                    body:
-                        (Platform.isIOS)
-                            ? const ListFormIdBody()
-                            : ScrollbarTheme(
-                              data: ScrollbarThemeData(
-                                thumbColor: WidgetStateProperty.all(
-                                  MyColors.instance.redEA132D,
-                                ),
-                                thickness: WidgetStateProperty.all(10),
-                                radius: Radius.circular(10),
-                                trackColor: WidgetStateProperty.all(
-                                  MyColors.instance.redEA132D,
-                                ),
-                              ),
-                              child: const ListFormIdBody(),
-                            ),
+                    body: ListFormIdBody(),
                     bottomNavigationBar: ListFormIdBottom(),
                   ),
                 ),

@@ -14,21 +14,10 @@ class ListFormIdController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
-    await _getAllListNurse();
   }
 
-  Future<void> _getAllListNurse() async {
-    await _listFormIdConnections.getAllListNurse();
-    update();
-  }
-
-  void deleteResponseNurse(int id) {
-    _listFormIdConnections.deleteResponseNurse(id);
-    update();
-  }
-
-  void getSearchId(String value) {
-    _listFormIdConnections.getSearchId(value);
+  void deleteIdForms(String ids) {
+    _listFormIdConnections.deleteIdForms(ids);
     update();
   }
 }

@@ -10,6 +10,7 @@ import 'package:geo_anemia/app/data/models/all_info_videos_model.dart';
 import 'package:geo_anemia/app/data/models/all_surveys_model.dart';
 import 'package:geo_anemia/app/data/models/answers_model.dart';
 import 'package:geo_anemia/app/data/models/calendar_info_model.dart';
+import 'package:geo_anemia/app/data/models/delete_form_id_model.dart';
 import 'package:geo_anemia/app/data/models/delete_response_nurse_model.dart';
 import 'package:geo_anemia/app/data/models/detail_survey_model.dart';
 import 'package:geo_anemia/app/data/models/detail_video_model.dart';
@@ -1026,6 +1027,34 @@ class GeoAnemiaServices {
         }
 
         throw GeoAnemiaException(backendMessage, e.response?.statusCode ?? 500);
+      } else {
+        throw GeoAnemiaException(e.toString(), 500);
+      }
+    }
+  }
+
+  //Borrar por Id Formularios
+  Future<DeleteFormIdModel> postAdminDelete({
+    required List<int> idsToDelete,
+  }) async {
+    try {
+      Map<String, dynamic> requestBody = {};
+
+      if (idsToDelete.length == 1) {
+        requestBody = {'id': idsToDelete.first};
+      } else {
+        requestBody = {'ids': idsToDelete};
+      }
+
+      final data = await _net.post(
+        url: '/api/survey/form-response/admin-delete',
+        map: requestBody,
+      );
+      return DeleteFormIdModel.fromJson(data);
+    } catch (e) {
+      log('Error api postAdminDelete $e');
+      if (e is GeoAnemiaException) {
+        rethrow;
       } else {
         throw GeoAnemiaException(e.toString(), 500);
       }
