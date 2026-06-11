@@ -1052,6 +1052,27 @@ class GeoAnemiaServices {
         map: requestBody,
       );
       return DeleteFormIdModel.fromJson(data);
+    } on DioException catch (e) {
+      // 1. Atrapamos específicamente el error de Dio
+      log('DioException en postAdminDelete: $e');
+
+      // 2. Verificamos si el error es un 404
+      if (e.response?.statusCode == 404) {
+        // Formateamos los IDs para mostrarlos en el mensaje
+        final idsString = idsToDelete.join(', ');
+
+        // Lanzamos tu excepción personalizada para que la UI la muestre
+        throw GeoAnemiaException(
+          "El/los registro(s) con ID: $idsString no existe(n).",
+          404,
+        );
+      }
+
+      // Si es otro error de Dio (ej. 500), lanzamos el mensaje genérico o el que viene en la respuesta
+      throw GeoAnemiaException(
+        e.message ?? "Error de red",
+        e.response?.statusCode ?? 500,
+      );
     } catch (e) {
       log('Error api postAdminDelete $e');
       if (e is GeoAnemiaException) {

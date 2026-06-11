@@ -73,16 +73,7 @@ class ListFormIdConnections {
         idsToDelete: idsList,
       );
       _listFormIdPage.closeDialogLoader();
-      /*Get.snackbar(
-        "Éxito",
-        "${response.detail} con los id ${response.deletedFormResponses}",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );*/
-      // 2. Evaluamos qué nos respondió el backend
+
       final bool hasDeleted =
           response.deletedFormResponses != null &&
           response.deletedFormResponses!.isNotEmpty;
