@@ -103,7 +103,9 @@ class ListFormIdConnections {
       String mensajeResultado = "";
       if (hasDeleted) {
         mensajeResultado +=
-            "Borrados: ${response.deletedFormResponses!.join(', ')}.\n";
+            "Borrado(s): ${response.deletedFormResponses!.join(', ')}.\n";
+
+        _idDeleteController.clear();
       }
       if (hasNotFound) {
         mensajeResultado += "No encontrados: ${response.notFound!.join(', ')}.";

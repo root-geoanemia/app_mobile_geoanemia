@@ -11,11 +11,6 @@ class ListFormIdController extends GetxController {
     _listFormIdConnections = ListFormIdConnections();
   }
 
-  @override
-  void onReady() async {
-    super.onReady();
-  }
-
   void deleteIdForms(String ids) {
     _listFormIdConnections.deleteIdForms(ids);
     update();

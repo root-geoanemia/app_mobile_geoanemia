@@ -1047,7 +1047,8 @@ class GeoAnemiaServices {
       }
 
       final data = await _net.post(
-        url: '/api/survey/form-response/admin-delete',
+        url: '/api/survey/form-response/admin-delete/',
+        token: "Bearer ${UserUtil.getToken()}",
         map: requestBody,
       );
       return DeleteFormIdModel.fromJson(data);

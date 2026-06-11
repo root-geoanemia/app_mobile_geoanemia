@@ -61,6 +61,8 @@ class ListFormIdBody extends StatelessWidget {
                 const SizedBox(height: 40),
                 ButtonWidget(
                   onTap: () {
+                    FocusManager.instance.primaryFocus?.unfocus();
+
                     controller.deleteIdForms(
                       controller.listFormIdConnections.idDeleteController.text,
                     );
