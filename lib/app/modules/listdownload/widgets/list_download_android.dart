@@ -101,26 +101,6 @@ class ListDownloadAndroid extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  //Ya no es necesario porque aparece el otro mensaje
-                  /* if (controller
-                                      .listDownloadConnections
-                                      .listDownload
-                                      .isEmpty)
-                                    Padding(
-                                      padding:
-                                          MyMargins.instance.marginHorizontal25,
-                                      child: Column(
-                                        children: [
-                                          const SizedBox(height: 180),
-                                          Text(
-                                            "No se encuentran tamizajes registrados",
-                                            style: MyStyles.instance.black_20W700,
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-      */
                   if (controller
                       .listDownloadConnections
                       .listDownload

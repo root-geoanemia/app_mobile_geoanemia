@@ -18,10 +18,6 @@ class ErrorUtilPopup {
   }) {
     Get.dialog(
       DialogOneButton(
-        /*title:
-            title == null
-                ? ErrorUtilPopup.getErrorTitle(message)
-                : ErrorUtilPopup.getErrorTitle(title),*/
         title: title ?? ErrorUtilPopup.getErrorTitle(message),
         subtitle:
             (payment || showRawMessage)

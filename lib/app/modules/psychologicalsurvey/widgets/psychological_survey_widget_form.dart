@@ -113,7 +113,6 @@ Widget psychologicalSurveyWidgetForm(
               .id!] ??
           true;
 
-      // 🔥 Identificamos si esta pregunta es la que depende del dropdown de Documento
       final bool isDocumentField =
           question.dependsOnQuestion != null &&
           question.dependsOnQuestion ==
@@ -149,7 +148,7 @@ Widget psychologicalSurveyWidgetForm(
         isTextStyle: MyStyles.instance.redEA132D_14W500,
         isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
         isBackgroundColor: true,
-        //maxLength: question.sizeNumberType,
+
         maxLength: question.maxValue,
         inputFormatters:
             isDocumentField ? [FilteringTextInputFormatter.digitsOnly] : null,
@@ -159,7 +158,6 @@ Widget psychologicalSurveyWidgetForm(
       final int id = question.id!;
       final connections = controller.psychologicalSurveyConnections;
 
-      // 🔹 Distrito
       if (id == connections.districtQuestionId) {
         return ButtonTheme(
           alignedDropdown: true,
@@ -187,9 +185,7 @@ Widget psychologicalSurveyWidgetForm(
         );
       }
 
-      // 🔹 Centro de Salud
       if (id == connections.healthCenterQuestionId) {
-        // Guarda lista completa una sola vez
         if (connections.allHealthCenters.isEmpty) {
           connections.allHealthCenters = question.options!;
         }
@@ -242,29 +238,7 @@ Widget psychologicalSurveyWidgetForm(
             onChanged: (value) {
               if (value == null) return;
               connections.dropDownValues[id] = value;
-              /*for (final q in connections.questionsFormModel.questions ?? []) {
-                if (q.dependsOnQuestion == id) {
-                  connections.enabledStates[q.id!] = value.isNotEmpty;
 
-                  if (value.isEmpty) {
-                    connections.textControllers[q.id!]?.clear();
-                    connections.validationStates[q.id!] = false;
-                  }
-                }
-              }
-              if (value == "DNI") {
-                final dependent = connections.questionsFormModel.questions!
-                    .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxValue = 8;
-              } else if (value == "CE") {
-                final dependent = connections.questionsFormModel.questions!
-                    .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxValue = 9;
-              } else {
-                final dependent = connections.questionsFormModel.questions!
-                    .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxValue = 50;
-              }*/
               connections.evaluateDocumentTypeDependency(value);
               controller.update();
             },
@@ -272,7 +246,6 @@ Widget psychologicalSurveyWidgetForm(
         );
       }
 
-      // 🔹 Otros dropdowns normales
       return ButtonTheme(
         alignedDropdown: true,
         padding: EdgeInsets.zero,
@@ -377,79 +350,18 @@ Widget psychologicalSurveyWidgetForm(
       final urlController =
           controller.psychologicalSurveyConnections.textControllers[id]!;
 
-      // Disparamos la lógica de ubicación si el campo de texto está vacío.
-      // El controlador se actualizará solo y la vista reflejará el cambio al instante.
       if (urlController.text.isEmpty) {
         controller.psychologicalSurveyConnections.fetchLocationAndUpdate(
           urlController,
         );
       }
 
-      /*return FutureBuilder(
-        future:
-            controller.psychologicalSurveyConnections
-                .getCurrentCoordinatesOnce(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.done) {
-            if (snapshot.hasData) {
-              // Una sola vez asigna la coordenada
-              if (urlController.text.isEmpty) {
-                /*urlController.text =
-                    "https://www.google.com/maps?q=${snapshot.data!}";*/
-                if (snapshot.data! == "Permiso denegado permanentemente") {
-                  urlController.text = "https://www.google.com/maps";
-                } else {
-                  urlController.text =
-                      "https://www.google.com/maps?q=${snapshot.data!}";
-                  //controller.psychologicalSurveyConnections.ubication = true;
-                }
-              }
-            }
-            return TextField(
-              style: MyStyles.instance.redEA132D_14W500,
-              controller: urlController,
-              readOnly: true,
-              textAlign: TextAlign.start,
-              cursorColor: MyColors.instance.redEA132D,
-              decoration: InputDecoration(
-                counterText: "",
-                contentPadding: MyMargins.instance.marginHorizontal20Vertical15,
-                filled: true,
-                isDense: true,
-                //fillColor: MyColors.instance.redEA132D.withValues(alpha: 0.1),
-                fillColor: MyColors.instance.greyD9D9D9,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide(
-                    color: MyColors.instance.redEA132D,
-                    width: 1.0,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide(
-                    color: MyColors.instance.redEA132D,
-                    width: 1.0,
-                  ),
-                ),
-                focusColor: MyColors.instance.redEA132D,
-                hintText: question.questionText ?? "Ubicación",
-                hintStyle: MyStyles.instance.greyAEA0A2_14W700,
-                errorStyle: MyStyles.instance.redEA132D_18W600,
-              ),
-            );
-          } else {
-            return const CircularProgressIndicator();
-          }
-        },
-      );*/
       return Visibility(
         visible: false,
         child: TextField(
           style: MyStyles.instance.redEA132D_14W500,
           controller: urlController,
-          readOnly:
-              true, // Lo mantienes en solo lectura para que no lo editen manualmente
+          readOnly: true,
           textAlign: TextAlign.start,
           cursorColor: MyColors.instance.redEA132D,
           decoration: InputDecoration(
@@ -500,6 +412,6 @@ Widget psychologicalSurveyWidgetForm(
         maxLength: question.maxLength,
       );
     default:
-      return SizedBox.shrink(); // Tipo no manejado
+      return SizedBox.shrink();
   }
 }

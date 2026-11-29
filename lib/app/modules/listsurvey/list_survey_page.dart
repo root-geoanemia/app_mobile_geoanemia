@@ -34,13 +34,6 @@ class ListSurveyPage extends StatelessWidget with DialogApi {
                     ),
                     body:
                         (Platform.isIOS)
-                            /*? RawScrollbar(
-                              thumbColor: MyColors.instance.redEA132D,
-                              radius: const Radius.circular(10),
-                              thickness: 10,
-                              thumbVisibility: false,
-                              child: const ListSurveyBody(),
-                            )*/
                             ? const ListSurveyBody()
                             : ScrollbarTheme(
                               data: ScrollbarThemeData(

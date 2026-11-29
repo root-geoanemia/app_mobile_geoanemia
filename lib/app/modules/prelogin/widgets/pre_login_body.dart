@@ -31,21 +31,6 @@ class PreLoginBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
 
-                /*ButtonWidget(
-                      onTap: () {
-                        controller.tapToLoginUser();
-                      },
-                      text: "USUARIO",
-                      width: 200,
-                    ),
-                    const SizedBox(height: 20),
-                    ButtonWidget(
-                      onTap: () {
-                        controller.tapToWelcome();
-                      },
-                      text: "INVITADO",
-                      width: 200,
-                    ),*/
                 InkWell(
                   onTap: () {
                     controller.tapToLoginUser();
@@ -56,7 +41,7 @@ class PreLoginBody extends StatelessWidget {
                     height: 60,
                   ),
                 ),
-                //const SizedBox(height: 10),
+
                 InkWell(
                   onTap: () {
                     controller.tapToWelcome();

@@ -33,10 +33,7 @@ class LoginAdminPage extends StatelessWidget with DialogApi {
                   child: SafeArea(
                     child: Scaffold(
                       backgroundColor: MyColors.instance.white,
-                      /* appBar: const PreferredSize(
-                        preferredSize: Size.fromHeight(65),
-                        child: LoginAppbar(),
-                      ),*/
+
                       body: SingleChildScrollView(
                         physics:
                             isKeyboardOpen

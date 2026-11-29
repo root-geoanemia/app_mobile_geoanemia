@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geo_anemia/app/data/others/dialogs_api.dart';
 import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
-import 'package:geo_anemia/app/modules/login/widgets/login_appbar.dart';
+
 import 'package:geo_anemia/app/modules/login/widgets/login_body.dart';
 import 'package:geo_anemia/app/modules/login/widgets/login_bottom.dart';
 
@@ -33,10 +33,7 @@ class LoginPage extends StatelessWidget with DialogApi {
                   child: SafeArea(
                     child: Scaffold(
                       backgroundColor: MyColors.instance.white,
-                      /* appBar: const PreferredSize(
-                        preferredSize: Size.fromHeight(65),
-                        child: LoginAppbar(),
-                      ),*/
+
                       body: SingleChildScrollView(
                         physics:
                             isKeyboardOpen

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geo_anemia/app/global_widgets/custom_system_bottom_color.dart';
-import 'package:geo_anemia/app/modules/welcome/widgets/welcome_appbar.dart';
 import 'package:geo_anemia/app/modules/welcome/widgets/welcome_body.dart';
 import 'package:geo_anemia/app/modules/welcome/widgets/welcome_bottom.dart';
 import 'package:get/get.dart';
@@ -28,10 +27,7 @@ class WelcomePage extends StatelessWidget {
                   child: Scaffold(
                     backgroundColor: MyColors.instance.white,
                     extendBody: true,
-                    /*appBar: const PreferredSize(
-                      preferredSize: Size.fromHeight(65),
-                      child: WelcomeAppbar(),
-                    ),*/
+
                     body: WelcomeBody(),
                     bottomNavigationBar: WelcomeBottom(),
                   ),

@@ -19,21 +19,6 @@ class UploadFilesBody extends StatelessWidget {
         return RefreshIndicator(
           color: MyColors.instance.redEA132D,
           onRefresh: () async {
-            /*if (controller.uploadFilesConnections.isProcessingUpload) {
-              Get.snackbar(
-                "Procesando...",
-                "El archivo se está procesando en el servidor. Por favor, espera un momento.",
-                snackPosition: SnackPosition.BOTTOM,
-                backgroundColor: Colors.orange, // Un color de advertencia
-                colorText: Colors.white,
-                margin: const EdgeInsets.all(10),
-                duration: const Duration(seconds: 2),
-              );
-              return; // Cancelamos la ejecución del refresh
-            }
-
-            // Si no está procesando, refrescamos normal
-            await controller.refreshData();*/
             await controller.handleSafeRefresh();
           },
           child: Padding(
@@ -41,17 +26,9 @@ class UploadFilesBody extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 5),
-                /*ButtonWidget(
-                  onTap: () {
-                    controller.uploadFiles();
-                  },
-                  text: "Subir archivo",
-                  isRed: true,
-                  isRectangular: true,
-                ),*/
+
                 Row(
                   children: [
-                    // El botón original de Subir archivo (le ponemos Expanded para que tome el espacio disponible)
                     Expanded(
                       child: ButtonWidget(
                         onTap: () {
@@ -62,21 +39,17 @@ class UploadFilesBody extends StatelessWidget {
                         isRectangular: true,
                       ),
                     ),
-                    const SizedBox(width: 10), // Separación
-                    // EL NUEVO BOTÓN DE ACTUALIZAR
+                    const SizedBox(width: 10),
                     InkWell(
                       onTap: () async {
                         await controller.handleSafeRefresh();
                       },
                       child: Container(
-                        height:
-                            58, // Ajusta esta altura para que cuadre con tu ButtonWidget
+                        height: 58,
                         width: 58,
                         decoration: BoxDecoration(
-                          color: MyColors.instance.redEA132D, // Tu color rojo
-                          borderRadius: BorderRadius.circular(
-                            5,
-                          ), // Bordes redondeados
+                          color: MyColors.instance.redEA132D,
+                          borderRadius: BorderRadius.circular(5),
                         ),
                         child: Icon(
                           Icons.refresh,
@@ -91,10 +64,7 @@ class UploadFilesBody extends StatelessWidget {
                 Expanded(
                   child:
                       hasData
-                          ? _buildDataTable(
-                            controller,
-                            listFiles,
-                          ) // Si hay datos, la tabla
+                          ? _buildDataTable(controller, listFiles)
                           : _buildEmptyMessage(),
                 ),
                 if (hasData) ...[
@@ -120,7 +90,6 @@ class UploadFilesBody extends StatelessWidget {
 
 Widget _buildEmptyMessage() {
   return ListView(
-    // ListView para que el RefreshIndicator siga funcionando al deslizar
     children: [
       SizedBox(height: 60),
       Center(
@@ -243,182 +212,179 @@ Widget _buildDataTable(UploadFilesController controller, List listFiles) {
         size: ColumnSize.S,
       ),
     ],
-    rows: List<
-      DataRow
-    >.generate(controller.uploadFilesConnections.listFilesDownloadsModel.length, (
-      index,
-    ) {
-      // 1. Obtenemos el elemento actual de la lista
-      final file =
-          controller.uploadFilesConnections.listFilesDownloadsModel[index];
-      bool isSuccess = file.status == Status.SUCCESS;
-      bool isPartial = file.status == Status.PARTIAL_SUCCESS;
-      bool hasErrorFile = file.errorFile != null && file.errorFile!.isNotEmpty;
+    rows: List<DataRow>.generate(
+      controller.uploadFilesConnections.listFilesDownloadsModel.length,
+      (index) {
+        final file =
+            controller.uploadFilesConnections.listFilesDownloadsModel[index];
+        bool isSuccess = file.status == Status.SUCCESS;
+        bool isPartial = file.status == Status.PARTIAL_SUCCESS;
+        bool hasErrorFile =
+            file.errorFile != null && file.errorFile!.isNotEmpty;
 
-      // Configuramos las propiedades visuales según el estado
-      IconData statusIcon;
-      Color statusColor;
-      TextStyle statusStyle;
+        IconData statusIcon;
+        Color statusColor;
+        TextStyle statusStyle;
 
-      if (isSuccess) {
-        statusIcon = Icons.check_circle;
-        statusColor = Colors.green;
-        statusStyle = MyStyles.instance.greenSuccess_14W700;
-      } else if (isPartial) {
-        statusIcon = Icons.warning_rounded; // Triángulo de warning
-        statusColor = Colors.orange; // Amarillo/Naranja
-        statusStyle = MyStyles.instance.redEA132D_14W700.copyWith(
-          color: Colors.orange,
-        ); // Usa un estilo base y cámbiale el color, o crea uno nuevo en MyStyles
-      } else {
-        statusIcon = Icons.error;
-        statusColor = Colors.red;
-        statusStyle = MyStyles.instance.redEA132D_14W700;
-      }
-      return DataRow(
-        cells: [
-          DataCell(
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Center(
-                child: Text(
-                  file.id?.toString() ?? (index + 1).toString(),
-                  style: MyStyles.instance.black_14W500,
-                  textAlign: TextAlign.center,
+        if (isSuccess) {
+          statusIcon = Icons.check_circle;
+          statusColor = Colors.green;
+          statusStyle = MyStyles.instance.greenSuccess_14W700;
+        } else if (isPartial) {
+          statusIcon = Icons.warning_rounded;
+          statusColor = Colors.orange;
+          statusStyle = MyStyles.instance.redEA132D_14W700.copyWith(
+            color: Colors.orange,
+          );
+        } else {
+          statusIcon = Icons.error;
+          statusColor = Colors.red;
+          statusStyle = MyStyles.instance.redEA132D_14W700;
+        }
+        return DataRow(
+          cells: [
+            DataCell(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Center(
+                  child: Text(
+                    file.id?.toString() ?? (index + 1).toString(),
+                    style: MyStyles.instance.black_14W500,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
             ),
-          ),
 
-          DataCell(
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.insert_drive_file,
-                      color: MyColors.instance.blueLink,
-                      size: 16,
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        file.originalFilename ?? 'Archivo desconocido',
-                        style: MyStyles.instance.blueLink_14W500,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                        textAlign: TextAlign.center,
+            DataCell(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Center(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.insert_drive_file,
+                        color: MyColors.instance.blueLink,
+                        size: 16,
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            onTap: () {
-              if (file.originalFile != null) {
-                controller.downloadFile(file.originalFile!);
-              }
-            },
-          ),
-          DataCell(
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Center(
-                child: Text(
-                  file.created != null
-                      ? '${file.created!.day}/${file.created!.month}/${file.created!.year}'
-                      : '-',
-                  style: MyStyles.instance.black_14W500,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-          ),
-          DataCell(
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(statusIcon, color: statusColor, size: 20),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        file.statusDisplay ??
-                            (isSuccess
-                                ? 'Éxito Total'
-                                : (isPartial ? 'Éxito Parcial' : 'Error')),
-                        style: statusStyle,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          DataCell(
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Center(
-                child:
-                    !hasErrorFile
-                        ? Text(
-                          '-',
-                          style: MyStyles.instance.black_14W500,
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          file.originalFilename ?? 'Archivo desconocido',
+                          style: MyStyles.instance.blueLink_14W500,
+                          softWrap: true,
+                          overflow: TextOverflow.visible,
                           textAlign: TextAlign.center,
-                        )
-                        : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.file_download,
-                              color: MyColors.instance.blueLink,
-                              size: 16,
-                            ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                file.errorFile!.split('/').last,
-                                style: MyStyles.instance.blueLink_14W500,
-                                softWrap: true,
-                                overflow: TextOverflow.visible,
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ],
                         ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
 
-            onTap:
-                !hasErrorFile
-                    ? null
-                    : () {
-                      // Descarga el archivo de error específico
-                      controller.downloadFile(file.errorFile!);
-                    },
-          ),
-          DataCell(
-            Center(
-              child: IconButton(
-                icon: const Icon(Icons.delete_outline, color: Colors.red),
-                padding: EdgeInsets.only(left: 10),
-                constraints: const BoxConstraints(),
-                onPressed: () {
-                  controller.deleteFile(file.id!);
-                },
+              onTap: () {
+                if (file.originalFile != null) {
+                  controller.downloadFile(file.originalFile!);
+                }
+              },
+            ),
+            DataCell(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Center(
+                  child: Text(
+                    file.created != null
+                        ? '${file.created!.day}/${file.created!.month}/${file.created!.year}'
+                        : '-',
+                    style: MyStyles.instance.black_14W500,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
-      );
-    }),
+            DataCell(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Center(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(statusIcon, color: statusColor, size: 20),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          file.statusDisplay ??
+                              (isSuccess
+                                  ? 'Éxito Total'
+                                  : (isPartial ? 'Éxito Parcial' : 'Error')),
+                          style: statusStyle,
+                          softWrap: true,
+                          overflow: TextOverflow.visible,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            DataCell(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Center(
+                  child:
+                      !hasErrorFile
+                          ? Text(
+                            '-',
+                            style: MyStyles.instance.black_14W500,
+                            textAlign: TextAlign.center,
+                          )
+                          : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.file_download,
+                                color: MyColors.instance.blueLink,
+                                size: 16,
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  file.errorFile!.split('/').last,
+                                  style: MyStyles.instance.blueLink_14W500,
+                                  softWrap: true,
+                                  overflow: TextOverflow.visible,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                ),
+              ),
+
+              onTap:
+                  !hasErrorFile
+                      ? null
+                      : () {
+                        controller.downloadFile(file.errorFile!);
+                      },
+            ),
+            DataCell(
+              Center(
+                child: IconButton(
+                  icon: const Icon(Icons.delete_outline, color: Colors.red),
+                  padding: EdgeInsets.only(left: 10),
+                  constraints: const BoxConstraints(),
+                  onPressed: () {
+                    controller.deleteFile(file.id!);
+                  },
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
   );
 }

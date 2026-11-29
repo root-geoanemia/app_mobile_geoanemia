@@ -57,8 +57,6 @@ class Question {
   bool? isRequired;
   Category? category;
   String? typeQuestion;
-  //int? sizeNumberType;
-  //int? sizeTextType;
   int? minLength;
   int? maxLength;
   int? minValue;

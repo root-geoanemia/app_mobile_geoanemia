@@ -52,45 +52,15 @@ class ListSurveysConnections {
     }
   }
 
-  /*void downloadSurvey(int idDetailSurvey) async {
-    _listSurveyPage.openDialogLoader();
-    rootExcel = await GeoAnemiaServices.instance.downloadExcel(idDetailSurvey);
-    _listSurveyPage.closeDialogLoader();
-    if (rootExcel == "null") {
-      Get.dialog(
-        barrierDismissible: false,
-        Center(
-          child: MessageInfo(
-            text: "Ocurrió un error al descargar el archivo",
-            button: MyImages.instance.buttonBack,
-            onTap: () {
-              Get.back();
-            },
-          ),
-        ),
-      );
-    } else {
-      Get.snackbar(
-        "Descarga completada",
-        "El archivo se descargó exitosamente",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: MyColors.instance.redEA132D,
-        colorText: MyColors.instance.white,
-        margin: const EdgeInsets.all(10),
-        duration: const Duration(seconds: 3),
-      );
-    }
-  }*/
   void downloadSurvey(int idDetailSurvey) async {
     _listSurveyPage.openDialogLoader();
 
     try {
-      // 1. Intentamos hacer la descarga
       rootExcel = await GeoAnemiaServices.instance.downloadExcel(
         idDetailSurvey,
       );
       _listSurveyPage.closeDialogLoader();
-      // 2. Evaluamos el resultado manual que definiste en tu servicio
+
       if (rootExcel == "null") {
         Get.dialog(
           barrierDismissible: false,
@@ -116,12 +86,11 @@ class ListSurveysConnections {
         );
       }
     } on GeoAnemiaException catch (e) {
-      // 3. Atrapamos el error real del servidor o de red
       Get.dialog(
         barrierDismissible: false,
         Center(
           child: MessageInfo(
-            text: e.toString(), // Mostramos el mensaje de error de tu excepción
+            text: e.toString(),
             button: MyImages.instance.buttonBack,
             onTap: () {
               Get.back();
@@ -130,9 +99,7 @@ class ListSurveysConnections {
         ),
       );
     } catch (e) {
-      // 5. Buena práctica: Atrapar cualquier otro error no controlado
       _listSurveyPage.closeDialogLoader();
-      // Opcional: Mostrar un error genérico aquí si ocurre algo raro
     }
   }
 

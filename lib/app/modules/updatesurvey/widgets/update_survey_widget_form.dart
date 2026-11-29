@@ -102,7 +102,7 @@ Widget updateSurveyWidgetForm(
       final bool isEnabled =
           controller.updateSurveyConnections.enabledStates[question.id!] ??
           true;
-      // 🔥 Identificamos si esta pregunta es la que depende del dropdown de Documento
+
       final bool isDocumentField =
           question.dependsOnQuestion != null &&
           question.dependsOnQuestion ==
@@ -134,7 +134,7 @@ Widget updateSurveyWidgetForm(
         isTextStyle: MyStyles.instance.redEA132D_14W500,
         isTextStyleHint: MyStyles.instance.greyAEA0A2_14W700,
         isBackgroundColor: true,
-        //maxLength: question.sizeNumberType,
+
         maxLength: question.maxValue,
         inputFormatters:
             isDocumentField ? [FilteringTextInputFormatter.digitsOnly] : null,
@@ -174,7 +174,6 @@ Widget updateSurveyWidgetForm(
       }
 
       if (id == connections.healthCenterQuestionId) {
-        // Guarda lista completa una sola vez
         if (connections.allHealthCenters.isEmpty) {
           connections.allHealthCenters = question.options!;
 
@@ -233,41 +232,9 @@ Widget updateSurveyWidgetForm(
                   );
                 }).toList(),
             onChanged: (value) {
-              /*connections.dropDownValues[id] = value;
-              connections.enabledStates[4] = true;
-              if (connections.dropDownValues[id] == "DNI") {
-                connections.questionsFormModel.questions![4].maxLength = 8;
-              } else if (connections.dropDownValues[id] == "CE") {
-                connections.questionsFormModel.questions![4].maxLength = 9;
-              } else {
-                connections.questionsFormModel.questions![4].maxLength = 50;
-              }
-              controller.update();*/
               if (value == null) return;
               connections.dropDownValues[id] = value;
-              /*for (final q in connections.questionsFormModel.questions ?? []) {
-                if (q.dependsOnQuestion == id) {
-                  connections.enabledStates[q.id!] = value.isNotEmpty;
 
-                  if (value.isEmpty) {
-                    connections.textControllers[q.id!]?.clear();
-                    connections.validationStates[q.id!] = false;
-                  }
-                }
-              }
-              if (value == "DNI") {
-                final dependent = connections.questionsFormModel.questions!
-                    .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxValue = 8;
-              } else if (value == "CE") {
-                final dependent = connections.questionsFormModel.questions!
-                    .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxValue = 9;
-              } else {
-                final dependent = connections.questionsFormModel.questions!
-                    .firstWhere((q) => q.dependsOnQuestion == id);
-                dependent.maxValue = 50;
-              }*/
               connections.evaluateDocumentTypeDependency(value);
               controller.update();
             },
@@ -280,11 +247,7 @@ Widget updateSurveyWidgetForm(
         padding: EdgeInsets.zero,
         child: DrowpdownWidget(
           textHint: question.questionText ?? "list",
-          /*DropdownButtonFormField<String>(
-          hint: Text(
-            question.questionText ?? "list",
-            style: MyStyles.instance.greyAEA0A2_14W700,
-          ), */
+
           value: selectedValue,
           items:
               options.map<DropdownMenuItem<String>>((option) {
@@ -389,16 +352,12 @@ Widget updateSurveyWidgetForm(
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData) {
-              // Una sola vez asigna la coordenada
               if (urlController.text.isEmpty) {
-                /*urlController.text =
-                    "https://www.google.com/maps?q=${snapshot.data!}";*/
                 if (snapshot.data! == "Permiso denegado permanentemente") {
                   urlController.text = "https://www.google.com/maps";
                 } else {
                   urlController.text =
                       "https://www.google.com/maps?q=${snapshot.data!}";
-                  //controller.psychologicalSurveyConnections.ubication = true;
                 }
               }
             }
@@ -413,7 +372,7 @@ Widget updateSurveyWidgetForm(
                 contentPadding: MyMargins.instance.marginHorizontal20Vertical15,
                 filled: true,
                 isDense: true,
-                //fillColor: MyColors.instance.redEA132D.withValues(alpha: 0.1),
+
                 fillColor: MyColors.instance.greyD9D9D9,
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
@@ -460,6 +419,6 @@ Widget updateSurveyWidgetForm(
         maxLength: question.maxLength,
       );
     default:
-      return SizedBox.shrink(); // Tipo no manejado
+      return SizedBox.shrink();
   }
 }

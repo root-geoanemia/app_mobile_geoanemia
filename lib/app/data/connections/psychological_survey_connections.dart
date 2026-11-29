@@ -50,8 +50,8 @@ class PsychologicalSurveyConnections {
 
   List<Option> allHealthCenters = [];
   List<Option> filteredHealthCenters = [];
-  int districtQuestionId = 1; // ID real de Distrito
-  int healthCenterQuestionId = 2; // ID real de Centro de Salud
+  int districtQuestionId = 1;
+  int healthCenterQuestionId = 2;
   int typeDocument = 50;
 
   bool _hasShownLocationDialog = false;
@@ -69,7 +69,7 @@ class PsychologicalSurveyConnections {
       final response =
           await GeoAnemiaServices.instance.getAllQuestionsFormFirst();
       _questionsFormModel = response;
-      // ⚠️ Asegúrate de que no sea null
+
       final questions = _questionsFormModel.questions ?? [];
       initDynamicControllers(questions);
       _loading = false;
@@ -88,7 +88,7 @@ class PsychologicalSurveyConnections {
         focusNodes[id] = FocusNode();
       }
       if (!validationStates.containsKey(id)) {
-        validationStates[id] = false; // o false si quieres que inicie inválido
+        validationStates[id] = false;
       }
       if (!dateControllers.containsKey(id)) {
         dateControllers[id] = TextEditingController();
@@ -100,59 +100,18 @@ class PsychologicalSurveyConnections {
     }
   }
 
-  /*void validateField(int id, String value, {bool isRequired = true}) {
-    // IDs que requieren mínimo 2 letras
-    const minTwoLettersIds = [5, 6, 7];
-
-    // ID que requiere mínimo 8 y máximo 9 dígitos
-    const phoneId = 4;
-
-    if (!isRequired) {
-      validationStates[id] = true;
-      return;
-    }
-
-    // 🔹 Validación especial
-    if (minTwoLettersIds.contains(id)) {
-      validationStates[id] = value.trim().length >= 2;
-      return;
-    }
-
-    // 🔹 Validación especial número (id 4)
-    if (id == phoneId) {
-      final length = value.trim().length;
-      validationStates[id] = length >= 8 && length <= 9;
-      return;
-    }
-
-    validationStates[id] = value.trim().isNotEmpty;
-
-    for (var question in _questionsFormModel.questions ?? []) {
-      if (question.dependsOnQuestion == id) {
-        enabledStates[question.id!] = value.isNotEmpty;
-        if (value.isEmpty) {
-          textControllers[question.id!]?.clear();
-          validationStates[question.id!] = false;
-        }
-      }
-    }
-
-    Get.find<PsychologicalSurveyController>().update();
-  }*/
   void validateField(int id, String value, {bool isRequired = true}) {
     // 🔹 Buscar la pregunta
     final question = _questionsFormModel.questions!.firstWhere(
       (q) => q.id == id,
     );
 
-    // 🔹 Si no es obligatorio → válido
     if (!isRequired) {
       validationStates[id] = true;
       Get.find<PsychologicalSurveyController>().update();
       return;
     }
 
-    // 🔹 Validación dinámica backend
     if (question.minLength != null || question.maxLength != null) {
       final len = value.trim().length;
       final min = question.minLength ?? 0;
@@ -164,7 +123,6 @@ class PsychologicalSurveyConnections {
       return;
     }
 
-    // 🔹 Validación por defecto
     validationStates[id] = value.trim().isNotEmpty;
 
     Get.find<UpdateSurveyController>().update();
@@ -179,45 +137,15 @@ class PsychologicalSurveyConnections {
       final selectedDate = args.value as DateTime;
       final formatted = DateFormat('yyyy-MM-dd').format(selectedDate);
       dateControllers[id]?.text = formatted;
-      validationStates[id] = true; // Puedes validar aquí si es obligatorio
+      validationStates[id] = true;
       calendarVisibility[id] = false;
 
-      // ✅ Calcula edad en meses si hay una pregunta calculated
       if (id == 10) {
         _calculateAgeInMonths(selectedDate);
       }
     }
   }
 
-  /*Future<String> getCurrentCoordinatesOnce() {
-    _coordinatesFuture ??= getCurrentCoordinates();
-    return _coordinatesFuture!;
-  }
-
-  Future<String> getCurrentCoordinates() async {
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      return 'GPS desactivado';
-    }
-
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return 'Permiso denegado';
-      }
-    }
-
-    if (permission == LocationPermission.deniedForever) {
-      return 'Permiso denegado permanentemente';
-    }
-
-    Position position = await Geolocator.getCurrentPosition(
-      locationSettings: LocationSettings(accuracy: LocationAccuracy.best),
-    );
-
-    return '${position.latitude},${position.longitude}';
-  }*/
   Future<void> fetchLocationAndUpdate(
     TextEditingController urlController,
   ) async {
@@ -229,10 +157,8 @@ class PsychologicalSurveyConnections {
         _hasShownLocationDialog = true;
       }
 
-      //urlController.text = 'Esperando a que actives el GPS...';
       urlController.text = '';
 
-      // Escucha si el usuario prende el GPS
       _gpsStreamSubscription ??= Geolocator.getServiceStatusStream().listen((
         ServiceStatus status,
       ) {
@@ -270,10 +196,8 @@ class PsychologicalSurveyConnections {
   }
 
   void disposeConnections() {
-    // 1. Apagamos el escuchador del GPS
     _gpsStreamSubscription?.cancel();
 
-    // 2. Liberamos la memoria de todos los controladores de texto y focos
     textControllers.forEach((key, controller) => controller.dispose());
     dateControllers.forEach((key, controller) => controller.dispose());
     focusNodes.forEach((key, node) => node.dispose());
@@ -302,98 +226,6 @@ class PsychologicalSurveyConnections {
     );
   }
 
-  /*void validAnswers() {
-    isValidForm = true; // Comenzamos asumiendo que todo está bien
-    for (var question in _questionsFormModel.questions ?? []) {
-      final id = question.id!;
-      final required = question.isRequired ?? false;
-
-      if (!required) continue;
-
-      switch (question.typeQuestion) {
-        case 'text':
-          final value = textControllers[id]?.text.trim() ?? '';
-
-          // 🔹 Validación especial: mínimo 2 letras
-          if ([5, 6, 7].contains(id)) {
-            if (value.length < 2) {
-              isValidForm = false;
-              validationStates[id] = false;
-            } else {
-              validationStates[id] = true;
-            }
-            break;
-          }
-
-          // 🔹 Validación normal
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-        case 'number':
-          final value = textControllers[id]?.text.trim() ?? '';
-
-          // 🔹 Validación especial id 4
-          if (id == 4) {
-            if (value.length < 8 || value.length > 9) {
-              isValidForm = false;
-              validationStates[id] = false;
-            } else {
-              validationStates[id] = true;
-            }
-            break;
-          }
-
-          // 🔹 Validación normal
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-        case 'calculated':
-        case 'url':
-          final value = textControllers[id]?.text.trim() ?? '';
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-
-        case 'list':
-          final value = dropDownValues[id];
-          if (value == null || value.isEmpty) {
-            isValidForm = false;
-          }
-          break;
-
-        case 'date':
-          final value = dateControllers[id]?.text.trim() ?? '';
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-
-        /*case 'calculated':
-          // Puedes decidir si validas o no los calculados
-          break;*/
-
-        default:
-          // Otros tipos si existen
-          break;
-      }
-    }
-  }*/
-
   void validAnswers() {
     isValidForm = true;
 
@@ -401,15 +233,9 @@ class PsychologicalSurveyConnections {
       final id = question.id!;
       final required = question.isRequired ?? false;
 
-      // 🔹 Si está deshabilitada por dependencia → inválida
-      /*if (enabledStates[id] == false) {
-        isValidForm = false;
-        validationStates[id] = false;
-        continue;
-      }*/
       if (enabledStates[id] == false) {
-        validationStates[id] = true; // se considera válida
-        continue; // se ignora completamente
+        validationStates[id] = true;
+        continue;
       }
 
       String value = '';
@@ -434,15 +260,14 @@ class PsychologicalSurveyConnections {
           break;
       }
 
-      // ✅ VALIDACIÓN EXCLUSIVA PARA LIST
       if (question.typeQuestion == 'list') {
         validationStates[id] = !required || value.isNotEmpty;
         if (!validationStates[id]!) {
           isValidForm = false;
         }
-        continue; // ⛔ no pasa a validateField
+        continue;
       }
-      // 👇 UNA sola validación
+
       validateField(id, value, isRequired: required);
 
       if (validationStates[id] == false) {
@@ -491,43 +316,7 @@ class PsychologicalSurveyConnections {
                 Get.back();
                 cancelSurvey();
               },
-              /*onTap2: () async {
-                _psychologicalSurveyPage.openDialogLoader(
-                  colorLoader: ColorLoader.red,
-                );
-                rootExcel = await GeoAnemiaServices.instance.downloadExcel(
-                  _responseSurveyForm.id!,
-                );
-                _psychologicalSurveyPage.closeDialogLoader();
-                if (rootExcel == "null") {
-                  Get.dialog(
-                    barrierDismissible: false,
-                    Center(
-                      child: MessageInfo(
-                        text: "Ocurrió un error al descargar el archivo",
-                        button: MyImages.instance.buttonBack,
-                        onTap: () {
-                          Get.back();
-                        },
-                      ),
-                    ),
-                  );
-                } else {
-                  Get.back();
-                  Get.snackbar(
-                    "Descarga completada",
-                    "El archivo se descargó exitosamente",
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: MyColors.instance.redEA132D,
-                    colorText: MyColors.instance.white,
-                    margin: const EdgeInsets.all(10),
-                    duration: const Duration(seconds: 3),
-                  );
-                  //shareDownloadedFile(rootExcel);
-                  //Sirve para regresar al menú principal
-                  cancelSurvey();
-                }
-              },*/
+
               onTap2: () async {
                 try {
                   _psychologicalSurveyPage.openDialogLoader(
@@ -595,7 +384,6 @@ class PsychologicalSurveyConnections {
                 button: MyImages.instance.buttonBack,
                 onTap: () {
                   Get.back();
-                  //Get.back();
                 },
               ),
             ),
@@ -616,7 +404,6 @@ class PsychologicalSurveyConnections {
                 button: MyImages.instance.buttonBack,
                 onTap: () {
                   Get.back();
-                  //Get.back();
                 },
               ),
             ),
@@ -645,7 +432,6 @@ class PsychologicalSurveyConnections {
 
     for (int i = 0; i < questions.length; i++) {
       if (questions[i].id == currentId) {
-        // Si es el último, simplemente unfocus
         if (i == questions.length - 1) {
           FocusScope.of(context).unfocus();
           return;
@@ -654,7 +440,6 @@ class PsychologicalSurveyConnections {
         final nextQuestion = questions[i + 1];
         final nextId = nextQuestion.id!;
 
-        // Si el siguiente es text o number, hacemos focus
         if (nextQuestion.typeQuestion == 'text' ||
             nextQuestion.typeQuestion == 'number') {
           final nextFocusNode = focusNodes[nextId];
@@ -664,14 +449,13 @@ class PsychologicalSurveyConnections {
             FocusScope.of(context).unfocus();
           }
         } else {
-          // Si el siguiente no es de tipo text/number, hacemos unfocus
           FocusScope.of(context).unfocus();
         }
 
         return;
       }
     }
-    // Si no encontró el id, por seguridad hacemos unfocus
+
     FocusScope.of(context).unfocus();
   }
 
@@ -780,10 +564,8 @@ class PsychologicalSurveyConnections {
   void evaluateDocumentTypeDependency(String value) {
     for (final q in _questionsFormModel.questions ?? []) {
       if (q.dependsOnQuestion == typeDocument) {
-        // 1. Habilita o deshabilita el input
         enabledStates[q.id!] = value.isNotEmpty;
 
-        // 2. Si se vació, limpiamos el campo
         if (value.isEmpty) {
           textControllers[q.id!]?.clear();
           validationStates[q.id!] = false;
@@ -791,7 +573,6 @@ class PsychologicalSurveyConnections {
       }
     }
 
-    // 3. Configuramos el tamaño máximo (8 para DNI, 9 para CE)
     try {
       final dependent = _questionsFormModel.questions!.firstWhere(
         (q) => q.dependsOnQuestion == typeDocument,

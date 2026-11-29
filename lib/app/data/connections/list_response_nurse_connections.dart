@@ -60,20 +60,14 @@ class ListResponseNurseConnections {
   void _eraseAllAnswers() async {
     RxDouble progress = 0.0.obs;
 
-    // Mostrar dialog con barra de progreso
     Get.dialog(
       barrierDismissible: false,
       Center(child: MessageInfoLoading(progress: progress)),
     );
 
     try {
-      // Simular progreso mientras backend responde
-
       Future backendCall = GeoAnemiaServices.instance.deleteAllResponseNurse();
-      /*Future backendCall = Future.delayed(
-        const Duration(seconds: 3),
-        //() => throw Exception("Simulated backend error"),
-      );*/
+
       while (progress.value < 0.9) {
         await Future.delayed(const Duration(milliseconds: 200));
         progress.value += 0.08;
@@ -118,7 +112,6 @@ class ListResponseNurseConnections {
         duration: const Duration(seconds: 3),
       );
     } catch (e) {
-      // ✅ Este catch genérico atrapa cualquier OTRO error (ej. se cayó el internet, error de formato, etc.)
       Get.back();
       Get.snackbar(
         "Error",
@@ -179,18 +172,4 @@ class ListResponseNurseConnections {
       ErrorUtilPopup.popUpError("Error inesperado", showRawMessage: true);
     }
   }
-
-  /*Future<void> deleteAllResponseNurse() async {
-    _listResponseNursePage.openDialogLoader(colorLoader: ColorLoader.red);
-    try {
-      await GeoAnemiaServices.instance.deleteAllResponseNurse();
-      _listResponseNursePage.closeDialogLoader();
-    } on GeoAnemiaException catch (e) {
-      _listResponseNursePage.closeDialogLoader();
-      ErrorUtilPopup.popUpError(e.msg, showRawMessage: false);
-    } catch (e) {
-      _listResponseNursePage.closeDialogLoader();
-      ErrorUtilPopup.popUpError("Error inesperado", showRawMessage: false);
-    }
-  }*/
 }

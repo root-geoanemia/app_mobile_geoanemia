@@ -70,7 +70,7 @@ class UpdateSurveyConnections {
     try {
       final response = await GeoAnemiaServices.instance.getAllQuestionsForm();
       _questionsFormModel = response;
-      // ⚠️ Asegúrate de que no sea null
+
       final questions = _questionsFormModel.questions ?? [];
       initDynamicControllers(questions);
       _loading = false;
@@ -84,9 +84,9 @@ class UpdateSurveyConnections {
     try {
       final response = await GeoAnemiaServices.instance.getAnswers(idSurvey);
       _answersModel = response;
-      // ⚠️ Asegúrate de que no sea null
+
       final answers = _answersModel.answers ?? [];
-      // Recorremos todas las respuestas y las asignamos
+
       for (var answer in answers) {
         final id = answer.questionId;
         final value = answer.value;
@@ -105,14 +105,12 @@ class UpdateSurveyConnections {
 
         // 3. Date
         if (dateControllers.containsKey(id)) {
-          dateControllers[id]!.text =
-              value; // asume que backend devuelve "yyyy-MM-dd"
+          dateControllers[id]!.text = value;
         }
         // LIST (Dropdown)
         if (answer.questionType == "list") {
-          // Si hay valor guardado lo usamos, sino tomamos la primera opción
           dropDownValues[id] = answer.value;
-          // 🔥 NUEVO: Si la respuesta que cargamos es el Tipo de Documento, ejecutamos la lógica para habilitar su campo de texto
+
           if (id == typeDocument && answer.value != null) {
             evaluateDocumentTypeDependency(answer.value!);
           }
@@ -120,30 +118,14 @@ class UpdateSurveyConnections {
 
         // URL
         if (answer.questionType == "url") {
-          textControllers[id] = TextEditingController(
-            text: answer.value ?? "", // Si ya hay una respuesta guardada
-          );
-          // Si no hay respuesta, más adelante tu FutureBuilder llenará la URL
+          textControllers[id] = TextEditingController(text: answer.value ?? "");
         }
 
-        // CALCULATED
-
-        /*if (answer.questionType == "date" &&
-            answer.questionText == "Fecha de Nacimiento") {
-          for (int i = 0; i < _answersModel.answers!.length; i++) {
-            if (_questionsFormModel.questions![i].id == 11) {
-              _calculateAgeInMonths(DateTime.parse(answer.value!));
-            }
-          }
-        }*/
-        // DATE → Fecha de nacimiento
         if (answer.questionType == "date" && answer.questionId == 10) {
           final birthDate = DateTime.parse(answer.value!);
 
-          // llenar el campo fecha
           dateControllers[10]?.text = answer.value!;
 
-          // ✅ calcular edad automáticamente
           _calculateAgeInMonths(birthDate);
         }
       }
@@ -153,8 +135,6 @@ class UpdateSurveyConnections {
       ErrorUtilPopup.popUpError(e.toString());
     }
   }
-
-  // ejemplo de función para calculados
 
   void initDynamicControllers(List<Question> questions) {
     for (var question in questions) {
@@ -167,7 +147,7 @@ class UpdateSurveyConnections {
         focusNodes[id] = FocusNode();
       }
       if (!validationStates.containsKey(id)) {
-        validationStates[id] = false; // o false si quieres que inicie inválido
+        validationStates[id] = false;
       }
       if (!dateControllers.containsKey(id)) {
         dateControllers[id] = TextEditingController();
@@ -180,47 +160,17 @@ class UpdateSurveyConnections {
     }
   }
 
-  /*void validateField(int id, String value, {bool isRequired = true}) {
-    const minTwoLettersIds = [5, 6, 7];
-
-    // ID que requiere mínimo 8 y máximo 9 dígitos
-    const phoneId = 4;
-
-    if (!isRequired) {
-      validationStates[id] = true;
-      return;
-    }
-
-    // 🔹 Validación especial
-    if (minTwoLettersIds.contains(id)) {
-      validationStates[id] = value.trim().length >= 2;
-      return;
-    }
-
-    // 🔹 Validación especial número (id 4)
-    if (id == phoneId) {
-      final length = value.trim().length;
-      validationStates[id] = length >= 8 && length <= 9;
-      return;
-    }
-
-    validationStates[id] = value.trim().isNotEmpty;
-  }*/
-
   void validateField(int id, String value, {bool isRequired = true}) {
-    // 🔹 Buscar la pregunta
     final question = _questionsFormModel.questions!.firstWhere(
       (q) => q.id == id,
     );
 
-    // 🔹 Si no es obligatorio → válido
     if (!isRequired) {
       validationStates[id] = true;
       Get.find<UpdateSurveyController>().update();
       return;
     }
 
-    // 🔹 Validación dinámica backend
     if (question.minLength != null || question.maxLength != null) {
       final len = value.trim().length;
       final min = question.minLength ?? 0;
@@ -232,7 +182,6 @@ class UpdateSurveyConnections {
       return;
     }
 
-    // 🔹 Validación por defecto
     validationStates[id] = value.trim().isNotEmpty;
 
     Get.find<UpdateSurveyController>().update();
@@ -247,10 +196,9 @@ class UpdateSurveyConnections {
       final selectedDate = args.value as DateTime;
       final formatted = DateFormat('yyyy-MM-dd').format(selectedDate);
       dateControllers[id]?.text = formatted;
-      validationStates[id] = true; // Puedes validar aquí si es obligatorio
+      validationStates[id] = true;
       calendarVisibility[id] = false;
 
-      // ✅ Calcula edad en meses si hay una pregunta calculated
       if (id == 10) {
         _calculateAgeInMonths(selectedDate);
       }
@@ -310,97 +258,6 @@ class UpdateSurveyConnections {
     );
   }
 
-  /*void validAnswers() {
-    isValidForm = true; // Comenzamos asumiendo que todo está bien
-    for (var question in _questionsFormModel.questions ?? []) {
-      final id = question.id!;
-      final required = question.isRequired ?? false;
-
-      if (!required) continue;
-
-      switch (question.typeQuestion) {
-        case 'text':
-          final value = textControllers[id]?.text.trim() ?? '';
-
-          // 🔹 Validación especial: mínimo 2 letras
-          if ([5, 6, 7].contains(id)) {
-            if (value.length < 2) {
-              isValidForm = false;
-              validationStates[id] = false;
-            } else {
-              validationStates[id] = true;
-            }
-            break;
-          }
-
-          // 🔹 Validación normal
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-        case 'number':
-          final value = textControllers[id]?.text.trim() ?? '';
-
-          // 🔹 Validación especial id 4
-          if (id == 4) {
-            if (value.length < 8 || value.length > 9) {
-              isValidForm = false;
-              validationStates[id] = false;
-            } else {
-              validationStates[id] = true;
-            }
-            break;
-          }
-
-          // 🔹 Validación normal
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-        case 'calculated':
-        case 'url':
-          final value = textControllers[id]?.text.trim() ?? '';
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-
-        case 'list':
-          final value = dropDownValues[id];
-          if (value == null || value.isEmpty) {
-            isValidForm = false;
-          }
-          break;
-
-        case 'date':
-          final value = dateControllers[id]?.text.trim() ?? '';
-          if (value.isEmpty) {
-            isValidForm = false;
-            validationStates[id] = false;
-          } else {
-            validationStates[id] = true;
-          }
-          break;
-
-        /*case 'calculated':
-          // Puedes decidir si validas o no los calculados
-          break;*/
-
-        default:
-          // Otros tipos si existen
-          break;
-      }
-    }
-  }*/
   void validAnswers() {
     isValidForm = true;
 
@@ -408,15 +265,9 @@ class UpdateSurveyConnections {
       final id = question.id!;
       final required = question.isRequired ?? false;
 
-      // 🔹 Si está deshabilitada por dependencia → inválida
-      /*if (enabledStates[id] == false) {
-        isValidForm = false;
-        validationStates[id] = false;
-        continue;
-      }*/
       if (enabledStates[id] == false) {
-        validationStates[id] = true; // se considera válida
-        continue; // se ignora completamente
+        validationStates[id] = true;
+        continue;
       }
 
       String value = '';
@@ -441,15 +292,14 @@ class UpdateSurveyConnections {
           break;
       }
 
-      // ✅ VALIDACIÓN EXCLUSIVA PARA LIST
       if (question.typeQuestion == 'list') {
         validationStates[id] = !required || value.isNotEmpty;
         if (!validationStates[id]!) {
           isValidForm = false;
         }
-        continue; // ⛔ no pasa a validateField
+        continue;
       }
-      // 👇 UNA sola validación
+
       validateField(id, value, isRequired: required);
 
       if (validationStates[id] == false) {
@@ -476,12 +326,11 @@ class UpdateSurveyConnections {
         ),
       );
     } else {
-      // Construir respuestas
       final answers = buildAnswers();
       try {
         _responseSurveyForm = await GeoAnemiaServices.instance
             .sendSurveyAnswersUpdate(
-              formId: _questionsFormModel.id ?? 1, // Usa el ID real del form
+              formId: _questionsFormModel.id ?? 1,
               answers: answers,
               idSurvey: idSurvey,
             );
@@ -564,7 +413,6 @@ class UpdateSurveyConnections {
 
     for (int i = 0; i < questions.length; i++) {
       if (questions[i].id == currentId) {
-        // Si es el último, simplemente unfocus
         if (i == questions.length - 1) {
           FocusScope.of(context).unfocus();
           return;
@@ -573,7 +421,6 @@ class UpdateSurveyConnections {
         final nextQuestion = questions[i + 1];
         final nextId = nextQuestion.id!;
 
-        // Si el siguiente es text o number, hacemos focus
         if (nextQuestion.typeQuestion == 'text' ||
             nextQuestion.typeQuestion == 'number') {
           final nextFocusNode = focusNodes[nextId];
@@ -583,14 +430,13 @@ class UpdateSurveyConnections {
             FocusScope.of(context).unfocus();
           }
         } else {
-          // Si el siguiente no es de tipo text/number, hacemos unfocus
           FocusScope.of(context).unfocus();
         }
 
         return;
       }
     }
-    // Si no encontró el id, por seguridad hacemos unfocus
+
     FocusScope.of(context).unfocus();
   }
 
@@ -601,7 +447,6 @@ class UpdateSurveyConnections {
       final id = question.id!;
       String? currentValue;
 
-      // Obtenemos el valor actual
       switch (question.typeQuestion) {
         case 'text':
         case 'number':
@@ -619,7 +464,6 @@ class UpdateSurveyConnections {
           break;
       }
 
-      // Obtenemos el valor original (lo que vino de la BD/API)
       final originalAnswer =
           _answersModel.answers
               ?.firstWhere(
@@ -628,7 +472,6 @@ class UpdateSurveyConnections {
               )
               .value;
 
-      // Solo agregamos si realmente cambió
       if (currentValue != null &&
           currentValue.isNotEmpty &&
           currentValue != originalAnswer) {
@@ -647,7 +490,6 @@ class UpdateSurveyConnections {
       months -= 1;
     }
 
-    // Busca la pregunta calculated
     for (var question in _questionsFormModel.questions ?? []) {
       if (question.typeQuestion == 'calculated' &&
           question.questionText == "Edad en meses") {
@@ -669,10 +511,8 @@ class UpdateSurveyConnections {
   };
 
   void filterHealthCenters(String district, {bool fromInit = false}) {
-    // Aseguramos que exista la lista base
     if (allHealthCenters.isEmpty) return;
 
-    // 🔹 Lógica especial: LA JOYA
     if (district == "La Joya") {
       filteredHealthCenters =
           allHealthCenters.where((c) {
@@ -694,7 +534,6 @@ class UpdateSurveyConnections {
 
     final currentValue = dropDownValues[healthCenterQuestionId];
 
-    // 🔥 Si NO es init o el valor ya no existe → limpiar
     if (!fromInit ||
         !filteredHealthCenters.any((e) => e.optionText == currentValue)) {
       dropDownValues[healthCenterQuestionId] = null;
@@ -707,10 +546,8 @@ class UpdateSurveyConnections {
   void evaluateDocumentTypeDependency(String value) {
     for (final q in _questionsFormModel.questions ?? []) {
       if (q.dependsOnQuestion == typeDocument) {
-        // 1. Habilita o deshabilita el input
         enabledStates[q.id!] = value.isNotEmpty;
 
-        // 2. Si se vació, limpiamos el campo
         if (value.isEmpty) {
           textControllers[q.id!]?.clear();
           validationStates[q.id!] = false;
@@ -718,7 +555,6 @@ class UpdateSurveyConnections {
       }
     }
 
-    // 3. Configuramos el tamaño máximo (8 para DNI, 9 para CE)
     try {
       final dependent = _questionsFormModel.questions!.firstWhere(
         (q) => q.dependsOnQuestion == typeDocument,

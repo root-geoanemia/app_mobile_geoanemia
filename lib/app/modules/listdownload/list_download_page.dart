@@ -33,13 +33,7 @@ class ListDownloadPage extends StatelessWidget with DialogApi {
                     ),
                     body:
                         (Platform.isIOS)
-                            ? /*RawScrollbar(
-                              thumbColor: MyColors.instance.redEA132D,
-                              radius: const Radius.circular(10),
-                              thickness: 10,
-                              thumbVisibility: false,
-                              child: const ListDownloadBody(),
-                            )*/ const ListDownloadBody()
+                            ? const ListDownloadBody()
                             : ScrollbarTheme(
                               data: ScrollbarThemeData(
                                 thumbColor: WidgetStateProperty.all(

@@ -39,15 +39,6 @@ class _InputDecorationDropdownState extends State<DrowpdownWidget> {
         ),
       ),
       isExpanded: true,
-      /*items:
-                          _.localsConnections.listPricesModel.data!.range!
-                              .map<DropdownMenuItem<String>>((e) {
-                                return DropdownMenuItem<String>(
-                                  value: e.value.toString(),
-                                  child: Text(e.label!),
-                                );
-                              })
-                              .toList(),*/
       items: widget.items,
       onChanged: widget.onChanged,
       decoration: InputDecoration(

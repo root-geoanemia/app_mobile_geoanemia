@@ -19,7 +19,6 @@ class LoginAdminBody extends StatelessWidget {
                 child: Image.asset(
                   MyImages.instance.backgroundCerroVerde,
                   fit: BoxFit.cover,
-                  //opacity: const AlwaysStoppedAnimation(.2),
                 ),
               ),
               Padding(
@@ -39,11 +38,6 @@ class LoginAdminBody extends StatelessWidget {
                             image: AssetImage(MyImages.instance.userIconPng),
                             fit: BoxFit.cover,
                           ),
-                          /*border: Border.all(
-                            width: 3,
-                            color: MyColors.instance.redEA132D,
-                          ),
-                          borderRadius: BorderRadius.circular(90),*/
                         ),
                       ),
                     ),
@@ -97,16 +91,7 @@ class LoginAdminBody extends StatelessWidget {
                         height: 60,
                       ),
                     ),
-                    /*const SizedBox(height: 20),
-                    InkWell(
-                      onTap: () {
-                        controller.tapToWelcome();
-                      },
-                      child: SvgPicture.asset(
-                        MyImages.instance.buttonSkip,
-                        height: 60,
-                      ),
-                    ),*/
+
                     const SizedBox(height: 160),
                   ],
                 ),

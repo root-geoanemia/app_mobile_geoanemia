@@ -15,19 +15,16 @@ class VideosHomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _getAllVideosHome(); // vuelve a traer los videos
+    _getAllVideosHome();
   }
 
   @override
   void onReady() async {
     super.onReady();
-    //await _getAllVideosHome();
   }
 
   @override
   void dispose() {
-    //_videosHomeConnections.controllerVideoPlayer.dispose();
-    //disposeVideos();
     super.dispose();
   }
 

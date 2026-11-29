@@ -25,7 +25,6 @@ import 'package:geo_anemia/app/data/models/response_survey_form_model.dart';
 import 'package:geo_anemia/app/data/models/total_download_model.dart';
 import 'package:geo_anemia/app/data/models/upload_file_model.dart';
 import 'package:geo_anemia/app/data/others/exceptions_geo_anemia.dart';
-import 'package:http_parser/http_parser.dart';
 
 import 'package:geo_anemia/app/util/exports.dart';
 import 'package:geo_anemia/app/util/user_util.dart';
@@ -375,7 +374,6 @@ class GeoAnemiaServices {
         final statusCode = e.response?.statusCode;
         final responseData = e.response?.data;
 
-        // Manejo específico para 400 Bad Request
         if (statusCode == 400 && responseData is Map<String, dynamic>) {
           final details = responseData['detail'] as List<dynamic>?;
 
@@ -384,7 +382,6 @@ class GeoAnemiaServices {
             final questionId = firstError['question_id'] ?? '';
             final errorMsg = firstError['error_msg'] ?? 'Error desconocido';
 
-            // Lanza tu excepción personalizada con mensaje más claro
             throw GeoAnemiaException(
               'Error en la pregunta $questionId: $errorMsg',
               400,
@@ -393,13 +390,12 @@ class GeoAnemiaServices {
             );
           }
         }
-        // Otros códigos de error
+
         throw GeoAnemiaException(
           'Error ${statusCode ?? 'desconocido'}: ${responseData.toString()}',
           statusCode ?? 500,
         );
       } else {
-        // Si no hay respuesta del servidor
         throw GeoAnemiaException('Error sin respuesta del servidor', 500);
       }
     } catch (e) {
@@ -431,7 +427,6 @@ class GeoAnemiaServices {
         final statusCode = e.response?.statusCode;
         final responseData = e.response?.data;
 
-        // Manejo específico para 400 Bad Request
         if (statusCode == 400 && responseData is Map<String, dynamic>) {
           final details = responseData['detail'] as List<dynamic>?;
 
@@ -440,24 +435,22 @@ class GeoAnemiaServices {
             final questionId = firstError['question_id'] ?? '';
             final errorMsg = firstError['error_msg'] ?? 'Error desconocido';
 
-            // Lanza tu excepción personalizada con mensaje más claro
             throw GeoAnemiaException(
               'Error en la pregunta $questionId: $errorMsg',
               400,
-              //idQuestion: int.tryParse(questionId),
+
               idQuestion:
                   questionId is int ? questionId : int.tryParse('$questionId'),
               questionError: errorMsg,
             );
           }
         }
-        // Otros códigos de error
+
         throw GeoAnemiaException(
           'Error ${statusCode ?? 'desconocido'}: ${responseData.toString()}',
           statusCode ?? 500,
         );
       } else {
-        // Si no hay respuesta del servidor
         throw GeoAnemiaException('Error sin respuesta del servidor', 500);
       }
     } catch (e) {
@@ -730,42 +723,15 @@ class GeoAnemiaServices {
     }
   }
 
-  //UploadFile
-  /*Future<UploadFileModel> uploadFile({required File file}) async {
-    // 1. Obtenemos el nombre exacto del archivo con su extensión original (.csv, .xlsx, .pdf, etc.)
-    String fileName = file.path.split("/").last;
-
-    // ELIMINAMOS LA REGLA QUE FORZABA EL .xlsx
-
-    // 2. Leemos los bytes físicos para evitar el error de archivo vacío de Android
-    final fileBytes = await file.readAsBytes();
-
-    // 3. Armamos el FormData
-    final formData = dio.FormData.fromMap({
-      "file": dio.MultipartFile.fromBytes(fileBytes, filename: fileName),
-    });
-
-    // 4. Se lo pasamos a tu NetworkUtil (que ya tiene el Dio limpio y el Bearer Token)
-    final res = await _net.postWithDocument(
-      url: '/api/survey/form/1/import/',
-      token: UserUtil.getToken(),
-      map: formData,
-    );
-
-    return UploadFileModel.fromJson(res);
-  }*/
   Future<UploadFileModel> uploadFile({required File file}) async {
     try {
-      // 1. Obtenemos el nombre y los bytes
       String fileName = file.path.split("/").last;
       final fileBytes = await file.readAsBytes();
 
-      // 2. Armamos el FormData
       final formData = dio.FormData.fromMap({
         "file": dio.MultipartFile.fromBytes(fileBytes, filename: fileName),
       });
 
-      // 3. Petición a red
       final res = await _net.postWithDocument(
         url: '/api/survey/form/1/import/',
         token: UserUtil.getToken(),
@@ -775,7 +741,7 @@ class GeoAnemiaServices {
       return UploadFileModel.fromJson(res);
     } catch (e) {
       log('Error api uploadFile $e');
-      // 4. Mantenemos el estándar de tu arquitectura
+
       if (e is GeoAnemiaException) {
         rethrow;
       } else {
@@ -899,18 +865,13 @@ class GeoAnemiaServices {
 
       if (e is GeoAnemiaException) {
         rethrow;
-      }
-      // ✅ NUEVO: Verificamos si el error viene de Dio (de la red)
-      else if (e is DioException) {
+      } else if (e is DioException) {
         String backendMessage =
             "Ocurrió un error en el servidor"; // Mensaje de rescate
 
-        // Extraemos el JSON que envió el backend
         if (e.response != null && e.response?.data != null) {
           final responseData = e.response!.data;
 
-          // OJO AQUÍ: 'message' es la llave más común.
-          // Si tu backend usa otra (ej. 'error', 'detail'), cámbiala aquí.
           if (responseData is Map && responseData.containsKey('message')) {
             backendMessage = responseData['message'];
           } else if (responseData is String) {
@@ -918,7 +879,6 @@ class GeoAnemiaServices {
           }
         }
 
-        // Lanzamos tu excepción con el mensaje REAL y el código REAL (ej. 403)
         throw GeoAnemiaException(backendMessage, e.response?.statusCode ?? 500);
       } else {
         throw GeoAnemiaException(e.toString(), 500);
@@ -939,18 +899,12 @@ class GeoAnemiaServices {
 
       if (e is GeoAnemiaException) {
         rethrow;
-      }
-      // ✅ NUEVO: Verificamos si el error viene de Dio (de la red)
-      else if (e is DioException) {
-        String backendMessage =
-            "Ocurrió un error en el servidor"; // Mensaje de rescate
+      } else if (e is DioException) {
+        String backendMessage = "Ocurrió un error en el servidor";
 
-        // Extraemos el JSON que envió el backend
         if (e.response != null && e.response?.data != null) {
           final responseData = e.response!.data;
 
-          // OJO AQUÍ: 'message' es la llave más común.
-          // Si tu backend usa otra (ej. 'error', 'detail'), cámbiala aquí.
           if (responseData is Map && responseData.containsKey('message')) {
             backendMessage = responseData['message'];
           } else if (responseData is String) {
@@ -1053,22 +1007,16 @@ class GeoAnemiaServices {
       );
       return DeleteFormIdModel.fromJson(data);
     } on DioException catch (e) {
-      // 1. Atrapamos específicamente el error de Dio
       log('DioException en postAdminDelete: $e');
-
-      // 2. Verificamos si el error es un 404
       if (e.response?.statusCode == 404) {
-        // Formateamos los IDs para mostrarlos en el mensaje
         final idsString = idsToDelete.join(', ');
 
-        // Lanzamos tu excepción personalizada para que la UI la muestre
         throw GeoAnemiaException(
           "El/los registro(s) con ID: $idsString no existe(n).",
           404,
         );
       }
 
-      // Si es otro error de Dio (ej. 500), lanzamos el mensaje genérico o el que viene en la respuesta
       throw GeoAnemiaException(
         e.message ?? "Error de red",
         e.response?.statusCode ?? 500,
