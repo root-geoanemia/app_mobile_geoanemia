@@ -70,7 +70,7 @@ jobs:
         # psycopg[c] se compila contra la libpq del runner y falla con versiones nuevas;
         # en CI usamos la rueda precompilada (misma versión de psycopg).
         run: |
-          sed -i 's/^psycopg\[c\]/psycopg[binary]/' requirements/local.txt
+          sed -i 's/^psycopg\[c\]/psycopg[binary]/' requirements/*.txt
           pip install -r requirements/local.txt
 
       - name: pytest
