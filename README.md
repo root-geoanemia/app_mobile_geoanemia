@@ -12,6 +12,11 @@ masivas y reportes.
 | [`app_backend/`](app_backend/) | API en **Django + Django REST Framework** (PostgreSQL, Redis, Celery, WebSockets), despliegue con Docker | [`app_backend/docs/MANUAL_BACKEND.md`](app_backend/docs/MANUAL_BACKEND.md) |
 | `.github/workflows/` | CI/CD del backend: `backend-tests.yml` (tests) y `backend-deploy.yml` (despliegue al EC2). Solo se ejecutan con cambios en `app_backend/` | — |
 
+## Documentación
+
+- **[GeoAnemia_Documentacion_Backend.docx](GeoAnemia_Documentacion_Backend.docx)**: documentación técnica del backend (arquitectura, modelo de datos, API, roles, panel de administración y usuario por defecto, despliegue, operación y seguridad).
+- [`app_backend/docs/MANUAL_BACKEND.md`](app_backend/docs/MANUAL_BACKEND.md): manual operativo detallado.
+
 ## Inicio rápido
 
 **App móvil**
