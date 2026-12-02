@@ -1,0 +1,23 @@
+{
+  "body": [
+    {
+      "email": "aaa@geoanemia.test",
+      "full_name": "Alfa, Zoe",
+      "id": 6,
+      "username": "10000005"
+    },
+    {
+      "email": "nurse@geoanemia.test",
+      "full_name": "Enfermera, Nora",
+      "id": 1,
+      "username": "10000002"
+    },
+    {
+      "email": "nurse2@geoanemia.test",
+      "full_name": "Otra, Olga",
+      "id": 2,
+      "username": "10000003"
+    }
+  ],
+  "status": 200
+}

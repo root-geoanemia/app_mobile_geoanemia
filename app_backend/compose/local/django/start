@@ -1,0 +1,37 @@
+#!/bin/bash
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+
+python manage.py migrate
+
+# Superusuario de desarrollo: SOLO si se definen DJANGO_SUPERUSER_EMAIL y
+# DJANGO_SUPERUSER_PASSWORD en .envs/.local/.django (nunca hay una contrasena por defecto).
+# Alternativa manual: docker compose -f docker-compose.local.yml exec django python manage.py createsuperuser
+if [ -n "${DJANGO_SUPERUSER_EMAIL:-}" ] && [ -n "${DJANGO_SUPERUSER_PASSWORD:-}" ]; then
+python manage.py shell <<'EOF'
+import os
+
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+email = os.environ["DJANGO_SUPERUSER_EMAIL"]
+
+if not User.objects.filter(email=email).exists():
+    User.objects.create_superuser(
+        email,
+        os.environ["DJANGO_SUPERUSER_PASSWORD"],
+        username=os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin"),
+        first_name="Admin",
+        last_name="Local",
+        user_type=User.UserType.ADMIN,
+    )
+    print(f"Superusuario {email} creado.")
+else:
+    print(f"Superusuario {email} ya existe.")
+EOF
+fi
+
+exec uvicorn config.asgi:application --host 0.0.0.0 --reload --reload-include '*.html'

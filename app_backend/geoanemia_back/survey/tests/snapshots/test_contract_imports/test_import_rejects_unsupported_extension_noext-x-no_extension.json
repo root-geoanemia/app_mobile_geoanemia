@@ -1,0 +1,6 @@
+{
+  "body": {
+    "error": "Formato no soportado. Usa Excel, CSV o JSON."
+  },
+  "status": 400
+}

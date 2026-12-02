@@ -1,0 +1,29 @@
+{
+  "admin": {
+    "body": {
+      "error": "No tienes permiso para eliminar un registro que no creaste."
+    },
+    "status": 403
+  },
+  "anonymous": {
+    "body": {
+      "detail": "Authentication credentials were not provided."
+    },
+    "status": 403
+  },
+  "nurse_owner": {
+    "status": 200
+  },
+  "patient": {
+    "body": {
+      "detail": "Solo las enfermeras o administradores tienen permiso para realizar esta acción."
+    },
+    "status": 403
+  },
+  "superuser": {
+    "body": {
+      "error": "No tienes permiso para eliminar un registro que no creaste."
+    },
+    "status": 403
+  }
+}

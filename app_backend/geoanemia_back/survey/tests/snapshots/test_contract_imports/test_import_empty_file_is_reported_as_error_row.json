@@ -1,0 +1,10 @@
+{
+  "error_file_content": "error\r\nEl archivo está vacío o no se pudo leer.\r\n",
+  "error_file_name": "Errores_Tamizaje_de_Anemia_1.csv",
+  "error_message": null,
+  "failed_rows": 1,
+  "original_name": "empty.csv",
+  "status": "PARTIAL_SUCCESS",
+  "successful_rows": 0,
+  "total_rows": 1
+}

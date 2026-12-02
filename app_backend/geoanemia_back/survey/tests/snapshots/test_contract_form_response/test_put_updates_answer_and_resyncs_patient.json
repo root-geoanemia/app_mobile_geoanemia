@@ -1,0 +1,33 @@
+{
+  "answers": {
+    "Apellidos": "Gonzales Ruiz",
+    "Correo": "juan@example.com",
+    "DNI": "70099798",
+    "Distrito": "Lima",
+    "Enlace": "https://example.com/informe",
+    "Fecha de nacimiento": "2024-01-10",
+    "Fecha y hora de control": "2026-03-15T09:30:00",
+    "Hemoglobina": "12.3",
+    "Nombres": "Juan Carlos",
+    "Observaciones": "Sin novedades",
+    "Peso (kg)": "10.5",
+    "Talla (cm)": "80",
+    "Tipo de suplemento": "Hierro",
+    "¿Recibe suplemento?": "Sí"
+  },
+  "identifier_after": "JCGR-70099798-20240110",
+  "response": {
+    "body": {
+      "created": "2026-03-15T12:00:00Z",
+      "form": 1,
+      "id": 1,
+      "identifier": "JCGR-70099798-20240110",
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "status": "submitted",
+      "user": 1
+    },
+    "status": 200
+  }
+}

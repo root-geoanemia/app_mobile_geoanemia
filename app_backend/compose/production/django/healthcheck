@@ -1,0 +1,18 @@
+#!/usr/bin/env python
+"""Healthcheck del contenedor django: sano si el servidor responde (< 500)."""
+
+import sys
+import urllib.error
+import urllib.request
+
+request = urllib.request.Request(  # noqa: S310
+    "http://127.0.0.1:5000/api/",
+    # Evita que SECURE_SSL_REDIRECT redirija el chequeo interno a https.
+    headers={"Host": "localhost", "X-Forwarded-Proto": "https"},
+)
+try:
+    urllib.request.urlopen(request, timeout=5)  # noqa: S310
+except urllib.error.HTTPError as exc:
+    sys.exit(0 if exc.code < 500 else 1)  # noqa: PLR2004
+except Exception:  # noqa: BLE001
+    sys.exit(1)

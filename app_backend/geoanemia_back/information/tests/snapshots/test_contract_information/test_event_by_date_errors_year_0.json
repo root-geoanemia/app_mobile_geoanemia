@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Error al construir fechas: year 0 is out of range"
+  },
+  "status": 400
+}

@@ -1,0 +1,6 @@
+{
+  "body": {
+    "error": "No se proporcionó ningún archivo en el campo 'file'."
+  },
+  "status": 400
+}

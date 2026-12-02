@@ -1,0 +1,37 @@
+{
+  "responses": [
+    {
+      "answers": {
+        "Apellidos": "Gomez",
+        "DNI": "12345678",
+        "Distrito": "Lima",
+        "Fecha de nacimiento": "2023-05-01",
+        "Hemoglobina": "11.2",
+        "Nombres": "Ana"
+      },
+      "created": "2026-03-02T08:00:00+00:00",
+      "identifier": null,
+      "patient": {
+        "birthdate": "2023-05-01",
+        "email": null,
+        "first_name": "Ana",
+        "last_name": "Gomez",
+        "patient_identifier": null,
+        "user_type": "PATIENT",
+        "username": "12345678"
+      },
+      "status": "submitted",
+      "user": "nurse@geoanemia.test"
+    }
+  ],
+  "task": {
+    "error_file_content": null,
+    "error_file_name": null,
+    "error_message": null,
+    "failed_rows": 0,
+    "original_name": "data.xlsx",
+    "status": "SUCCESS",
+    "successful_rows": 1,
+    "total_rows": 1
+  }
+}

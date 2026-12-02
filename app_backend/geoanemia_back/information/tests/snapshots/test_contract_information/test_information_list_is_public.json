@@ -1,0 +1,31 @@
+{
+  "body": [
+    {
+      "content": null,
+      "created": "2026-03-15T12:00:00Z",
+      "description": "Definicion",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "title": "Que es la anemia",
+      "url": "https://oms.org/a",
+      "uuid": "<uuid>"
+    },
+    {
+      "content": "Contenido",
+      "created": "2026-03-15T12:00:00Z",
+      "description": "Alimentos ricos en hierro",
+      "file": null,
+      "id": 2,
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "title": "Hierro",
+      "url": null,
+      "uuid": "<uuid>"
+    }
+  ],
+  "status": 200
+}

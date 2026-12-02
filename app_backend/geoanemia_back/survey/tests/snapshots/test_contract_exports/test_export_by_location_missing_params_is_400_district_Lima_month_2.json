@@ -1,0 +1,6 @@
+{
+  "body": {
+    "error": "Faltan parámetros: district, month, year."
+  },
+  "status": 400
+}

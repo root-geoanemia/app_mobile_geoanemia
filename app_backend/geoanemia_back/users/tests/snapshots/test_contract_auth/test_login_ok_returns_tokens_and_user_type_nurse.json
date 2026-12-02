@@ -1,0 +1,8 @@
+{
+  "body": {
+    "access": "<jwt>",
+    "refresh": "<jwt>",
+    "user_type": "NURSE"
+  },
+  "status": 200
+}

@@ -1,0 +1,26 @@
+{
+  "anonymous": {
+    "body": {
+      "detail": "Authentication credentials were not provided."
+    },
+    "status": 403
+  },
+  "nurse_owner": {
+    "body": {
+      "detail": "Solo los administradores tienen permiso para realizar esta acción."
+    },
+    "status": 403
+  },
+  "other_nurse": {
+    "body": {
+      "detail": "Solo los administradores tienen permiso para realizar esta acción."
+    },
+    "status": 403
+  },
+  "patient": {
+    "body": {
+      "detail": "Solo los administradores tienen permiso para realizar esta acción."
+    },
+    "status": 403
+  }
+}

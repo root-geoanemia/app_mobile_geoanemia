@@ -1,0 +1,15 @@
+{
+  "access": {
+    "exp": 1773662400,
+    "iat": 1773576000,
+    "token_type": "access",
+    "user_id": 1
+  },
+  "access_lifetime_hours": 24.0,
+  "refresh": {
+    "exp": 1773662400,
+    "iat": 1773576000,
+    "token_type": "refresh",
+    "user_id": 1
+  }
+}

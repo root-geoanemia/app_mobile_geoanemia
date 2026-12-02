@@ -1,0 +1,19 @@
+{
+  "form_response": {
+    "identifier": "JCPL-70099798-20240110",
+    "patient_id": 2
+  },
+  "patient": {
+    "birthdate": "2024-01-10",
+    "email": "juan@example.com",
+    "first_name": "Juan Carlos",
+    "has_usable_password": true,
+    "is_active": true,
+    "last_name": "Pérez López",
+    "password_is_blank": true,
+    "patient_identifier": "JCPL-70099798-20240110",
+    "user_type": "PATIENT",
+    "username": "70099798"
+  },
+  "users_total": 2
+}

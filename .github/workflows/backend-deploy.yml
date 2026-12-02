@@ -1,0 +1,42 @@
+name: Backend - Deploy to EC2
+
+# Despliega a produccion (EC2) al hacer push a master/main, pero SOLO si los tests pasan.
+# Secrets requeridos: EC2_HOST, EC2_USER, EC2_PRIVATE_KEY
+# Opcional (variable de repositorio): EC2_APP_DIR (defecto $HOME/app/app_mobile_geoanemia/app_backend)
+on:
+  push:
+    branches: ['master', 'main']
+    paths: ['app_backend/**', '.github/workflows/backend-*.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ec2
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    uses: ./.github/workflows/backend-tests.yml
+
+  deploy:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_PRIVATE_KEY }}
+          script_stop: true
+          command_timeout: 25m
+          script: |
+            set -euo pipefail
+            cd "${{ vars.EC2_APP_DIR || '$HOME/app/app_mobile_geoanemia/app_backend' }}"
+            # deploy.sh hace git pull, build, migraciones, collectstatic, superusuario y seed.
+            # El modo (IP o dominio) queda recordado en .envs/.production/.stack tras el
+            # primer despliegue manual (ver docs/MANUAL_BACKEND.md).
+            ./deploy.sh --pull

@@ -1,0 +1,6 @@
+{
+  "body": {
+    "error": "No tienes permiso para eliminar un registro que no creaste."
+  },
+  "status": 403
+}

@@ -1,0 +1,12 @@
+{
+  "body": [
+    {
+      "children": 1,
+      "district": "Cusco",
+      "month": "all",
+      "period": "all",
+      "year": "all"
+    }
+  ],
+  "status": 200
+}

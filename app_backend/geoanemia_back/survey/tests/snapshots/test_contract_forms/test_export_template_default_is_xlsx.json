@@ -1,0 +1,43 @@
+{
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "filename": "Plantilla_Tamizaje_de_Anemia_15_03_2026_1200.xlsx",
+  "rows": [
+    [
+      "Fecha Registro",
+      "Distrito",
+      "DNI",
+      "Nombres",
+      "Apellidos",
+      "Fecha de nacimiento",
+      "Correo",
+      "Edad (meses)",
+      "Peso (kg)",
+      "Talla (cm)",
+      "Hemoglobina",
+      "¿Recibe suplemento?",
+      "Tipo de suplemento",
+      "Observaciones",
+      "Enlace",
+      "Fecha y hora de control"
+    ],
+    [
+      "(AAAA-MM-DD HH:MM) *Obligatorio",
+      "(Lista de opciones) *Obligatorio",
+      "(Texto libre) *Obligatorio",
+      "(Texto libre) *Obligatorio",
+      "(Texto libre) *Obligatorio",
+      "(Fecha) *Obligatorio",
+      "(Texto libre)",
+      "(Calculado)",
+      "(Número)",
+      "(Número)",
+      "(Número) *Obligatorio",
+      "(Lista de opciones)",
+      "(Lista de opciones)",
+      "(Texto libre)",
+      "(URL)",
+      "(Fecha y Hora)"
+    ]
+  ],
+  "status": 200
+}

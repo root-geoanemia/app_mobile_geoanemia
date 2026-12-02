@@ -1,0 +1,12 @@
+{
+  "body": [
+    {
+      "children": 2,
+      "district": "Lima",
+      "month": "all",
+      "period": "all",
+      "year": "all"
+    }
+  ],
+  "status": 200
+}

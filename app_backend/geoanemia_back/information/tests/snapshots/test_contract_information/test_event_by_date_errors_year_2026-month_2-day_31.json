@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Error al construir fechas: day is out of range for month"
+  },
+  "status": 400
+}

@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Parámetros 'year', 'month' y/o 'day' inválidos."
+  },
+  "status": 400
+}

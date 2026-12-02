@@ -1,0 +1,65 @@
+#!/usr/bin/env python
+"""Crea (de forma idempotente) el superusuario inicial a partir de variables de entorno.
+
+Variables:
+  DJANGO_SUPERUSER_EMAIL, DJANGO_SUPERUSER_PASSWORD  (obligatorias)
+  DJANGO_SUPERUSER_USERNAME                          (opcional, defecto "admin")
+  DJANGO_SUPERUSER_RESET_PASSWORD=true               (opcional: reemplaza la contrasena
+                                                      de un usuario ya existente)
+
+Si el usuario ya existe NO se toca su contrasena (salvo RESET_PASSWORD=true).
+Nunca imprime la contrasena.
+"""
+
+import os
+import sys
+
+sys.path.insert(0, "/app")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.production")
+
+import django  # noqa: E402
+
+django.setup()
+
+from django.contrib.auth import get_user_model  # noqa: E402
+
+email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "").strip()
+password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "")
+if not email or not password or password.startswith("CHANGE_ME"):
+    sys.stderr.write(
+        "ERROR: definir DJANGO_SUPERUSER_EMAIL y DJANGO_SUPERUSER_PASSWORD "
+        "en .envs/.production/.django\n",
+    )
+    sys.exit(1)
+
+User = get_user_model()
+user = User.objects.filter(email__iexact=email).first()
+reset = os.environ.get("DJANGO_SUPERUSER_RESET_PASSWORD", "").lower() in {"1", "true", "yes"}
+
+if user is None:
+    User.objects.create_superuser(
+        email,
+        password,
+        username=os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin") or "admin",
+        first_name="Administrador",
+        last_name="Geoanemia",
+        user_type=User.UserType.ADMIN,
+    )
+    print(f"Superusuario {email} creado.")  # noqa: T201
+else:
+    changed = []
+    if not (user.is_staff and user.is_superuser and user.is_active):
+        user.is_staff = user.is_superuser = user.is_active = True
+        changed.append("permisos")
+    if user.user_type != User.UserType.ADMIN:
+        user.user_type = User.UserType.ADMIN
+        changed.append("rol")
+    if reset:
+        user.set_password(password)
+        changed.append("contrasena")
+    if changed:
+        user.save()
+    print(  # noqa: T201
+        f"Superusuario {email} ya existe"
+        + (f" (actualizado: {', '.join(changed)})." if changed else "."),
+    )

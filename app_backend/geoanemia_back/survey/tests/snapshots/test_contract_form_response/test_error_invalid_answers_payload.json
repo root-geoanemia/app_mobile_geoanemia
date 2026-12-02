@@ -1,0 +1,27 @@
+{
+  "body": {
+    "detail": [
+      {
+        "error_msg": "'Marte' no es una opción válida para esta pregunta.",
+        "field_name": "answers",
+        "question_id": "1"
+      },
+      {
+        "error_msg": "El texto debe tener al menos 8 caracteres.",
+        "field_name": "answers",
+        "question_id": "2"
+      },
+      {
+        "error_msg": "La respuesta debe ser una fecha válida (YYYY-MM-DD).",
+        "field_name": "answers",
+        "question_id": "5"
+      },
+      {
+        "error_msg": "La respuesta debe ser un número válido.",
+        "field_name": "answers",
+        "question_id": "10"
+      }
+    ]
+  },
+  "status": 400
+}

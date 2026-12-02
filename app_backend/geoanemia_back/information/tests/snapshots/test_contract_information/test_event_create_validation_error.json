@@ -1,0 +1,8 @@
+{
+  "body": {
+    "start_datetime": [
+      "Datetime has wrong format. Use one of these formats instead: YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z]."
+    ]
+  },
+  "status": 400
+}

@@ -1,0 +1,17 @@
+{
+  "body": {
+    "created": "2026-03-15T12:00:00Z",
+    "description": "Sala 1",
+    "end_datetime": "2026-03-10T11:00:00Z",
+    "file": null,
+    "id": 1,
+    "is_active": true,
+    "location": "Lima",
+    "modified": "2026-03-15T12:00:00Z",
+    "order": 1,
+    "start_datetime": "2026-03-10T09:00:00Z",
+    "title": "Taller de nutricion",
+    "uuid": "<uuid>"
+  },
+  "status": 200
+}

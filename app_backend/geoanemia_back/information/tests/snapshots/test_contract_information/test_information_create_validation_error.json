@@ -1,0 +1,11 @@
+{
+  "body": {
+    "title": [
+      "Ensure this field has no more than 255 characters."
+    ],
+    "url": [
+      "Enter a valid URL."
+    ]
+  },
+  "status": 400
+}

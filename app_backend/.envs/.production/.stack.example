@@ -1,0 +1,23 @@
+# Parametros del despliegue (los lee docker compose y tambien Django).
+# deploy.sh genera .envs/.production/.stack; se cambia con flags de deploy.sh
+# (./deploy.sh --ip | --domain X --email Y ...) o editando el archivo y volviendo a
+# ejecutar ./deploy.sh.
+# ------------------------------------------------------------------------------
+# ip = HTTP sobre la IP publica | domain = HTTPS con dominio y Let's Encrypt
+DEPLOY_MODE=ip
+# IP publica del servidor (modo ip, o modo domain con ALLOW_IP_ACCESS=true)
+PUBLIC_IP=
+# Dominio (solo modo domain), p. ej. api.ejemplo.com
+DOMAIN=
+# Correo para Let's Encrypt (solo modo domain)
+ACME_EMAIL=
+# Puerto HTTP publico. En modo domain debe ser 80 (reto ACME).
+HTTP_PORT=80
+# Puerto "legacy" adicional (el que usa hoy la app movil: http://IP:8000)
+LEGACY_PORT=8000
+HTTPS_PORT=443
+# Modo domain: true = mantener ademas el acceso HTTP por IP:LEGACY_PORT (transicion)
+ALLOW_IP_ACCESS=false
+# Flower (monitor de Celery): solo escucha en 127.0.0.1:FLOWER_HOST_PORT del servidor
+ENABLE_FLOWER=false
+FLOWER_HOST_PORT=5555

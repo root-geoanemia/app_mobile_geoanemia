@@ -1,0 +1,23 @@
+{
+  "admin": {
+    "status": 200
+  },
+  "anonymous": {
+    "body": {
+      "detail": "Authentication credentials were not provided."
+    },
+    "status": 403
+  },
+  "nurse_owner": {
+    "status": 200
+  },
+  "patient": {
+    "body": {
+      "detail": "Solo las enfermeras o administradores tienen permiso para realizar esta acción."
+    },
+    "status": 403
+  },
+  "superuser": {
+    "status": 200
+  }
+}

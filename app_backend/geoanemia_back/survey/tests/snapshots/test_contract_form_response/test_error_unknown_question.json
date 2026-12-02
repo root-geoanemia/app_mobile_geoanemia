@@ -1,0 +1,12 @@
+{
+  "body": {
+    "detail": [
+      {
+        "error_msg": "Invalid pk \"99999\" - object does not exist.",
+        "field_name": "answers",
+        "question_id": "99999"
+      }
+    ]
+  },
+  "status": 400
+}

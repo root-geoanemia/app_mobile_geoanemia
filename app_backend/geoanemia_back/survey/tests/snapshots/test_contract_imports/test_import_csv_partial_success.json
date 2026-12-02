@@ -1,0 +1,8 @@
+{
+  "body": {
+    "message": "Archivo recibido. La importación ha comenzado.",
+    "status": "PENDING",
+    "task_id": 1
+  },
+  "status": 202
+}

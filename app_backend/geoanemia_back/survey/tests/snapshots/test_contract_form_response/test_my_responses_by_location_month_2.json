@@ -1,0 +1,19 @@
+{
+  "body": [
+    {
+      "children": 1,
+      "district": "Cusco",
+      "month": 2,
+      "period": "2-2026",
+      "year": 2026
+    },
+    {
+      "children": 1,
+      "district": "Lima",
+      "month": 2,
+      "period": "2-2026",
+      "year": 2026
+    }
+  ],
+  "status": 200
+}

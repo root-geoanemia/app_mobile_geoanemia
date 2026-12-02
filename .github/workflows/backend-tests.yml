@@ -1,0 +1,102 @@
+name: Backend - Tests
+
+# Se ejecuta en cada Pull Request, en pushes a ramas que NO son master/main y,
+# de forma reutilizable, desde el workflow de despliegue (que corre en master/main).
+on:
+  pull_request:
+    paths: ['app_backend/**', '.github/workflows/backend-*.yml']
+  push:
+    branches-ignore: ['master', 'main']
+    paths: ['app_backend/**', '.github/workflows/backend-*.yml']
+  workflow_call:
+
+permissions:
+  contents: read
+
+# El backend vive en app_backend/ (monorepo con app_movil/)
+defaults:
+  run:
+    working-directory: app_backend
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest (Postgres + Redis)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: geoanemia
+          POSTGRES_PASSWORD: geoanemia
+          POSTGRES_DB: geoanemia
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U geoanemia -d geoanemia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DATABASE_URL: postgres://geoanemia:geoanemia@localhost:5432/geoanemia
+      REDIS_URL: redis://localhost:6379/0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: app_backend/requirements/*.txt
+
+      - name: Instalar dependencias del sistema
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext libpq-dev
+
+      - name: Instalar dependencias de Python
+        run: pip install -r requirements/local.txt
+
+      - name: pytest
+        run: pytest --create-db
+
+  deploy-config:
+    name: Validar despliegue (compose, scripts, imagen)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sintaxis de scripts bash
+        run: |
+          for f in deploy.sh scripts/*.sh; do bash -n "$f"; done
+
+      - name: docker compose config (modo IP y modo dominio)
+        run: |
+          for mode in ip domain; do
+            cp .envs/.production/.postgres.example .envs/.production/.postgres
+            cp .envs/.production/.django.example .envs/.production/.django
+            cp .envs/.production/.stack.example .envs/.production/.stack
+            if [ "$mode" = domain ]; then
+              ./deploy.sh --init-only --domain api.example.com --email ops@example.com
+            else
+              ./deploy.sh --init-only --ip --public-ip 203.0.113.10
+            fi
+            ./deploy.sh compose config --quiet
+            rm -f .envs/.production/.django .envs/.production/.postgres .envs/.production/.stack
+          done
+
+      - name: Construir la imagen de produccion
+        run: docker build -f compose/production/django/Dockerfile -t geoanemia_back_production_django:ci .

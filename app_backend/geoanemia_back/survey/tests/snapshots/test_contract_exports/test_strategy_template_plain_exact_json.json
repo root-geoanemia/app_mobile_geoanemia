@@ -1,0 +1,3 @@
+{
+  "content": "[\n    {\n        \"Fecha Registro\": \"\",\n        \"Distrito\": \"\",\n        \"DNI\": \"\",\n        \"Nombres\": \"\",\n        \"Apellidos\": \"\",\n        \"Fecha de nacimiento\": \"\",\n        \"Correo\": \"\",\n        \"Edad (meses)\": \"\",\n        \"Peso (kg)\": \"\",\n        \"Talla (cm)\": \"\",\n        \"Hemoglobina\": \"\",\n        \"¿Recibe suplemento?\": \"\",\n        \"Tipo de suplemento\": \"\",\n        \"Observaciones\": \"\",\n        \"Enlace\": \"\",\n        \"Fecha y hora de control\": \"\"\n    }\n]"
+}

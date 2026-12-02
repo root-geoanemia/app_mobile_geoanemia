@@ -1,0 +1,24 @@
+[
+  {
+    "message": {
+      "error_file_url": null,
+      "error_message": null,
+      "failed_rows": 0,
+      "status": "PROCESSING",
+      "successful_rows": 0,
+      "task_id": 1
+    },
+    "type": "import_status_update"
+  },
+  {
+    "message": {
+      "error_file_url": "http://media.testserver/imports/errors/2026/03/Errores_Tamizaje_de_Anemia_1.csv",
+      "error_message": null,
+      "failed_rows": 1,
+      "status": "PARTIAL_SUCCESS",
+      "successful_rows": 1,
+      "task_id": 1
+    },
+    "type": "import_status_update"
+  }
+]

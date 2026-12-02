@@ -1,0 +1,12 @@
+{
+  "body": {
+    "detail": [
+      {
+        "error_msg": "La respuesta debe ser un número válido.",
+        "field_name": "answers",
+        "question_id": "10"
+      }
+    ]
+  },
+  "status": 400
+}

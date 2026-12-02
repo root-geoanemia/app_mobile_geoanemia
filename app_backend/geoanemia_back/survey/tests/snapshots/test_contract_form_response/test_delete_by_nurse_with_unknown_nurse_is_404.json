@@ -1,0 +1,6 @@
+{
+  "body": {
+    "message": "No se encontraron registros para la enfermera con ID 99999."
+  },
+  "status": 404
+}

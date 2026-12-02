@@ -1,0 +1,79 @@
+{
+  "body": {
+    "answers": [
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 1,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 1,
+        "question_text": "Distrito",
+        "question_type": "list",
+        "value": "Lima"
+      },
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 2,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 2,
+        "question_text": "DNI",
+        "question_type": "text",
+        "value": "70000001"
+      },
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 3,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 3,
+        "question_text": "Nombres",
+        "question_type": "text",
+        "value": "Ana"
+      },
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 4,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 4,
+        "question_text": "Apellidos",
+        "question_type": "text",
+        "value": "Gomez"
+      },
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 5,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 5,
+        "question_text": "Fecha de nacimiento",
+        "question_type": "date",
+        "value": "2024-01-10"
+      },
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 6,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 10,
+        "question_text": "Hemoglobina",
+        "question_type": "number",
+        "value": "10.5"
+      },
+      {
+        "created": "2026-03-15T12:00:00Z",
+        "id": 7,
+        "modified": "2026-03-15T12:00:00Z",
+        "question_id": 13,
+        "question_text": "Observaciones",
+        "question_type": "text",
+        "value": "Control mensual"
+      }
+    ],
+    "created": "2026-01-05T10:00:00Z",
+    "form": 1,
+    "form_name": "Tamizaje de Anemia",
+    "id": 1,
+    "identifier": "AG-70000001-20230101",
+    "modified": "2026-01-05T10:00:00Z",
+    "status": "submitted",
+    "user": 1,
+    "user_email": "nurse@geoanemia.test"
+  },
+  "status": 200
+}

@@ -1,0 +1,31 @@
+{
+  "first": {
+    "created": "2026-03-15T12:00:00Z",
+    "form": 1,
+    "id": 1,
+    "identifier": "JCPL-70099798-20240110",
+    "is_active": true,
+    "modified": "2026-03-15T12:00:00Z",
+    "order": 1,
+    "status": "submitted",
+    "user": 1
+  },
+  "patient": {
+    "birthdate": "2023-12-31",
+    "email": "juan@example.com",
+    "first_name": "Juan Carlos Alberto",
+    "last_name": "Pérez López",
+    "patient_identifier": "JCAPL-70099798-20231231"
+  },
+  "second": {
+    "created": "2026-03-15T12:00:00Z",
+    "form": 1,
+    "id": 2,
+    "identifier": "JCAPL-70099798-20231231",
+    "is_active": true,
+    "modified": "2026-03-15T12:00:00Z",
+    "order": 1,
+    "status": "submitted",
+    "user": 1
+  }
+}

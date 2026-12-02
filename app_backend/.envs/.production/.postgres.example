@@ -1,0 +1,10 @@
+# PostgreSQL (produccion). deploy.sh genera .envs/.production/.postgres a partir de
+# este archivo y reemplaza los valores CHANGE_ME por secretos aleatorios.
+# NO cambiar POSTGRES_USER/POSTGRES_DB/POSTGRES_PASSWORD despues del primer despliegue:
+# PostgreSQL solo los lee al crear el volumen de datos.
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=geoanemia
+POSTGRES_USER=geoanemia
+POSTGRES_PASSWORD=CHANGE_ME

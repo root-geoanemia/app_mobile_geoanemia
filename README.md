@@ -1,16 +1,32 @@
-# geo_anemia
+# GeoAnemia
 
-A new Flutter project.
+Sistema de tamizaje y seguimiento de anemia: las enfermeras registran pacientes y sus
+controles desde la app móvil; el backend centraliza los datos, permisos, importaciones
+masivas y reportes.
 
-## Getting Started
+## Estructura del repositorio
 
-This project is a starting point for a Flutter application.
+| Carpeta | Contenido | Documentación |
+|---------|-----------|---------------|
+| [`app_movil/`](app_movil/) | App móvil en **Flutter** (Android / iOS) | [`app_movil/README.md`](app_movil/README.md) |
+| [`app_backend/`](app_backend/) | API en **Django + Django REST Framework** (PostgreSQL, Redis, Celery, WebSockets), despliegue con Docker | [`app_backend/docs/MANUAL_BACKEND.md`](app_backend/docs/MANUAL_BACKEND.md) |
+| `.github/workflows/` | CI/CD del backend: `backend-tests.yml` (tests) y `backend-deploy.yml` (despliegue al EC2). Solo se ejecutan con cambios en `app_backend/` | — |
 
-A few resources to get you started if this is your first Flutter project:
+## Inicio rápido
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+**App móvil**
+```bash
+cd app_movil
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Backend (despliegue en el servidor)**
+```bash
+cd app_backend
+./deploy.sh --ip                                  # por IP pública
+./deploy.sh --domain api.ejemplo.com --email ops@ejemplo.com   # con dominio y HTTPS
+```
+
+Detalles de configuración, variables de entorno, roles, backups y migración en el
+[manual del backend](app_backend/docs/MANUAL_BACKEND.md).

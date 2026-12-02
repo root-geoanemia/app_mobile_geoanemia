@@ -1,0 +1,71 @@
+# Django (produccion). deploy.sh genera .envs/.production/.django a partir de este
+# archivo y reemplaza los valores CHANGE_ME por secretos aleatorios.
+# Las variables opcionales estan comentadas: descomentar solo las que se usen
+# (una variable definida pero vacia se trata como no definida).
+# ------------------------------------------------------------------------------
+
+# --- General -------------------------------------------------------------------
+DJANGO_SETTINGS_MODULE=config.settings.production
+# OBLIGATORIA. Clave secreta de Django (firma de sesiones/tokens).
+DJANGO_SECRET_KEY=CHANGE_ME
+# Ruta del admin de Django (debe terminar en "/").
+DJANGO_ADMIN_URL=admin/
+# Por defecto se deducen de DEPLOY_MODE/DOMAIN/PUBLIC_IP (.stack). Solo para casos especiales:
+# DJANGO_ALLOWED_HOSTS=api.ejemplo.com,203.0.113.10
+# DJANGO_CSRF_TRUSTED_ORIGINS=https://api.ejemplo.com,http://203.0.113.10:8000
+DJANGO_ACCOUNT_ALLOW_REGISTRATION=False
+
+# --- Primer administrador (se crea de forma idempotente en cada deploy) ----------
+DJANGO_SUPERUSER_EMAIL=admin@geoanemia.com
+DJANGO_SUPERUSER_USERNAME=admin
+# Contrasena inicial. Se genera sola en la primera ejecucion de deploy.sh; solo se
+# usa si el usuario aun no existe (para cambiarla: ver manual, "changepassword").
+DJANGO_SUPERUSER_PASSWORD=CHANGE_ME
+
+# --- Seguridad HTTPS (solo tienen efecto en modo domain) -------------------------
+# Segundos de HSTS. Defecto: 3600 (1 h) en modo domain, 0 en modo ip.
+# Una vez comprobado que HTTPS funciona, subir a 31536000 (1 anio).
+# DJANGO_SECURE_HSTS_SECONDS=3600
+# DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS=False
+# DJANGO_SECURE_HSTS_PRELOAD=False
+# DJANGO_SECURE_SSL_REDIRECT=True
+
+# --- Visibilidad de registros ---------------------------------------------------
+# false (por defecto): cada enfermera ve los registros de todas (como siempre funcionó).
+# true: cada enfermera ve solo los registros que ella creó. El admin siempre ve todo.
+NURSE_SEES_ONLY_OWN=false
+
+# --- Rendimiento -----------------------------------------------------------------
+# Workers de gunicorn y de Celery (cada uno consume memoria; 2 va bien en 2 GB de RAM)
+WEB_CONCURRENCY=2
+CELERY_CONCURRENCY=2
+# CONN_MAX_AGE=0
+
+# --- Redis / Celery --------------------------------------------------------------
+REDIS_URL=redis://redis:6379/0
+
+# --- Flower (solo si ENABLE_FLOWER=true en .stack) ------------------------------
+CELERY_FLOWER_USER=flower
+CELERY_FLOWER_PASSWORD=CHANGE_ME
+
+# --- Correo (opcional; sin configurar, los correos se escriben en el log) --------
+DJANGO_DEFAULT_FROM_EMAIL=Geoanemia <noreply@geoanemia.com>
+# DJANGO_SERVER_EMAIL=
+# SendGrid:
+# SENDGRID_API_KEY=
+# SMTP (si no hay SendGrid):
+# EMAIL_HOST=smtp.ejemplo.com
+# EMAIL_PORT=587
+# EMAIL_HOST_USER=
+# EMAIL_HOST_PASSWORD=
+# EMAIL_USE_TLS=True
+
+# --- Almacenamiento de archivos subidos (media) -----------------------------------
+# Por defecto: disco local (volumen docker), servido por nginx en /media/.
+# Para usar Amazon S3: USE_S3=true y completar las 3 variables siguientes.
+# USE_S3=true
+# DJANGO_AWS_ACCESS_KEY_ID=
+# DJANGO_AWS_SECRET_ACCESS_KEY=
+# DJANGO_AWS_STORAGE_BUCKET_NAME=
+# DJANGO_AWS_S3_REGION_NAME=
+# DJANGO_AWS_S3_CUSTOM_DOMAIN=

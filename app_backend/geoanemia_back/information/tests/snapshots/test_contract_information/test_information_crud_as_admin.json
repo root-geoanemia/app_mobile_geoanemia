@@ -1,0 +1,71 @@
+{
+  "delete": [
+    204,
+    ""
+  ],
+  "get": [
+    200,
+    {
+      "content": "cuerpo",
+      "created": "2026-03-15T12:00:00Z",
+      "description": "d2",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "title": "Nueva v2",
+      "url": "https://x.org",
+      "uuid": "<uuid>"
+    }
+  ],
+  "get_after_delete": 404,
+  "patch": [
+    200,
+    {
+      "content": "cuerpo",
+      "created": "2026-03-15T12:00:00Z",
+      "description": "d2",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "title": "Nueva v2",
+      "url": "https://x.org",
+      "uuid": "<uuid>"
+    }
+  ],
+  "post": [
+    201,
+    {
+      "content": null,
+      "created": "2026-03-15T12:00:00Z",
+      "description": "d",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "title": "Nueva",
+      "url": "https://x.org",
+      "uuid": "<uuid>"
+    }
+  ],
+  "put": [
+    200,
+    {
+      "content": null,
+      "created": "2026-03-15T12:00:00Z",
+      "description": "d2",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "title": "Nueva v2",
+      "url": "https://x.org",
+      "uuid": "<uuid>"
+    }
+  ]
+}

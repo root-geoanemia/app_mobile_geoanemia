@@ -1,0 +1,51 @@
+{
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "filename": "Response_AG-70000001-20230101_15_03_2026_1200.xlsx",
+  "rows": [
+    [
+      "ID",
+      "Fecha Registro",
+      "Formulario",
+      "Enfermera",
+      "Identificador Paciente",
+      "Distrito",
+      "DNI",
+      "Nombres",
+      "Apellidos",
+      "Fecha de nacimiento",
+      "Correo",
+      "Edad (meses)",
+      "Peso (kg)",
+      "Talla (cm)",
+      "Hemoglobina",
+      "¿Recibe suplemento?",
+      "Tipo de suplemento",
+      "Observaciones",
+      "Enlace",
+      "Fecha y hora de control"
+    ],
+    [
+      "1",
+      "2026-02-10 09:30",
+      "Tamizaje de Anemia",
+      "nurse@geoanemia.test",
+      "AG-70000001-20230101",
+      "Lima",
+      "70000001",
+      "Ana",
+      "Gomez",
+      "2024-01-10",
+      null,
+      "25",
+      null,
+      null,
+      "11.2",
+      null,
+      null,
+      "Con, coma y \"comillas\"",
+      null,
+      null
+    ]
+  ],
+  "status": 200
+}

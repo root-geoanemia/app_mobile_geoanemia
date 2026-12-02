@@ -1,0 +1,20 @@
+{
+  "body": [
+    {
+      "age_month": "26 meses",
+      "birthdate": "2024-01-10",
+      "created": "2026-03-15T12:00:00Z",
+      "dni": "70099798",
+      "form": 1,
+      "form_name": "Tamizaje de Anemia",
+      "id": 1,
+      "identifier": "J-70099798-20240110",
+      "modified": "2026-03-15T12:00:00Z",
+      "pacient_name": "Juan Perez",
+      "status": "submitted",
+      "user": 1,
+      "user_email": "nurse@geoanemia.test"
+    }
+  ],
+  "status": 200
+}

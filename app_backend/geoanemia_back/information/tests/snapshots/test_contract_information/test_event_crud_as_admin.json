@@ -1,0 +1,57 @@
+{
+  "delete": [
+    204,
+    ""
+  ],
+  "patch": [
+    200,
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": "desc",
+      "end_datetime": "2026-05-01T12:00:00Z",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "location": "Cusco",
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2026-05-01T10:00:00Z",
+      "title": "Evento v2",
+      "uuid": "<uuid>"
+    }
+  ],
+  "post": [
+    201,
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": null,
+      "end_datetime": "2026-05-01T12:00:00Z",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "location": "Cusco",
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2026-05-01T10:00:00Z",
+      "title": "Evento",
+      "uuid": "<uuid>"
+    }
+  ],
+  "put": [
+    200,
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": null,
+      "end_datetime": "2026-05-01T12:00:00Z",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "location": "Cusco",
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2026-05-01T10:00:00Z",
+      "title": "Evento v2",
+      "uuid": "<uuid>"
+    }
+  ]
+}

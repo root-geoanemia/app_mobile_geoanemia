@@ -1,0 +1,20 @@
+{
+  "body": {
+    "created": "2026-03-10T08:00:00Z",
+    "error_file": null,
+    "error_message": null,
+    "failed_rows": 0,
+    "form": 1,
+    "form_name": "Tamizaje de Anemia",
+    "id": 1,
+    "modified": "2026-03-10T08:00:00Z",
+    "original_file": "http://media.testserver/imports/original/2026/03/import.csv",
+    "original_filename": "import.csv",
+    "status": "SUCCESS",
+    "status_display": "Éxito Total",
+    "successful_rows": 1,
+    "total_rows": 1,
+    "uploader_name": "Enfermera, Nora"
+  },
+  "status": 200
+}

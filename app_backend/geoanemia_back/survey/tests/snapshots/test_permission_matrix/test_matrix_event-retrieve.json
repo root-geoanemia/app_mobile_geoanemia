@@ -1,0 +1,20 @@
+{
+  "admin": {
+    "status": 200
+  },
+  "anonymous": {
+    "status": 200
+  },
+  "nurse_owner": {
+    "status": 200
+  },
+  "other_nurse": {
+    "status": 200
+  },
+  "patient": {
+    "status": 200
+  },
+  "superuser": {
+    "status": 200
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "content": "﻿Fecha Registro,Distrito,DNI,Nombres,Apellidos,Fecha de nacimiento,Correo,Edad (meses),Peso (kg),Talla (cm),Hemoglobina,¿Recibe suplemento?,Tipo de suplemento,Observaciones,Enlace,Fecha y hora de control\r\n(AAAA-MM-DD HH:MM) *Obligatorio,(Lista de opciones) *Obligatorio,(Texto libre) *Obligatorio,(Texto libre) *Obligatorio,(Texto libre) *Obligatorio,(Fecha) *Obligatorio,(Texto libre),(Calculado),(Número),(Número),(Número) *Obligatorio,(Lista de opciones),(Lista de opciones),(Texto libre),(URL),(Fecha y Hora)\r\n"
+}

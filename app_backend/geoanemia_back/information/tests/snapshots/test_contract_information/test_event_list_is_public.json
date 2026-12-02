@@ -1,0 +1,75 @@
+{
+  "body": [
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": "Sala 1",
+      "end_datetime": "2026-03-10T11:00:00Z",
+      "file": null,
+      "id": 1,
+      "is_active": true,
+      "location": "Lima",
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2026-03-10T09:00:00Z",
+      "title": "Taller de nutricion",
+      "uuid": "<uuid>"
+    },
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": null,
+      "end_datetime": null,
+      "file": null,
+      "id": 2,
+      "is_active": true,
+      "location": null,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2026-03-31T23:30:00Z",
+      "title": "Campana de tamizaje",
+      "uuid": "<uuid>"
+    },
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": null,
+      "end_datetime": null,
+      "file": null,
+      "id": 3,
+      "is_active": true,
+      "location": null,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2026-04-01T00:00:00Z",
+      "title": "Abril",
+      "uuid": "<uuid>"
+    },
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": null,
+      "end_datetime": null,
+      "file": null,
+      "id": 4,
+      "is_active": true,
+      "location": null,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": "2027-01-01T00:00:00Z",
+      "title": "Otro anio",
+      "uuid": "<uuid>"
+    },
+    {
+      "created": "2026-03-15T12:00:00Z",
+      "description": null,
+      "end_datetime": null,
+      "file": null,
+      "id": 5,
+      "is_active": true,
+      "location": null,
+      "modified": "2026-03-15T12:00:00Z",
+      "order": 1,
+      "start_datetime": null,
+      "title": "Sin fecha",
+      "uuid": "<uuid>"
+    }
+  ],
+  "status": 200
+}

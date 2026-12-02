@@ -1,0 +1,12 @@
+{
+  "body": [
+    {
+      "children": 0,
+      "district": "all",
+      "month": "all",
+      "period": "all-2025",
+      "year": "2025"
+    }
+  ],
+  "status": 200
+}

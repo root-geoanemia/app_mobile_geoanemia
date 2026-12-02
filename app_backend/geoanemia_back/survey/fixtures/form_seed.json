@@ -1,0 +1,2101 @@
+[
+  {
+    "model": "survey.form",
+    "pk": 1,
+    "fields": {
+      "order": 1,
+      "uuid": "0aca952e-d8e3-47b7-96e1-552f7982b8ce",
+      "name": "DATOS",
+      "description": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 1,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "location",
+      "form": 1,
+      "question_text": "Distrito",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 2,
+    "fields": {
+      "is_active": true,
+      "order": 2,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Centro de Salud",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 3,
+    "fields": {
+      "is_active": true,
+      "order": 3,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de paciente",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 4,
+    "fields": {
+      "is_active": true,
+      "order": 5,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "username",
+      "form": 1,
+      "question_text": "Codigo de Documento",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": 8,
+      "max_value": 9,
+      "is_short_text": null,
+      "is_integer": true,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": 50,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 5,
+    "fields": {
+      "is_active": true,
+      "order": 6,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "last_name",
+      "form": 1,
+      "question_text": "Apellido Paterno",
+      "is_required": true,
+      "category": "Datos personales",
+      "type_question": "text",
+      "min_length": 2,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": true,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 6,
+    "fields": {
+      "is_active": true,
+      "order": 7,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "last_name",
+      "form": 1,
+      "question_text": "Apellido Materno",
+      "is_required": true,
+      "category": "Datos personales",
+      "type_question": "text",
+      "min_length": 2,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": true,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 7,
+    "fields": {
+      "is_active": true,
+      "order": 8,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "first_name",
+      "form": 1,
+      "question_text": "Primer Nombre",
+      "is_required": true,
+      "category": "Datos personales",
+      "type_question": "text",
+      "min_length": 2,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": true,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 8,
+    "fields": {
+      "is_active": true,
+      "order": 9,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "first_name",
+      "form": 1,
+      "question_text": "Segundo Nombre",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "text",
+      "min_length": 2,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": true,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 9,
+    "fields": {
+      "is_active": true,
+      "order": 10,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "first_name",
+      "form": 1,
+      "question_text": "Tercer Nombre",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "text",
+      "min_length": 2,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": true,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 10,
+    "fields": {
+      "is_active": true,
+      "order": 11,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": "birthdate",
+      "form": 1,
+      "question_text": "Fecha de Nacimiento",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 11,
+    "fields": {
+      "is_active": true,
+      "order": 12,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Edad en meses",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "calculated",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": "AGE_IN_MONTHS"
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 15,
+    "fields": {
+      "is_active": true,
+      "order": 13,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Estado Civil",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 16,
+    "fields": {
+      "is_active": true,
+      "order": 14,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Talla (cm.)",
+      "is_required": true,
+      "category": "Datos personales",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": true,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 17,
+    "fields": {
+      "is_active": true,
+      "order": 15,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Peso (Kg.)",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": true,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 18,
+    "fields": {
+      "is_active": true,
+      "order": 16,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Apellidos y Nombres del Apoderado",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 19,
+    "fields": {
+      "is_active": true,
+      "order": 17,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Teléfono de contacto 1",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": true,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 20,
+    "fields": {
+      "is_active": true,
+      "order": 18,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Teléfono de contacto 2",
+      "is_required": false,
+      "category": "Datos personales",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": true,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 21,
+    "fields": {
+      "is_active": true,
+      "order": 19,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Dirección",
+      "is_required": false,
+      "category": "Localización",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 22,
+    "fields": {
+      "is_active": true,
+      "order": 20,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Referencia",
+      "is_required": false,
+      "category": "Localización",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 23,
+    "fields": {
+      "is_active": true,
+      "order": 21,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Ubicación - google maps",
+      "is_required": false,
+      "category": "Localización",
+      "type_question": "url",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 24,
+    "fields": {
+      "is_active": true,
+      "order": 23,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Fecha de Tamizaje 1",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 25,
+    "fields": {
+      "is_active": true,
+      "order": 24,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Nivel de Hemoglobina 1",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": true,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 27,
+    "fields": {
+      "is_active": true,
+      "order": 25,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de anemia 1",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 28,
+    "fields": {
+      "is_active": true,
+      "order": 26,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Comentarios Tamizaje 1",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 29,
+    "fields": {
+      "is_active": true,
+      "order": 27,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Fecha de Tamizaje 2",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 30,
+    "fields": {
+      "is_active": true,
+      "order": 28,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Nivel de Hemoglobina 2",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": true,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 31,
+    "fields": {
+      "is_active": true,
+      "order": 29,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de anemia 2",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 32,
+    "fields": {
+      "is_active": true,
+      "order": 30,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Comentarios Tamizaje 2",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 33,
+    "fields": {
+      "is_active": true,
+      "order": 31,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Fecha de Tamizaje 3",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 34,
+    "fields": {
+      "is_active": true,
+      "order": 32,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Nivel de Hemoglobina 3",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": true,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 35,
+    "fields": {
+      "is_active": true,
+      "order": 33,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de anemia 3",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 36,
+    "fields": {
+      "is_active": true,
+      "order": 34,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Comentarios Tamizaje 3",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 37,
+    "fields": {
+      "is_active": true,
+      "order": 35,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Fecha de Tamizaje 4",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 38,
+    "fields": {
+      "is_active": true,
+      "order": 36,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Nivel de Hemoglobina 4",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": false,
+      "is_decimal": true,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 39,
+    "fields": {
+      "is_active": true,
+      "order": 37,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de anemia 4",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 40,
+    "fields": {
+      "is_active": true,
+      "order": 38,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Comentarios Tamizaje 4",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 41,
+    "fields": {
+      "is_active": true,
+      "order": 39,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Fecha de Tamizaje 5",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 42,
+    "fields": {
+      "is_active": true,
+      "order": 40,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Nivel de Hemoglobina 5",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": false,
+      "is_decimal": true,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 43,
+    "fields": {
+      "is_active": true,
+      "order": 41,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de anemia 5",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 44,
+    "fields": {
+      "is_active": true,
+      "order": 42,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Comentarios Tamizaje 5",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 45,
+    "fields": {
+      "is_active": true,
+      "order": 43,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Fecha de Tamizaje 6",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "date",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 46,
+    "fields": {
+      "is_active": true,
+      "order": 44,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Nivel de Hemoglobina 6",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "number",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": false,
+      "is_decimal": true,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 47,
+    "fields": {
+      "is_active": true,
+      "order": 45,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de anemia 6",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 48,
+    "fields": {
+      "is_active": true,
+      "order": 46,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Comentarios Tamizaje 6",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": false,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 49,
+    "fields": {
+      "is_active": true,
+      "order": 47,
+      "uuid": "729dd7fb-b468-4205-a971-777f7925f7a8",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Alta/Tratamiento interrumpido",
+      "is_required": false,
+      "category": "Diagnóstico",
+      "type_question": "calculated",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 50,
+    "fields": {
+      "is_active": true,
+      "order": 4,
+      "uuid": "92df5214-8ed5-4ffa-bc6a-59fab96770bc",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Tipo de Documento",
+      "is_required": true,
+      "category": "Datos personales",
+      "type_question": "list",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.question",
+    "pk": 51,
+    "fields": {
+      "is_active": true,
+      "order": 22,
+      "uuid": "7a33bf56-e807-4f87-8171-2de4daeeea2f",
+      "patient_field_mapping": null,
+      "form": 1,
+      "question_text": "Ubicación 2 - google maps",
+      "is_required": false,
+      "category": "Localización",
+      "type_question": "text",
+      "min_length": 0,
+      "max_length": 255,
+      "min_value": null,
+      "max_value": null,
+      "is_short_text": null,
+      "is_integer": null,
+      "is_decimal": null,
+      "regex_validation": null,
+      "regex_error_message": null,
+      "depends_on_question": null,
+      "visible_if_option": null,
+      "calculation_code": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 1,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 1,
+      "option_text": "Tiabaya",
+      "value": null,
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 2,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 1,
+      "option_text": "Uchumayo",
+      "value": null,
+      "is_default": false
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 3,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 1,
+      "option_text": "La Joya",
+      "value": null,
+      "is_default": false
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 4,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 1,
+      "option_text": "Matarani",
+      "value": null,
+      "is_default": false
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 5,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 1,
+      "option_text": "Yarabamba",
+      "value": null,
+      "is_default": false
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 7,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud Yarabamba",
+      "value": "Puesto de Salud Yarabamba",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 8,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud Matarani",
+      "value": "Centro de Salud Matarani",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 9,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud La Joya",
+      "value": "Centro de Salud La Joya",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 10,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud El Cruce",
+      "value": "Centro de Salud El Cruce",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 11,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud Los Medanos",
+      "value": "Puesto de Salud Los Medanos",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 12,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud Benito Lazo",
+      "value": "Puesto de Salud Benito Lazo",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 13,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud Cerrito Buena Vista",
+      "value": "Puesto de Salud Cerrito Buena Vista",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 14,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud La Cano",
+      "value": "Puesto de Salud La Cano",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 15,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud San Isidro",
+      "value": "Centro de Salud San Isidro",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 16,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud San José",
+      "value": "Puesto de Salud San José",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 17,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud San Camilo 6",
+      "value": "Puesto de Salud San Camilo 6",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 18,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Puesto de Salud San Camilo 7",
+      "value": "Puesto de Salud San Camilo 7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 19,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud Uchumayo",
+      "value": "Centro de Salud Uchumayo",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 20,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro Salud Tiabaya",
+      "value": "Centro Salud Tiabaya",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 21,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud Congata",
+      "value": "Centro de Salud Congata",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 22,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 2,
+      "option_text": "Centro de Salud Cerro Verde",
+      "value": "Centro de Salud Cerro Verde",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 23,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 3,
+      "option_text": "Madre gestante",
+      "value": "Madre gestante",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 24,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 3,
+      "option_text": "Niño menor de 5 años",
+      "value": "Niño menor de 5 años",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 25,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 3,
+      "option_text": "Niña menor de 5 años",
+      "value": "Niña menor de 5 años",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 37,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 15,
+      "option_text": "Conviviente",
+      "value": "Conviviente",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 38,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 15,
+      "option_text": "Soltero",
+      "value": "Soltero",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 39,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 15,
+      "option_text": "Casada",
+      "value": "Casada",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 40,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 15,
+      "option_text": "Divorciada",
+      "value": "Divorciada",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 41,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 15,
+      "option_text": "Viuda",
+      "value": "Viuda",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 47,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 27,
+      "option_text": "Normal",
+      "value": "Valor>11",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 48,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 27,
+      "option_text": "Leve",
+      "value": "11>Valor >10",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 49,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 27,
+      "option_text": "Moderada",
+      "value": "10>Valor >7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 50,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 27,
+      "option_text": "Severa",
+      "value": "7>Valor >5",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 51,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 27,
+      "option_text": "Emergencia",
+      "value": "5>Valor",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 52,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 31,
+      "option_text": "Normal",
+      "value": "Valor>11",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 53,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 31,
+      "option_text": "Leve",
+      "value": "11>Valor >10",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 54,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 31,
+      "option_text": "Moderada",
+      "value": "10>Valor >7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 55,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 31,
+      "option_text": "Severa",
+      "value": "7>Valor >5",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 56,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 31,
+      "option_text": "Emergencia",
+      "value": "5>Valor",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 57,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 35,
+      "option_text": "Normal",
+      "value": "Valor>11",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 58,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 35,
+      "option_text": "Leve",
+      "value": "11>Valor >10",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 59,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 35,
+      "option_text": "Moderada",
+      "value": "10>Valor >7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 60,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 35,
+      "option_text": "Severa",
+      "value": "7>Valor >5",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 61,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 35,
+      "option_text": "Emergencia",
+      "value": "5>Valor",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 62,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 39,
+      "option_text": "Normal",
+      "value": "Valor>11",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 63,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 39,
+      "option_text": "Leve",
+      "value": "11>Valor >10",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 64,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 39,
+      "option_text": "Moderada",
+      "value": "10>Valor >7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 65,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 39,
+      "option_text": "Severa",
+      "value": "7>Valor >5",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 66,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 39,
+      "option_text": "Emergencia",
+      "value": "5>Valor",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 67,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 43,
+      "option_text": "Normal",
+      "value": "Valor>11",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 68,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 43,
+      "option_text": "Leve",
+      "value": "11>Valor >10",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 69,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 43,
+      "option_text": "Moderada",
+      "value": "10>Valor >7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 70,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 43,
+      "option_text": "Severa",
+      "value": "7>Valor >5",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 71,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 43,
+      "option_text": "Emergencia",
+      "value": "5>Valor",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 72,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 47,
+      "option_text": "Normal",
+      "value": "Valor>11",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 73,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 47,
+      "option_text": "Leve",
+      "value": "11>Valor >10",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 74,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 47,
+      "option_text": "Moderada",
+      "value": "10>Valor >7",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 75,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 47,
+      "option_text": "Severa",
+      "value": "7>Valor >5",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 76,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "56ee7131-2080-4f2a-9153-c7852fb39b97",
+      "question": 47,
+      "option_text": "Emergencia",
+      "value": "5>Valor",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 77,
+    "fields": {
+      "is_active": true,
+      "order": 1,
+      "uuid": "ba41a565-e4f8-4645-82f6-3fe3df753a52",
+      "question": 50,
+      "option_text": "DNI",
+      "value": "DNI",
+      "is_default": true
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 78,
+    "fields": {
+      "is_active": true,
+      "order": 2,
+      "uuid": "1fd86f27-6942-4baa-92a4-f9e11d95b77e",
+      "question": 50,
+      "option_text": "CE",
+      "value": "CE",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 79,
+    "fields": {
+      "is_active": true,
+      "order": 3,
+      "uuid": "cb6c67a8-abc8-4566-911b-ec23295a020e",
+      "question": 50,
+      "option_text": "PASAPORTE",
+      "value": "PASAPORTE",
+      "is_default": null
+    }
+  },
+  {
+    "model": "survey.questionoption",
+    "pk": 80,
+    "fields": {
+      "is_active": true,
+      "order": 4,
+      "uuid": "085d9485-bd31-49b0-aaa6-ebc1bfd2e353",
+      "question": 50,
+      "option_text": "OTRO",
+      "value": "OTRO",
+      "is_default": null
+    }
+  }
+]

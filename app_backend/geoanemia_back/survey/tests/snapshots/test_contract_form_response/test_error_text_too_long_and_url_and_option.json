@@ -1,0 +1,27 @@
+{
+  "body": {
+    "detail": [
+      {
+        "error_msg": "El texto no puede exceder 8 caracteres.",
+        "field_name": "answers",
+        "question_id": "2"
+      },
+      {
+        "error_msg": "'Quizas' no es una opción válida para esta pregunta.",
+        "field_name": "answers",
+        "question_id": "11"
+      },
+      {
+        "error_msg": "La respuesta debe ser una URL válida.",
+        "field_name": "answers",
+        "question_id": "14"
+      },
+      {
+        "error_msg": "La respuesta debe ser una fecha y hora válida.",
+        "field_name": "answers",
+        "question_id": "15"
+      }
+    ]
+  },
+  "status": 400
+}

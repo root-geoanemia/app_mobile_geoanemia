@@ -1,0 +1,19 @@
+#!/bin/bash
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+
+python /app/manage.py collectstatic --noinput
+
+# ASGI (http + websockets) con gunicorn + workers uvicorn. El numero de workers lo
+# toma gunicorn de la variable WEB_CONCURRENCY. Traefik es el unico que llega a este
+# puerto (no se publica en el host), por eso se confia en sus cabeceras X-Forwarded-*.
+exec /usr/local/bin/gunicorn config.asgi \
+    --bind 0.0.0.0:5000 \
+    --chdir=/app \
+    -k uvicorn_worker.UvicornWorker \
+    --timeout 120 \
+    --access-logfile - \
+    --forwarded-allow-ips='*'

@@ -1,0 +1,50 @@
+{
+  "body": [
+    {
+      "age_month": null,
+      "birthdate": null,
+      "created": "2026-02-20T08:00:00Z",
+      "dni": "70000003",
+      "form": 1,
+      "form_name": "Tamizaje de Anemia",
+      "id": 3,
+      "identifier": null,
+      "modified": "2026-02-20T08:00:00Z",
+      "pacient_name": "Eva Rios",
+      "status": "submitted",
+      "user": 2,
+      "user_email": "nurse2@geoanemia.test"
+    },
+    {
+      "age_month": "33 meses",
+      "birthdate": "2023-06-15",
+      "created": "2026-02-10T09:30:00Z",
+      "dni": "70000002",
+      "form": 1,
+      "form_name": "Tamizaje de Anemia",
+      "id": 2,
+      "identifier": "LD-70000002-20230615",
+      "modified": "2026-02-10T09:30:00Z",
+      "pacient_name": "Luis Diaz",
+      "status": "submitted",
+      "user": 1,
+      "user_email": "nurse@geoanemia.test"
+    },
+    {
+      "age_month": "26 meses",
+      "birthdate": "2024-01-10",
+      "created": "2026-01-05T10:00:00Z",
+      "dni": "70000001",
+      "form": 1,
+      "form_name": "Tamizaje de Anemia",
+      "id": 1,
+      "identifier": "AG-70000001-20230101",
+      "modified": "2026-01-05T10:00:00Z",
+      "pacient_name": "Ana Gomez",
+      "status": "submitted",
+      "user": 1,
+      "user_email": "nurse@geoanemia.test"
+    }
+  ],
+  "status": 200
+}

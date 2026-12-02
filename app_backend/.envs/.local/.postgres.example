@@ -1,0 +1,7 @@
+# PostgreSQL (desarrollo local). Copiar a .envs/.local/.postgres
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=geoanemia_back
+POSTGRES_USER=geoanemia_local
+POSTGRES_PASSWORD=change-me-local

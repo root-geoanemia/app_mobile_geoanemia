@@ -1,0 +1,12 @@
+{
+  "body": {
+    "detail": [
+      {
+        "error_msg": "Esta pregunta es obligatoria y no puede estar vacía.",
+        "field_name": "answers",
+        "question_id": "10"
+      }
+    ]
+  },
+  "status": 400
+}

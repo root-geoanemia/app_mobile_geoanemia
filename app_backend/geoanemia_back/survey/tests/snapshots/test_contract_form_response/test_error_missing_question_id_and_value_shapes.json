@@ -1,0 +1,12 @@
+{
+  "body": {
+    "detail": [
+      {
+        "error_msg": "This field is required.",
+        "field_name": "answers",
+        "question_id": "None"
+      }
+    ]
+  },
+  "status": 400
+}

@@ -1,0 +1,60 @@
+{
+  "responses": [
+    {
+      "answers": {
+        "Apellidos": "Gomez",
+        "DNI": "12345678",
+        "Distrito": "Lima",
+        "Fecha de nacimiento": "2023-05-01",
+        "Hemoglobina": "11.2",
+        "Nombres": "Ana"
+      },
+      "created": "2026-03-01T10:00:00+00:00",
+      "identifier": null,
+      "patient": {
+        "birthdate": "2023-05-01",
+        "email": null,
+        "first_name": "Ana",
+        "last_name": "Gomez",
+        "patient_identifier": null,
+        "user_type": "PATIENT",
+        "username": "12345678"
+      },
+      "status": "submitted",
+      "user": "nurse@geoanemia.test"
+    },
+    {
+      "answers": {
+        "Apellidos": "Diaz",
+        "DNI": "87654321",
+        "Distrito": "Cusco",
+        "Fecha de nacimiento": "2022-11-30",
+        "Hemoglobina": "9.8",
+        "Nombres": "Luis"
+      },
+      "created": "2026-03-15T12:00:00+00:00",
+      "identifier": null,
+      "patient": {
+        "birthdate": "2022-11-30",
+        "email": null,
+        "first_name": "Luis",
+        "last_name": "Diaz",
+        "patient_identifier": null,
+        "user_type": "PATIENT",
+        "username": "87654321"
+      },
+      "status": "submitted",
+      "user": "nurse@geoanemia.test"
+    }
+  ],
+  "task": {
+    "error_file_content": "Fecha Registro,Distrito,DNI,Nombres,Apellidos,Fecha de nacimiento,Hemoglobina,errores\r\n,Marte,1,Bea,Cruz,2023-05-01,xx,Pregunta 'Distrito...': La opción 'Marte' no es válida. | Pregunta 'DNI...': El texto debe tener al menos 8 caracteres. | Pregunta 'Hemoglobina...': La respuesta debe ser un número válido.\r\n",
+    "error_file_name": "Errores_Tamizaje_de_Anemia_1.csv",
+    "error_message": null,
+    "failed_rows": 1,
+    "original_name": "data.csv",
+    "status": "PARTIAL_SUCCESS",
+    "successful_rows": 2,
+    "total_rows": 3
+  }
+}

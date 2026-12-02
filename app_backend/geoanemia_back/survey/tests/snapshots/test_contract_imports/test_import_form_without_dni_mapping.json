@@ -1,0 +1,10 @@
+{
+  "error_file_content": "error\r\nEl formulario no tiene una pregunta mapeada a 'username'.\r\n",
+  "error_file_name": "Errores_Sin_DNI_1.csv",
+  "error_message": null,
+  "failed_rows": 1,
+  "original_name": "d.csv",
+  "status": "PARTIAL_SUCCESS",
+  "successful_rows": 0,
+  "total_rows": 1
+}

@@ -1,0 +1,142 @@
+# Stack de PRODUCCION (un solo archivo para modo IP y modo dominio).
+#
+# NO se usa directamente: usar ./deploy.sh (genera los .env, la configuracion de Traefik,
+# construye, migra y levanta todo). Para ejecutar comandos de compose con las variables
+# correctas:  ./deploy.sh compose ps | logs -f django | exec django bash ...
+#
+# Solo Traefik publica puertos hacia Internet (80, el puerto legacy y 443 en modo dominio).
+# Postgres, Redis, Django y nginx quedan en la red interna de docker. Flower (opcional)
+# solo escucha en 127.0.0.1 del servidor.
+name: geoanemia
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '5'
+
+x-django: &django
+  image: geoanemia_back_production_django
+  env_file:
+    - ./.envs/.production/.django
+    - ./.envs/.production/.postgres
+    - ./.envs/.production/.stack
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.production
+  volumes:
+    - production_media:/app/geoanemia_back/media
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+  logging: *default-logging
+  security_opt:
+    - no-new-privileges:true
+
+volumes:
+  production_postgres_data: {}
+  production_postgres_data_backups: {}
+  production_redis_data: {}
+  production_media: {}
+  production_traefik_acme: {}
+
+services:
+  django:
+    <<: *django
+    build:
+      context: .
+      dockerfile: ./compose/production/django/Dockerfile
+    command: /start
+    healthcheck:
+      test: ['CMD', '/healthcheck']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  celeryworker:
+    <<: *django
+    command: /start-celeryworker
+
+  celerybeat:
+    <<: *django
+    command: /start-celerybeat
+
+  # Monitor de Celery. Desactivado por defecto (ENABLE_FLOWER=true en .stack para activarlo).
+  # Solo escucha en 127.0.0.1 del servidor; acceder con tunel SSH. Tiene usuario/clave basica.
+  flower:
+    <<: *django
+    profiles: ['flower']
+    command: /start-flower
+    ports:
+      - '127.0.0.1:${FLOWER_HOST_PORT:-5555}:5555'
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: geoanemia_back_production_postgres
+    volumes:
+      - production_postgres_data:/var/lib/postgresql/data
+      - production_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.production/.postgres
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    logging: *default-logging
+
+  redis:
+    image: docker.io/redis:7-alpine
+    volumes:
+      - production_redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    logging: *default-logging
+
+  # Sirve los archivos subidos (volumen production_media) en /media/ (solo lectura).
+  media:
+    image: docker.io/nginx:1.27-alpine
+    volumes:
+      - production_media:/media:ro
+      - ./compose/production/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  # Unico punto de entrada. Su configuracion (.generated/traefik/*) la genera deploy.sh
+  # segun el modo (ip/domain). No monta el socket de docker.
+  traefik:
+    image: docker.io/traefik:v3.3
+    command: ['--configFile=/etc/traefik/conf/traefik.yml']
+    environment:
+      # Fuerza la recreacion del contenedor cuando cambia la configuracion generada.
+      TRAEFIK_CONFIG_HASH: ${TRAEFIK_CONFIG_HASH:-none}
+    ports:
+      # HTTP publico (en modo dominio debe ser el 80: reto de Let's Encrypt)
+      - '${HTTP_PORT:-80}:80'
+      # Puerto "legacy" (la app movil actual usa http://IP:8000)
+      - '${LEGACY_HOST_IP:-0.0.0.0}:${LEGACY_PORT:-8000}:8000'
+      # HTTPS: solo se publica en modo dominio (en modo ip queda en loopback, sin uso)
+      - '${HTTPS_HOST_IP:-127.0.0.1}:${HTTPS_PORT:-443}:443'
+    volumes:
+      - ./.generated/traefik:/etc/traefik/conf:ro
+      - production_traefik_acme:/acme
+    depends_on:
+      - django
+      - media
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true

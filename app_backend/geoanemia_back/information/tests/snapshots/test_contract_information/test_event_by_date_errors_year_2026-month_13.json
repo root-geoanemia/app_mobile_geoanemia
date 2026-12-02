@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "Error al construir fechas: month must be in 1..12"
+  },
+  "status": 400
+}

@@ -1,0 +1,16 @@
+{
+  "body": {
+    "content": null,
+    "created": "2026-03-15T12:00:00Z",
+    "description": null,
+    "file": "http://media.testserver/information/guia.pdf",
+    "id": 1,
+    "is_active": false,
+    "modified": "2026-03-15T12:00:00Z",
+    "order": 1,
+    "title": "Con archivo",
+    "url": null,
+    "uuid": "<uuid>"
+  },
+  "status": 201
+}

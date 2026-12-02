@@ -1,0 +1,25 @@
+{
+  "content_type": "application/json",
+  "filename": "Plantilla_Tamizaje_de_Anemia_15_03_2026_1200.json",
+  "json": [
+    {
+      "Apellidos": "",
+      "Correo": "",
+      "DNI": "",
+      "Distrito": "",
+      "Edad (meses)": "",
+      "Enlace": "",
+      "Fecha Registro": "",
+      "Fecha de nacimiento": "",
+      "Fecha y hora de control": "",
+      "Hemoglobina": "",
+      "Nombres": "",
+      "Observaciones": "",
+      "Peso (kg)": "",
+      "Talla (cm)": "",
+      "Tipo de suplemento": "",
+      "¿Recibe suplemento?": ""
+    }
+  ],
+  "status": 200
+}
