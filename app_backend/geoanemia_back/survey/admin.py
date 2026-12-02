@@ -334,7 +334,18 @@ class FormResponseAdmin(admin.ModelAdmin):
         "created",
         "modified",
     )
-    search_fields = ("user__email", "user__name", "form__name")
+    # Búsqueda por paciente (DNI, nombres, identificador) o por enfermera.
+    # (Antes incluía "user__name", campo inexistente: buscar daba error 500.)
+    search_fields = (
+        "identifier",
+        "patient__username",
+        "patient__first_name",
+        "patient__last_name",
+        "user__email",
+        "user__first_name",
+        "user__last_name",
+        "form__name",
+    )
     date_hierarchy = "created"  # Permite navegar por fecha de creación.
     ordering = (
         "-created",
